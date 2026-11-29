@@ -27,8 +27,9 @@ same parameters. These criteria do not establish model separation. See the
 [shared methodology](METHODOLOGY.md).
 
 A second rule, identical except for speed, selects steady flight at 180 to 700 km/h. It
-found [two intervals of under five minutes](ilvis0-slower-legs/RESULT.md). They are
-candidates and are not part of the 53 fitted stretches.
+found [two intervals of under five minutes](ilvis0-slower-legs/RESULT.md). They were
+[fitted separately](ilvis0-slower-legs/FIT_RESULT.md) at wider gyro-offset allowances
+and are not part of the 53 fitted stretches.
 
 NASA's [ILVIS0 archive](https://nsidc.org/data/ilvis0/versions/1) contains Applanix recordings
 from survey aircraft. An inertial measurement unit (IMU) measures motion using gyroscopes

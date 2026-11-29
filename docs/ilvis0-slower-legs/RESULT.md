@@ -84,8 +84,10 @@ falls to about 5°/hour. Two intervals of under five minutes are a small
 sample, and the disc's offsets scatter by nearly as much as the difference.
 They could extend the comparison. They could not settle it alone.
 
-Both intervals are candidates only. A separate plan must fix the candidates
-and limits before either is fitted.
+Both intervals were candidates only when this scan closed. They were later
+fitted under a [plan fixed in advance](FIT_PLAN.md). The globe's offset
+stayed near zero and the disc's fell to −4.93°/hour on both.
+[Fit result](FIT_RESULT.md)
 
 ## What now qualifies for study
 
@@ -95,7 +97,7 @@ qualifies for selection, under two rules that differ only in speed.
 | Rule | Speed at every sample | Found | Status |
 | --- | --- | --- | --- |
 | [Published](../ilvis0-highspeed-segments-20261008/ELIGIBILITY.md) | 700 km/hour or more | 53 stretches | Fitted and published |
-| Slower flight | 180 to 700 km/hour | 2 intervals | Candidates, not fitted |
+| Slower flight | 180 to 700 km/hour | 2 intervals | [Fitted separately](FIT_RESULT.md) at wider gyro-offset allowances |
 
 The two rules cannot select the same flight time. The published 53-stretch
 study and its fits are unchanged.

@@ -60,6 +60,7 @@ A review tried to break the fitted result, then ran the checks it called for. It
 | [Selection without the navigation-status flag](ilvis0-highspeed-alignment-ablation/RESULT.md) | Repeated the published selection on all 232 files without the instrument's own alignment report. Reproduced all 53 stretches and found 16 more short intervals from a second recorder. Ran no fits. |
 | [GPS-only motion of the 16 recovered intervals](ilvis0-highspeed-alignment-ablation/RECEIVER_MOTION_RESULT.md) | Fourteen of the 16 were flown as steadily as the published stretches, and two are just outside on one measure. None is fitted. |
 | [Steady flight below 700 km/hour](ilvis0-slower-legs/RESULT.md) | Repeated the published selection on all 232 files for GPS ground speeds of 180 to 700 km/hour. Found two intervals of under five minutes, both at about 550 km/hour over the Arctic in April 2010. Ran no fits. |
+| [Fits of the two intervals at 550 km/hour](ilvis0-slower-legs/FIT_RESULT.md) | Gave both intervals the nine fits of the wider-gyro-offset check: 18 fits. The globe's pitch-gyro offset stayed within 0.05°/hour of zero. The disc with the field asked for −4.93°/hour on both, matching the lower speed. The closer disc came within 4% of the globe's cost at 10°/hour and above. |
 
 ## Predicting GPS positions left out of the fit
 

@@ -8,7 +8,11 @@ import subprocess
 import socket
 import sys
 import time
-from .artifacts import ArchiveStore,atomic,encoded
+from .artifacts import ArchiveStore,atomic,digest,encoded,safe_path
+
+
+# Set to '1' only on a checkout that is discarded after the tests, such as a hosted CI runner.
+KEEP_RESTORED = 'LLL_TEST_KEEP_RESTORED_FIXTURES'
 
 
 PEAK_MEMORY_MODULES = (
@@ -39,6 +43,15 @@ def check_local_socket_io():
     except OSError as error:
         raise RuntimeError('Test environment blocks local socket wakeups. Run the test suite '
             'with local IPC permitted; no fixture restore or test process was started.') from error
+
+
+def unchanged(root,catalog,names):
+    """Check restored fixtures against the catalog and leave them in place."""
+    for name in names:
+        path=safe_path(root,name)
+        if not path.is_file() or digest(path.read_bytes())!=catalog['paths'][name]['sha256']:
+            raise ValueError('expanded evidence changed: '+name)
+    return len(names)
 
 
 def cleanup_interrupted(root):
@@ -154,6 +167,12 @@ def run(root,arguments,*,threads=4,reserved=0):
             if not arguments and phase==1:continue
             codes.append(execute(phase,args,report,len(names)))
         code=next((value for value in codes if value!=0),0)
+        if os.environ.get(KEEP_RESTORED)=='1':
+            atomic(directory/'status.json',encoded(dict(state='checking',exit_code=code,pid=os.getpid())))
+            kept=unchanged(root,catalog,names)
+            atomic(directory/'status.json',encoded(dict(state='complete',exit_code=code,numerical_threads=0,
+                restored_files=len(names),compacted_files=0,kept_files=kept)))
+            return code
         atomic(directory/'status.json',encoded(dict(state='compacting',exit_code=code,pid=os.getpid())))
         removed=store.compact(names=names)
         atomic(directory/'status.json',encoded(dict(state='complete',exit_code=code,numerical_threads=0,

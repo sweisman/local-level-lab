@@ -150,8 +150,10 @@ significance and do not replace confirmation on independent flights.
 
 A [later scan for steady flight below 700 km/hour](../ilvis0-slower-legs/RESULT.md)
 looked at how these fitted offsets change with speed. It also found two short
-intervals at about 550 km/hour that could extend the comparison. Neither is
-fitted.
+intervals at about 550 km/hour. Fitted the same way, the globe's pitch offset
+stayed near zero there and the disc with the field asked for −4.93°/hour,
+matching the lower speed.
+[Fits at 550 km/hour](../ilvis0-slower-legs/FIT_RESULT.md)
 
 The original run charged 44,525 of its 48,843 allowed model evaluations and
 the recovery 3,461 of 3,618. Together they sealed 243 new fits. Nothing was

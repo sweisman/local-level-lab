@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
 
+# A newer push to the same branch or pull request replaces the run in progress.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python:
     runs-on: ubuntu-latest
@@ -20,4 +25,6 @@ jobs:
         env:
           LLL_PUBLIC_CHECKOUT_TESTS: '1'
           PYTEST_ADDOPTS: '-rs'
+          # The runner is discarded afterwards: check the restored files, skip deleting them.
+          LLL_TEST_KEEP_RESTORED_FIXTURES: '1'
         run: env PYTHONPATH=analysis python -m lll.studies test

@@ -106,6 +106,42 @@ def test_peak_memory_controls_run_before_archive_expansion(tmp_path,monkeypatch)
     assert events==['peak','catalog','restore','main','compact']
 
 
+def _archived_fixture(root):
+    path=root/'docs/example/results/a.json'
+    path.parent.mkdir(parents=True)
+    path.write_text('{"saved":true}')
+    store=ArchiveStore(root)
+    store.pack(['docs/example/results/a.json'])
+    store.compact()
+    return path
+
+
+@pytest.mark.parametrize('altered',[False,True])
+def test_a_discarded_checkout_checks_restored_fixtures_without_deleting_them(tmp_path,monkeypatch,altered):
+    """A hosted runner is thrown away, so only the unchanged-fixture check is kept."""
+    path=_archived_fixture(tmp_path)
+    class Child:
+        pid=42
+        def wait(self):
+            if altered:path.write_text('{"saved":false}')
+            return 0
+    def forbidden(self,*,names=None):raise AssertionError('a kept checkout was compacted')
+    monkeypatch.setattr(testing,'check_local_socket_io',lambda:None)
+    monkeypatch.setattr(testing.subprocess,'Popen',lambda args,**kwargs:Child())
+    monkeypatch.setattr(ArchiveStore,'compact',forbidden)
+    monkeypatch.setenv(testing.KEEP_RESTORED,'1')
+    status=tmp_path/'data/study-test-runtime/status.json'
+    if altered:
+        with pytest.raises(ValueError,match='expanded evidence changed'):
+            run(tmp_path,['analysis/tests/example.py'],threads=1)
+        assert json.loads(status.read_bytes())['state']=='checking'
+        return
+    assert run(tmp_path,['analysis/tests/example.py'],threads=1)==0
+    assert path.read_text()=='{"saved":true}'
+    saved=json.loads(status.read_bytes())
+    assert (saved['state'],saved['restored_files'],saved['kept_files'],saved['compacted_files'])==('complete',1,1,0)
+
+
 def test_interrupted_cleanup_compacts_only_saved_restoration_list(tmp_path):
     path=tmp_path/'docs/example/results/a.json'
     path.parent.mkdir(parents=True)

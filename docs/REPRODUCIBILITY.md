@@ -111,6 +111,14 @@ checkout with their evidence, and any available evidence still has to pass
 the original checks. A public CI pass covers software and available public
 evidence. It cannot substitute for a complete local replay.
 
+The GitHub job sets `LLL_TEST_KEEP_RESTORED_FIXTURES=1`. With that setting the
+runner still compares every restored file with its recorded SHA-256 after the
+tests, so a test that alters a fixture fails the job. It then leaves the files
+in place and does not read the archive packs a second time, because the hosted
+checkout is discarded. Use the setting only on a checkout that will be thrown
+away. A local run without it deletes its temporary copies as before. A newer
+push to the same branch cancels the job still running for the older one.
+
 For a full local run that must survive the command session ending, use
 `test-detached` with the same thread options. Its `run.log`, status and XML
 reports remain in `data/study-test-runtime`. Wait for `state: complete` and
