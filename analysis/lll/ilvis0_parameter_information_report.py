@@ -35,12 +35,12 @@ def offsets_and_start(names):
         'gyro_bias_', 'accel_bias_', 'attitude_', 'velocity_', 'position_', 'gravity_delta'))]
 
 
-def determination(value, quantity, *, offsets_known=False, restricted=False):
-    """Imitated share and uncertainty of one multiplier, the other two held at 1."""
+def determination(value, quantity, *, offsets_known=False, restricted=False, others_free=False):
+    """Imitated share and uncertainty of one multiplier. The other two are held at 1 unless others_free."""
     names = value['columns']
     triangle = np.array(value['triangle'])
     norms = dict(zip(names, value['column_norms']))
-    free = [name for name in names if name not in COLUMN.values()
+    free = [name for name in names if name != COLUMN[quantity] and (others_free or name not in COLUMN.values())
             and not (offsets_known and name in OFFSETS.values())]
     if restricted:
         free = offsets_and_start(free)
@@ -130,12 +130,43 @@ def result(root):
     return value
 
 
+def joint(root):
+    """Uncertainty of each multiplier with all three free together. Added after the planned result was seen."""
+    cases = json.loads((root/information.CASES).read_bytes())
+    rows = []
+    with closing(ClosedStudy(root, 'data/'+information.ID)) as study:
+        if study.manifest['scope'] != information.SCOPE:
+            raise ValueError('the parameter-information study is required')
+        for case in cases['cases']:
+            key = case['segment_id']
+            if study.rows[key]['status'] != 'complete' or not study.rows[key]['passed']:
+                continue
+            value = study.artifact(key, 'sensitivities.json')
+            row = dict(segment_id=key, date=case['date'])
+            for quantity in COLUMN:
+                for label, known_offsets in (('', False), ('_offsets_known', True)):
+                    row[f'{quantity}_uncertainty{label}'] = determination(
+                        value, quantity, offsets_known=known_offsets, others_free=True)['uncertainty']
+            rows.append(row)
+    summary = {name: spread([row[name] for row in rows]) for name in rows[0] if name.endswith(('y', 'known'))
+               and name not in ('segment_id', 'date')}
+    value = dict(study=information.ID, added_after_the_planned_result_was_seen=True, stretches=len(rows),
+                 summary=summary, rows=rows, fits=0, scientific_decision='abstain')
+    _write_equal(root/(information.FOLDER+'joint-uncertainty.json'), encoded(value))
+    return value
+
+
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--joint', action='store_true', help='also tabulate all three multipliers free together')
+    args = parser.parse_args()
     value = result(Path.cwd().resolve())
-    print(json.dumps({key: value[key] for key in (
+    shown = {key: value[key] for key in (
         'stretches_with_a_result', 'stretches_without_a_result', 'summary', 'largest_second_difference_share',
-        'saved_fits_that_met_the_stopping_check')}, sort_keys=True, indent=1))
+        'saved_fits_that_met_the_stopping_check')}
+    if args.joint:
+        shown = joint(Path.cwd().resolve())['summary']
+    print(json.dumps(shown, sort_keys=True, indent=1))
 
 
 if __name__ == '__main__':

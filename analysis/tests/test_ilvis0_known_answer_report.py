@@ -24,7 +24,12 @@ def _key(origin, model, allowance):
     return f"a-from-{origin}-{checks.label(dict(model=model, case='unsubtracted', offset_dph=allowance))}"
 
 
-REAL = {allowance: dict(globe_cost='0.6', disc_cost='4082', disc_field_cost='430') for allowance in (3., 10.)}
+# Offsets each disc would need to imitate a globe: the disc with the field lacks 7 degrees/hour of pitch turning.
+MOTION = dict(disc_predicted_forward_dph='7.5', disc_predicted_right_dph='-7', disc_predicted_down_dph='-14',
+              disc_field_predicted_forward_dph='0', disc_field_predicted_right_dph='-7',
+              disc_field_predicted_down_dph='-1')
+REAL = {allowance: dict(MOTION, globe_cost='0.6', disc_cost='4082', disc_field_cost='430')
+        for allowance in (3., 10.)}
 
 
 def test_rows_name_the_preferred_candidate_and_whether_the_origin_was_recovered():
@@ -43,6 +48,17 @@ def test_rows_name_the_preferred_candidate_and_whether_the_origin_was_recovered(
     assert won['globe_over_origin'] == pytest.approx(900/2.1) and 'disc_field_over_origin' not in won
     assert won['globe_offset_right_dph'] == pytest.approx(3.) and won['real_disc_cost'] == 4082.
     assert [won[f'known_offset_{axis}_dph'] for axis in ('forward', 'right', 'down')] == pytest.approx([.3, -3., 1.5])
+    assert won['known_settings'] == 4 and won['known_settings_at_limit'] == 1
+    # A globe needs the known offset minus the 7 degrees/hour that the disc with the field was standing in for.
+    assert [won[f'globe_needed_{axis}_dph'] for axis in ('forward', 'right', 'down')] == pytest.approx([.3, 4., 2.5])
+    assert won['disc_needed_forward_dph'] == pytest.approx(.3+7.5) and 'disc_field_needed_right_dph' not in won
+    assert by['globe', 3.]['disc_field_needed_right_dph'] == pytest.approx(-3.-7.)
+    pitch = report.pitch_offsets(rows)
+    assert pitch['3']['wrong_fits'] == 2 and pitch['10']['wrong_fits'] == 2
+    globe = next(entry for entry in pitch['3']['entries'] if entry['candidate'] == 'globe')
+    assert globe['needed_dph'] == pytest.approx(4.) and globe['fitted_dph'] == pytest.approx(3.)
+    assert globe['needed_is_within_allowance'] is False and globe['fitted_at_limit'] is True
+    assert pitch['3']['fitted_at_limit_when_needed_is_outside'] == 1
     tied = by['disc_field', 10.]
     assert tied['preferred'] == 'globe' and tied['origin_preferred'] is False
     assert tied['origin_recovered'] is False and tied['all_met_stopping_check'] is False

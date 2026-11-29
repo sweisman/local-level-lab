@@ -39,6 +39,12 @@ def test_the_uncertainty_is_the_least_squares_error_with_the_other_two_multiplie
         assert found['uncertainty'] == pytest.approx(
             report.PER_UNIT[quantity]*_standard_error(matrix, free, column, 2.), rel=1e-6)
         assert found['imitated_share']+found['not_imitated_share'] == pytest.approx(1.)
+        # with all three free together the other two multipliers join the settings that can imitate
+        together = report.determination(value, quantity, others_free=True)
+        both = free+[name for name in report.COLUMN.values() if name != column]
+        assert together['free_settings'] == 9 and together['uncertainty'] >= found['uncertainty']
+        assert together['uncertainty'] == pytest.approx(
+            report.PER_UNIT[quantity]*_standard_error(matrix, both, column, 2.), rel=1e-6)
 
 
 def test_the_exchange_rate_uses_offsets_and_starting_state_only():

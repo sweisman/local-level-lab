@@ -17,6 +17,8 @@ A fit's cost is the weighted sum of squared differences between the flight path 
 
 On every stretch and in both cases, the disc's cost is at least **70 times** the better globe cost. These fits held each gyro's constant offset within 1°/hour. Later checks gave the disc the same field and allowed wider offsets. With 10°/hour or more allowed, that disc came close to the globe's cost on three stretches near the North Pole and stayed far behind on every southern stretch. [Disc with the field](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) · [Wider gyro offsets](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md)
 
+A later check made GPS tracks of known origin on four stretches and ran the same fitting procedure on them. The candidate that made the track had the lowest cost in 23 of 24 cases, and the globe never had the lowest cost on a track a disc made. A disc's own fit often stopped short of the known answer, at up to 33 times its cost. The disc costs on this page are therefore upper limits, and the ratios above overstate the gap by an unknown amount. [Known-answer check](ilvis0-known-answer/RESULT.md)
+
 These are fitted model preferences, and their statistical significance has not been calibrated. The aircraft error model and independent confirmation remain open. Overlapping recordings and shared instruments are accounted for in the [recording groups](analysis-provenance/NASA_GROUP_EVIDENCE.md).
 
 | Study stage | Completed comparisons | Saved repeat passes | Repeat unscheduled or not saved | Other repeat status |

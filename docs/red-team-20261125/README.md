@@ -20,6 +20,8 @@ All three can be addressed with data already in the archive. [What can be done n
 
 *Added 29 November 2026. All three checks have since been run, and each finding below ends with a "Since run" note. The check for S1 showed that the cost comparison depends on the gyro-offset limit on stretches near the North Pole.*
 
+*Added 30 November 2026. A known-answer check of the fitting procedure has been run. The procedure returned a disc for every track a disc made, so it does not favour the globe regardless of the data. The discs' own fits often stopped short of the known answer, so the disc costs behind the margins quoted on this page are upper limits. [Known-answer result](../ilvis0-known-answer/RESULT.md)*
+
 ## What held up
 
 - **The margin is large and does not depend on solver history.** The disc's cost is at least 293 times the best globe cost on every stretch (71 times when an extra processing freedom is allowed), and about 9,000 times at the median. Across all 789 saved fit attempts, including those that stopped early, the disc's lowest cost never comes within 70 times the globe's highest. Choosing a different saved attempt for any stretch could not change the preference. `audit_attempts.py`
@@ -140,6 +142,8 @@ The fit lets accelerometer scale vary by 15% and gyro scale by 2%, so errors of 
 ### Not established
 
 - Whether the whole-stretch comparison returns "disc" when given measurements generated on a disc. A known-answer test of that kind exists for the forecast method. It fitted all four candidates to 24-second flights generated under each one, and every fit of the true candidate passed. No such test was found for the whole-stretch comparison. [Generated test flights](../ilvis0-measurement-contribution/MATCHED_GENERATED_RESULT.md)
+
+  **Since run.** GPS tracks of known origin were made on four stretches and fitted by the globe and both discs at 3 and 10°/hour: 72 fits. The comparison did return a disc on all 16 tracks a disc made, and the globe on all 8 the globe made. In one case the wrong disc of the two came first. A failure named in the plan also occurred: the discs' own fits got back to the known answer in only 4 of 16 cases, against 8 of 8 for the globe, and stopped at up to 33 times the known cost. The disc costs in the published comparison are therefore upper limits. [Known-answer result](../ilvis0-known-answer/RESULT.md)
 - Whether the retained files hold stationary minutes on the ground before take-off. Those would allow a direct check of the rotation rate at different latitudes.
 - Whether raw increments were corrected inside the instrument before logging. Any removal of Earth rate would count against the reported result.
 
