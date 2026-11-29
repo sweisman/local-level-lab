@@ -10,7 +10,7 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 | Done | [A disc with the background field](#finished-since-the-review) on all 53 stretches | Nothing |
 | Done | [Selection repeated without the navigation-status flag](#finished-since-the-review) | Nothing |
 | Done | [Aircraft flight records compared](#finished-since-the-review) on 32 stretches | Nothing |
-| Proposed | [Share one gyro offset across the legs of a flight](#proposed-on-data-already-held) | A fixed plan |
+| Proposed | [Test whether the disc's offset follows speed](#proposed-on-data-already-held) | A fixed selection rule and plan |
 | Proposed | [Measure the radius and the rotation rate](#proposed-on-data-already-held) | A fixed plan |
 | Proposed | [Check the 16 recovered intervals](#proposed-on-data-already-held) | A fixed plan |
 | Waiting | [NASA flight RF04 and ESA flight 187](#needs-records-from-outside) | Motion or antenna records held by others |
@@ -27,7 +27,7 @@ An [adversarial review](red-team-20261125/README.md) of the saved fits found no 
 
 ## Proposed on data already held
 
-- **Share one gyro offset across the legs of a flight.** A real gyro offset stays with the instrument. Near the North Pole the disc matched the globe only by using a different offset on each stretch. Fitting the legs of one flight together, with a single offset per axis, would test whether that match survives. It needs a fixed plan and a check that the offset is steady enough over a flight to share.
+- **Test whether the disc's offset follows speed.** A disc with the field can imitate the globe on one leg with a pitch-gyro offset equal to the aircraft's speed divided by the Earth's radius. A real offset does not depend on speed. The selected stretches cannot test this well: they span only 727 to 916 km/hour, and each of the four northern flight dates has a single stretch. Sharing one offset across the legs of a flight would not help either, because the offset this disc needs does not change with heading. The archive holds recordings from the same 2010 campaign flown below 700 km/hour that were never fitted. Whether they contain steady stretches long enough has not been checked. Fitting them needs a new fixed selection rule and plan, and would use up recordings that are still untouched.
 - **Measure the radius and the rotation rate.** Fit the curvature and the background rotation freely and report both with their spread across flight dates. [Rotation field](ROTATION_FIELD.md)
 - **Check the 16 recovered intervals.** Before any is fitted, each needs a check of the information it carries about the fitted parameters, and a fixed fitting plan.
 
