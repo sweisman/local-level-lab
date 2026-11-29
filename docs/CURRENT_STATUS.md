@@ -15,7 +15,7 @@ Of the globe-preferred stretches, **53** also favor the specified background rot
 
 A fit's cost is the weighted sum of squared differences between the flight path a model reconstructs and the recorded GPS positions. Lower means a closer match. The specified-field globe has the lowest cost in both cases on **53** stretches. Among the two zero-field fits, the disc costs less in both cases on **18** stretches. Neither zero-field fit describes the recordings well, so the order between those two carries little weight. [Review of the saved fits](red-team-20261125/README.md)
 
-On every stretch and in both cases, the disc's cost is at least **70 times** the better globe cost.
+On every stretch and in both cases, the disc's cost is at least **70 times** the better globe cost. These fits held each gyro's constant offset within 1°/hour. Later checks gave the disc the same field and allowed wider offsets. With 10°/hour or more allowed, that disc came close to the globe's cost on three stretches near the North Pole and stayed far behind on every southern stretch. [Disc with the field](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) · [Wider gyro offsets](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md)
 
 These are fitted model preferences, and their statistical significance has not been calibrated. The aircraft error model and independent confirmation remain open. Overlapping recordings and shared instruments are accounted for in the [recording groups](analysis-provenance/NASA_GROUP_EVIDENCE.md).
 

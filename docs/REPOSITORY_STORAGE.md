@@ -15,6 +15,24 @@ Moving the packs to other storage requires a retrieval and restoration check
 before relying on the new location. Git retains older blobs in history even
 after their paths leave the current checkout.
 
+## Large evidence kept as release files
+
+Some saved results are too large to keep as loose files or to add to the
+archive packs. They are compressed and attached to a tagged GitHub release.
+Release files sit outside the Git history, so they do not add to the size of
+a checkout.
+
+| Release tag | Contents | Unpacked | Compressed |
+|---|---|---:|---:|
+| `evidence-prediction-validation-20261109` | The 4,346 `fit.json` files of the [prediction validation](VALIDATION_CONTINUATION.md) study and its continuation | 6.5 GiB | 0.8 GiB |
+
+Each archived file was read back and matched against its recorded SHA-256
+before the loose copy was removed from `data/`. The studies' manifests,
+journals, summaries and smaller artifacts stay in place, and the status
+command still works without the fits. Restore the fits before re-checking
+that study's saved-data report or hashing its artifacts. The release notes
+give the download, unpack and verification commands.
+
 ## Earlier pending evidence inventory
 
 This snapshot records why the earlier local pending-file backlog existed.

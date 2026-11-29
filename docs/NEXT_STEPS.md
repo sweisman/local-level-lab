@@ -6,29 +6,28 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 
 | Status | Work | Waiting on |
 | --- | --- | --- |
-| Running | [Larger gyro-offset allowances](#running-now) on one stretch per flight date | Computing time |
-| Running | [A disc with the background field](#running-now) on all 53 stretches | Computing time |
+| Done | [Larger gyro-offset allowances](#finished-since-the-review) on one stretch per flight date | Nothing |
+| Done | [A disc with the background field](#finished-since-the-review) on all 53 stretches | Nothing |
 | Done | [Selection repeated without the navigation-status flag](#finished-since-the-review) | Nothing |
 | Done | [Aircraft flight records compared](#finished-since-the-review) on 32 stretches | Nothing |
+| Proposed | [Share one gyro offset across the legs of a flight](#proposed-on-data-already-held) | A fixed plan |
 | Proposed | [Measure the radius and the rotation rate](#proposed-on-data-already-held) | A fixed plan |
 | Proposed | [Check the 16 recovered intervals](#proposed-on-data-already-held) | A fixed plan |
 | Waiting | [NASA flight RF04 and ESA flight 187](#needs-records-from-outside) | Motion or antenna records held by others |
 | Waiting | [Confirmation on the reserved ESA flights](#before-confirmation-on-the-reserved-esa-flights) | Error limits and a fixed decision rule |
 
-An [adversarial review](red-team-20261125/README.md) of the saved fits found no error in the equations or the file decoding. It identified three weaknesses that the existing archive can address. The running, finished and proposed items below come from it. None needs data from another group.
-
-## Running now
-
-- **Larger gyro offsets.** Every fit of the 53 stretches let each gyro be off by up to 1°/hour. On one straight leg, a disc with a pitch-gyro offset near 7.5°/hour would be hard to tell from a globe. The saved globe fits needed offsets of about 0.1°/hour that did not change with speed, which argues against that explanation. Refitting the longest stretch on each of the 27 flight dates with allowances of 3, 10 and 30°/hour tests it directly. [Fixed plan](ilvis0-stretch-checks/GYRO_ALLOWANCE_PLAN.md)
-- **A disc with the background field.** The globe was fitted with and without the field. The disc was fitted with it on 4 of 27 recording groups. Completing the set on all 53 stretches shows whether the disc loses on shape or on the missing field. [Fixed plan](ilvis0-stretch-checks/DISC_FIELD_PLAN.md)
+An [adversarial review](red-team-20261125/README.md) of the saved fits found no error in the equations or the file decoding. It identified three weaknesses that the existing archive can address. The finished and proposed items below come from it. None needs data from another group.
 
 ## Finished since the review
 
+- **Larger gyro offsets.** Every published fit let each gyro be off by up to 1°/hour. On one straight leg, a disc with a pitch-gyro offset near 7.5°/hour would be hard to tell from a globe. The longest stretch on each of the 27 flight dates was refitted with allowances of 3, 10 and 30°/hour. At 3°/hour the globe's cost was lower on every stretch, by at least 26 times. At 10°/hour and above, a disc with the same field came within 6% to 27% of the globe's cost on three stretches near the North Pole. On all 23 southern stretches the globe stayed at least 9 times lower. The disc got close by asking for gyro offsets that follow the globe's turning from stretch to stretch. The globe asked for almost none. [Result](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md)
+- **A disc with the background field.** The globe had been fitted with and without the field, and the disc mostly without it. The disc was fitted with the field on all 53 stretches at the published 1°/hour limit. On the 52 stretches with a result, the globe's cost stayed at least 42 times lower, so the missing field does not explain the disc's poor fit there. [Result](ilvis0-stretch-checks/DISC_FIELD_RESULT.md)
 - **Selection without the navigation-status flag.** Every stretch in the 53 comes from a file where the instrument's own navigation computer, which uses globe equations, reported full alignment throughout. Repeating the published rule on all 232 files without that requirement reproduced all 53 stretches and found 16 more intervals. All 16 come from a second recorder on the 2011 and 2015 flights. Fourteen overlap a published stretch on the same flight, and two add 14.2 minutes of flight time. Seen through GPS alone, 14 of the 16 were flown as steadily as the published stretches and two are just outside on one measure. None is fitted. [Result](ilvis0-highspeed-alignment-ablation/RESULT.md) · [GPS-only motion](ilvis0-highspeed-alignment-ablation/RECEIVER_MOTION_RESULT.md)
 - **Aircraft flight records.** The aircraft's own one-second flight record, used earlier for flight RF04, covers 32 of the 53 stretches. On all 32, its separate GPS track agrees with the instrument's to about a metre across the direction of flight. The two systems label time about 0.4 s apart. Once that is allowed for, their one-second turning agrees to a median of 0.014°. The remaining 21 stretches have no such record. [Aircraft-record comparison](ncar-aircraft-records/MOTION_MATCH_RESULT.md) · [Turning at the time difference](ncar-aircraft-records/MOTION_LAG_RESULT.md)
 
 ## Proposed on data already held
 
+- **Share one gyro offset across the legs of a flight.** A real gyro offset stays with the instrument. Near the North Pole the disc matched the globe only by using a different offset on each stretch. Fitting the legs of one flight together, with a single offset per axis, would test whether that match survives. It needs a fixed plan and a check that the offset is steady enough over a flight to share.
 - **Measure the radius and the rotation rate.** Fit the curvature and the background rotation freely and report both with their spread across flight dates. [Rotation field](ROTATION_FIELD.md)
 - **Check the 16 recovered intervals.** Before any is fitted, each needs a check of the information it carries about the fitted parameters, and a fixed fitting plan.
 

@@ -231,7 +231,12 @@ def render(snapshot):
         text+='Neither zero-field fit describes the recordings well, so the order between those two carries little weight. '
         text+='[Review of the saved fits](red-team-20261125/README.md)\n\n'
     if snapshot.get('shape_margin') is not None:
-        text+=f"On every stretch and in both cases, the disc's cost is at least **{math.floor(snapshot['shape_margin'])} times** the better globe cost.\n\n"
+        text+=f"On every stretch and in both cases, the disc's cost is at least **{math.floor(snapshot['shape_margin'])} times** the better globe cost. "
+        text+='These fits held each gyro\'s constant offset within 1°/hour. Later checks gave the disc the same field and '
+        text+='allowed wider offsets. With 10°/hour or more allowed, that disc came close to the globe\'s cost on three '
+        text+='stretches near the North Pole and stayed far behind on every southern stretch. '
+        text+='[Disc with the field](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) · '
+        text+='[Wider gyro offsets](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md)\n\n'
     text+='These are fitted model preferences, and their statistical significance has not been calibrated. '
     text+='The aircraft error model and independent confirmation remain open. Overlapping recordings and shared instruments are accounted for '
     text+='in the [recording groups](analysis-provenance/NASA_GROUP_EVIDENCE.md).\n\n'

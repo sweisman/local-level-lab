@@ -7,13 +7,13 @@ Every study on this site, grouped by the question it answers. Each group opens w
 1. [Verified findings](CURRENT_STATUS.md): the counts behind the headline result.
 2. [How the measurement works](METHODOLOGY.md): the instruments, the models compared and how to read a result.
 3. [Review of the saved fits](red-team-20261125/README.md): an attempt to break the result, and what it left open.
-4. [What comes next](NEXT_STEPS.md): the checks that are running and what is still needed.
+4. [What comes next](NEXT_STEPS.md): the checks proposed next and what is still needed.
 
 ## On this page
 
 - [The main comparison on NASA flight recordings](#the-main-comparison-on-nasa-flight-recordings). All 53 selected stretches favor the globe over the tested flat disc.
 - [What the gyro record shows on its own](#what-the-gyro-record-shows-on-its-own). The recorded pitch motion, apart from the full fit.
-- [Review of the result and the checks that followed](#review-of-the-result-and-the-checks-that-followed). No error found in the equations or decoding. Two of the checks it called for are still running.
+- [Review of the result and the checks that followed](#review-of-the-result-and-the-checks-that-followed). No error found in the equations or decoding. With wide gyro offsets the disc matches the globe near the North Pole, but not in the south.
 - [Predicting GPS positions left out of the fit](#predicting-gps-positions-left-out-of-the-fit). Globe forecasts had lower position error than disc forecasts in four NASA flight groups and on one ESA flight. Some comparisons remain unresolved.
 - [Outside records of how the NASA aircraft moved](#outside-records-of-how-the-nasa-aircraft-moved). The aircraft's own one-second records agree closely with the instrument's track and turning on 32 stretches.
 - [GPS and motion error on the ESA development flight](#gps-and-motion-error-on-the-esa-development-flight). Limits on the aircraft's own GPS error are still open.
@@ -50,11 +50,13 @@ These look at the recorded turning directly, apart from the full fit.
 
 ## Review of the result and the checks that followed
 
-A review tried to break the fitted result, then ran the checks it called for. Two more, larger gyro offsets and a disc with the background field, are [running](NEXT_STEPS.md#running-now). Its comparison with the aircraft's own flight records is listed under [outside records](#outside-records-of-how-the-nasa-aircraft-moved).
+A review tried to break the fitted result, then ran the checks it called for. Its comparison with the aircraft's own flight records is listed under [outside records](#outside-records-of-how-the-nasa-aircraft-moved).
 
 | Study | What it found |
 | --- | --- |
 | [Adversarial review of the saved fits](red-team-20261125/README.md) | Found no error in the equations or the file decoding, and identified three weaknesses with the checks that would address them. Ran no new fits. |
+| [Wider gyro offsets](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md) | Refitted one stretch per flight date with gyro offsets of up to 3, 10 and 30°/hour. At 3°/hour the globe fitted better on all 27. At 10°/hour and above the disc came close to the globe on three stretches near the North Pole, using offsets that follow the globe's turning. It stayed at least 9 times worse on all 23 southern stretches. |
+| [A disc with the same background field](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) | Gave the disc the field the globe had, on all 53 stretches at the published 1°/hour limit. The globe's cost stayed at least 42 times lower on the 52 stretches with a result. |
 | [Selection without the navigation-status flag](ilvis0-highspeed-alignment-ablation/RESULT.md) | Repeated the published selection on all 232 files without the instrument's own alignment report. Reproduced all 53 stretches and found 16 more short intervals from a second recorder. Ran no fits. |
 | [GPS-only motion of the 16 recovered intervals](ilvis0-highspeed-alignment-ablation/RECEIVER_MOTION_RESULT.md) | Fourteen of the 16 were flown as steadily as the published stretches, and two are just outside on one measure. None is fitted. |
 

@@ -18,6 +18,8 @@ Three weaknesses deserve work before the result is called confirmed:
 
 All three can be addressed with data already in the archive. [What can be done now](#what-can-be-done-without-new-outside-data)
 
+*Added 29 November 2026. All three checks have since been run, and each finding below ends with a "Since run" note. The check for S1 showed that the cost comparison depends on the gyro-offset limit on stretches near the North Pole.*
+
 ## What held up
 
 - **The margin is large and does not depend on solver history.** The disc's cost is at least 293 times the best globe cost on every stretch (71 times when an extra processing freedom is allowed), and about 9,000 times at the median. Across all 789 saved fit attempts, including those that stopped early, the disc's lowest cost never comes within 70 times the globe's highest. Choosing a different saved attempt for any stretch could not change the preference. `audit_attempts.py`
@@ -51,6 +53,8 @@ The last row is the useful one. The stretches span ground speeds of 727 to 916 k
 
 What is missing: this is a reading of fits that were already done, on stretches that were used for development. It is not a test that was set up in advance. A direct check would refit with wider allowances and show the size and pattern of the offset the disc then needs.
 
+**Since run.** The longest stretch on each of the 27 flight dates was refitted with allowances of 3, 10 and 30°/hour. At 3°/hour the globe's cost stayed lower on all 27, by at least 26 times. At 10 and 30°/hour the disc with the field came within 6% to 27% of the globe's cost on three stretches at 72 to 75°N, and 1% below it on one. On all 23 southern stretches the globe stayed at least 9 times lower. The disc without the field asked for forward and right offsets that followed the globe's predicted turning from stretch to stretch (correlation 0.92 to 0.96). The globe's own offsets on those axes stayed under 1°/hour. Many fits reached the evaluation limit, so the ratios are not final. [Wider gyro offsets](../ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md)
+
 ### S2. Selection depends on the instrument's own navigation status
 
 **Severity: high. Threat: "you only kept flights where a globe-based computer was already happy."**
@@ -72,6 +76,8 @@ An earlier study removed the alignment requirement on the 29 files with the long
 The globe is fitted with and without the background rotation field, and the better one is compared with the disc. The disc is fitted without the field only (`analysis/lll/ilvis0_exploratory.py:19`). The code for a disc with the field exists (`analysis/lll/ilvis0_native.c:40`), and it was used in the matched forecasts on 4 of 27 groups.
 
 The public headline compares globe with flat, and that framing is sound. A reader can still ask whether the disc loses because of its shape or because it was denied the field. Running the disc with the field on all 53 stretches would answer that.
+
+**Since run.** The disc was fitted with the field on all 53 stretches under both processing assumptions, at the published 1°/hour limit. On the 52 stretches with a result the globe's cost stayed lower by at least 42 times, and by at least 318 times on the 18 stretches where both disc fits met the stopping check. One stretch has no result. At that limit, the missing field does not explain the disc's poor fit. [Disc with the field](../ilvis0-stretch-checks/DISC_FIELD_RESULT.md)
 
 ### S4. The losing fits are not meaningful numbers
 
@@ -160,8 +166,8 @@ Proposed checks, in order. None has been approved or started.
 | Check | What it settles | Needs |
 | --- | --- | --- |
 | **1. Repeat the selection across all 232 files without the alignment requirement**, with every other published rule unchanged. | S2. Shows whether the flag excluded any stretch that otherwise qualifies. Any such stretch would need a GPS-only motion check before it is fitted. **Done:** 16 intervals found, two of them on flight time not already covered. [Result](../ilvis0-highspeed-alignment-ablation/RESULT.md) | A scan of 232 files; no fits. |
-| **2. Wider gyro-offset allowances** (3, 10 and 30°/hour) on one stretch per flight date, for the globe and the disc. | S1. Shows the offset a disc needs and whether it follows speed and heading as a globe predicts. | About 160 fits. |
-| **3. Disc with the field on all 53 stretches.** | S3. | About 106 fits. |
+| **2. Wider gyro-offset allowances** (3, 10 and 30°/hour) on one stretch per flight date, for the globe and the disc. | S1. Shows the offset a disc needs and whether it follows speed and heading as a globe predicts. **Done:** at 10°/hour and above the disc matches the globe near the North Pole, using offsets that follow the globe's turning, and not in the south. [Result](../ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md) | About 160 fits. |
+| **3. Disc with the field on all 53 stretches.** | S3. **Done:** the globe's cost stayed at least 42 times lower on the 52 stretches with a result. [Result](../ilvis0-stretch-checks/DISC_FIELD_RESULT.md) | About 106 fits. |
 | **4. Aircraft records for the other 2011 and 2015 flights.** The separate one-second attitude record used for one stretch (flight RF04) is published for every flight in both campaigns. | Extends the independent motion check from 1 stretch to 32. The 2015 records stop on 22 October, so nine more stretches are not covered. **Done:** [result](../ncar-aircraft-records/MOTION_MATCH_RESULT.md). | A data order from NCAR; no fits. |
 | **5. Measure instead of compare.** Fit the rotation rate and the curvature freely and report an Earth radius and a rotation rate with their spread across flight dates. | Turns a tally into a measurement. Brings forward roadmap item R01. | New fitting code; larger. |
 | **6. ESA confirmation on position error.** Freeze a rule based on withheld-position error for the three candidates, with a coarse stated GPS allowance and a stated treatment of disc fits that do not converge. | Independent aircraft and instrument. | A decision to use the seven reserved groups, which can be spent once. Best left until checks 1 to 3 are done. |
