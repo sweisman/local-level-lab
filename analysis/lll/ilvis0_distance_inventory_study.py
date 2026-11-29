@@ -93,9 +93,13 @@ def write_definition(root):
     return definition
 
 
-def evaluate_task(task, context, expected_policy):
-    """Scan one saved source under an explicitly frozen inventory policy."""
-    root = Path(context.root).resolve().parents[1]
+def evaluate_task(task, context, expected_policy, *, root=None):
+    """Scan one saved source under an explicitly frozen inventory policy.
+
+    Earlier adapters take the repository root to be two folders above the study.
+    That fails in a recovery stage folder, so new adapters pass `root`.
+    """
+    root = Path(context.root).resolve().parents[1] if root is None else Path(root).resolve()
     policy = json.loads(context.input_path('policy').read_bytes())
     entries = {row['task']: row for row in _entries(
         context.input_path('inventory').read_bytes(), root)}

@@ -1,0 +1,3 @@
+group,longest_in_group,date,start_utc,end_utc,duration_s,minimum_speed_kmh,mean_speed_kmh,median_speed_kmh,maximum_speed_kmh,speed_over_earth_radius_dph,start_latitude_deg,end_latitude_deg,start_longitude_deg,end_longitude_deg,imu_type,filename,task,segment_id
+1,True,2010-04-05,2010-04-05T12:50:54Z,2010-04-05T12:55:34Z,280.0,546.3,549.0,549.2,551.6,4.94,80.434,80.256,-113.88,-115.889,21,ILVIS0_applanix_55291_20100405_610_LVIS_05Apr10.013,56914803301d5dd3d9bc,8753ddd4a3447cae41bc5c09
+2,True,2010-04-21,2010-04-21T13:10:57Z,2010-04-21T13:15:31Z,274.0,549.9,551.6,551.7,553.1,4.96,82.725,82.41,-112.294,-113.866,21,ILVIS0_applanix_55307_20100421_Ames610_21Apr10.013,8c953c34ba28140feafd,c3cb472be6f536597251326e

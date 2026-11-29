@@ -65,6 +65,22 @@ without restoring their compacted files.
 
 See the [recovery qualification](../docs/execution-recovery/README.md).
 
+## Adapters for new studies
+
+A new study's adapter wraps its `evaluate` with
+`lll.studies.recoverable.guarded` and lists
+`analysis/lll/studies/recoverable.py` among its frozen sources. A task stopped
+by the study's time limit or a stop request, or one that fails before its first
+charged evaluation, is then sealed as interrupted. Task recovery may retry it
+under its own finite limits, and the start stays charged. A fit that ran and
+failed stays a completed failure and is never rerun. Studies frozen before this
+wrapper keep their original behavior.
+
+The adapter finds the repository root with `recoverable.project_root`, never by
+counting parent folders. A recovery stage runs one folder deeper than the
+original study. Before launching a recovery, run the adapter's input-loading
+step once from the stage path. Seal each fit as its own task.
+
 ## Running a long study outside a session
 
 Start or resume a long-running study as a user service. It then keeps running

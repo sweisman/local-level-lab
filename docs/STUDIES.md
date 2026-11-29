@@ -59,6 +59,7 @@ A review tried to break the fitted result, then ran the checks it called for. It
 | [A disc with the same background field](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) | Gave the disc the field the globe had, on all 53 stretches at the published 1°/hour limit. The globe's cost stayed at least 42 times lower on the 52 stretches with a result. |
 | [Selection without the navigation-status flag](ilvis0-highspeed-alignment-ablation/RESULT.md) | Repeated the published selection on all 232 files without the instrument's own alignment report. Reproduced all 53 stretches and found 16 more short intervals from a second recorder. Ran no fits. |
 | [GPS-only motion of the 16 recovered intervals](ilvis0-highspeed-alignment-ablation/RECEIVER_MOTION_RESULT.md) | Fourteen of the 16 were flown as steadily as the published stretches, and two are just outside on one measure. None is fitted. |
+| [Steady flight below 700 km/hour](ilvis0-slower-legs/RESULT.md) | Repeated the published selection on all 232 files for GPS ground speeds of 180 to 700 km/hour. Found two intervals of under five minutes, both at about 550 km/hour over the Arctic in April 2010. Ran no fits. |
 
 ## Predicting GPS positions left out of the fit
 

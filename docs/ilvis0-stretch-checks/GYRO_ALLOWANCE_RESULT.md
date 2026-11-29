@@ -148,6 +148,11 @@ disc; other flat layouts were not fitted. These are fitted preferences on
 recordings already used in development. They carry no statistical
 significance and do not replace confirmation on independent flights.
 
+A [later scan for steady flight below 700 km/hour](../ilvis0-slower-legs/RESULT.md)
+looked at how these fitted offsets change with speed. It also found two short
+intervals at about 550 km/hour that could extend the comparison. Neither is
+fitted.
+
 The original run charged 44,525 of its 48,843 allowed model evaluations and
 the recovery 3,461 of 3,618. Together they sealed 243 new fits. Nothing was
 refitted. [Saved metrics and receipt](gyro-allowance-result.json) ·

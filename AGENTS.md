@@ -112,7 +112,9 @@ progress counts, session histories, personal commentary or process IDs.
 - Launch long-running studies as user services, as described in
   `analysis/STATUS.md`, never as background jobs of a terminal or agent session.
   In new studies, seal each fit as its own recoverable task, so an interruption
-  costs at most one fit per worker.
+  costs at most one fit per worker. Wrap each new adapter's `evaluate` with
+  `lll.studies.recoverable.guarded` and find the repository root with
+  `recoverable.project_root`, as described in `analysis/STATUS.md`.
 - Serialize archive catalog mutations. Wait for publication packing and compaction
   to finish before starting preparation compaction or another archive writer.
 - A failed qualification blocks dependent observed fits. Saved-data diagnosis and

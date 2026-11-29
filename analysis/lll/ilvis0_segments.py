@@ -61,6 +61,11 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
             (minimum_distance is not None and
              (not math.isfinite(minimum_distance) or minimum_distance<=0))):
         raise ValueError('invalid prospective duration or distance policy')
+    # Optional strict upper speed limit. Intervals selected below a ceiling equal
+    # to the published floor cannot overlap any published interval.
+    ceiling=p.get('maximum_speed_mps')
+    if ceiling is not None and not (math.isfinite(ceiling) and ceiling>p['minimum_speed_mps']):
+        raise ValueError('invalid prospective speed ceiling')
     if len(nav)<3 or len(receiver)<2:return []
     nt=np.array([r['utc_week_s'] for r in nav]);rt=np.array([r['utc_week_s'] for r in receiver])
     speed=np.array([r['speed_mps'] for r in receiver])
@@ -69,6 +74,8 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
     if (not all(np.all(np.isfinite(a)) for a in (nt,rt,speed,fields))
             or np.any(np.diff(nt)<=0) or np.any(np.diff(rt)<=0) or np.any(speed<0)):
         raise ValueError('invalid/reversed/duplicate motion or receiver epochs')
+    in_band=speed>=p['minimum_speed_mps']
+    if ceiling is not None:in_band&=speed<ceiling
     # A unique closest receiver sample, within the half-second association tolerance.
     i=np.searchsorted(rt,nt);a=np.clip(i-1,0,len(rt)-1);b=np.clip(i,0,len(rt)-1)
     da,db=abs(rt[a]-nt),abs(rt[b]-nt);closest=np.where(da<db,a,b)
@@ -83,7 +90,7 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
     complete=np.zeros(len(nt),bool)
     complete[1:-1]=(np.diff(nt)[:-1]<=2)&(np.diff(nt)[1:]<=2)
     alignment=np.array([r['alignment_status']==0 for r in nav])
-    good=(complete&associated&(speed[closest]>=p['minimum_speed_mps'])
+    good=(complete&associated&in_band[closest]
           &(abs(fields[:,2])<=p['maximum_vertical_speed_mps'])
           &(abs(fields[:,3])<=p['maximum_roll_deg'])
           &(rate<=p['maximum_course_rate_deg_s'])
@@ -96,6 +103,8 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
                 excessive_course_rate=rate>p['maximum_course_rate_deg_s'],
                 incomplete_alignment=~alignment).items():
             rejections[name]+=int(np.sum(bad))
+        if ceiling is not None:
+            rejections['at_or_above_speed_ceiling']+=int(np.sum(speed[closest]>=ceiling))
     spans=[];start=None;last=None
     for t,ok in zip(nt,good):
         if ok:
@@ -105,10 +114,10 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
             spans.append((start,last));start=None
     if start is not None:spans.append((start,last))
     receiver_spans=[];start=None;last=None
-    for t,v in zip(rt,speed):
-        if start is not None and (v<p['minimum_speed_mps'] or t-last>p['maximum_context_gap_s']):
+    for t,ok in zip(rt,in_band):
+        if start is not None and (not ok or t-last>p['maximum_context_gap_s']):
             receiver_spans.append((start,last));start=None
-        if v>=p['minimum_speed_mps']:
+        if ok:
             if start is None:start=float(t)
             last=float(t)
     if start is not None:receiver_spans.append((start,last))
@@ -124,7 +133,7 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
             # Strictly verify all speed observations inside this candidate, including
             # those not selected as closest to a navigation observation.
             used=(rt>=begin)&(rt<=end)
-            if not np.any(used) or np.any(speed[used]<p['minimum_speed_mps']):continue
+            if not np.any(used) or not np.all(in_band[used]):continue
             distance=None
             if minimum_distance is not None:
                 times=rt[used];speeds=speed[used]
@@ -142,6 +151,10 @@ def select_segments(nav,receiver,raw_runs,rejections=None,*,policy=None):
                 last_section=True,level_context_source='Group1 fused motion, screening only',
                 raw_guard_s=guard,scientific_eligible=False)
             if distance is not None:row['receiver_distance_m']=distance
+            # Added only under a ceiling, so earlier policies keep their sealed row format.
+            if ceiling is not None:
+                row['maximum_receiver_ground_speed_kmh']=float(np.max(speed[used])*3.6)
+                row['mean_receiver_ground_speed_kmh']=float(np.mean(speed[used])*3.6)
             out.append(row)
     return sorted(out,key=lambda r:(r['start_s'],r['end_s'],r['signature']))
 

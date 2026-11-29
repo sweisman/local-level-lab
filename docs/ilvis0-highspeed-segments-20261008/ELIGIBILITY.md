@@ -19,3 +19,7 @@ Fused navigation is used only for motion selection, never as an independent Eart
 The complete selected stretch is the primary joint fit. Fixed 4–10-minute sections check its residual consistency with the same fitted parameters; they are not independent trials or separate calibration fits. Selection records and criteria are frozen before fitting. Changing the policy requires a separately versioned inventory. Original recordings are preserved.
 
 Policy: `ilvis0-all-highspeed-level-segments-v1`. Technical selection SHA-256: `934dea342a64b716533732d7ab0e961d23709cf37499faf7cee8e4c386778809`.
+
+## Slower flight, selected separately
+
+A second, separately versioned rule keeps every rule above except speed. Every associated GPS receiver ground-speed observation must be at least 180 km/h and below 700 km/h. It selected [two intervals](../ilvis0-slower-legs/RESULT.md) totaling 9.2 minutes. They are candidates, not part of the 53, and neither is fitted. The two rules cannot select the same flight time. Policy: `ilvis0-slower-level-segments-v1`.
