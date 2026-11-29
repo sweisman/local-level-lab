@@ -105,6 +105,10 @@ study and its fits are unchanged.
 All 232 files were read, with no file rejected. All 26 software tests in the
 qualification report passed. [Saved counts and receipt](result.json)
 
+The saved scan is attached to the release `evidence-slower-flight-20261129`.
+Restore it before running the command below.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
+
 ```sh
 env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py \
   --workers 1 --threads 1 -- ~/venv/bin/python -m lll.ilvis0_slower_legs_report

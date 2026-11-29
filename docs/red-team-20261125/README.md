@@ -155,7 +155,7 @@ The fit lets accelerometer scale vary by 15% and gyro scale by 2%, so errors of 
 
 - It ran no new fits, so S1, S3 and S7 are diagnosed, not resolved.
 - It did not run the full test suite or the verifiers that read the reserved ESA recordings.
-- The security review of the participant server and app is in a separate note, held back from publication until its findings are fixed.
+- The security review of the participant server and app is in [a separate note](SECURITY.md). Of its 13 findings, nine are fixed, two are reduced and two minor ones are open.
 
 ## What can be done without new outside data
 

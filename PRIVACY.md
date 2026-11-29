@@ -25,6 +25,10 @@ and flight metadata; they are not rewritten into ground recordings.
 
 Bluetooth is used to connect to the selected IMU. Notifications show progress and
 announce completed blocks. Background recording uses a foreground service and wake lock.
+The app also declares the location permission. On Android 11 and earlier the system
+requires it before an app may search for Bluetooth devices. Otherwise only the older
+flight recorder and the instrument-test setting above use it; the stationary flow
+records no position from the phone.
 
 The app includes no analytics or advertising SDK. It does not collect contacts,
 account details or a hardware-derived participant ID. Uploads occur only when you
@@ -38,10 +42,21 @@ explicit consent to publish it under CC0. Entered location, dates, serial labels
 and linked identifiers can identify people. **The data are not anonymous.** Avoid
 precise home coordinates and private notes if you do not want them published.
 
+An upload is held until the server has analysed it. If the analysis succeeds and no
+earlier or removed session used the same session ID, the server then lists it publicly
+and opens it to download, together with the time it was received. No person reads it
+first. Until then, the session's status can be read by anyone who has the identifier
+the upload returned.
+
 The uploaded original remains unchanged. Contact the server operator with the session
-ID to request removal; copies already downloaded cannot be recalled.
+ID to request removal. The operator deletes the recording, its reports and its record,
+and the server refuses the same file if it is uploaded again. Copies already downloaded
+cannot be recalled.
 [Data licensing](DATA_LICENSE.md) explains third-party and historical data terms.
 
-The server retains hashed client-IP keys for rate limiting for approximately an hour,
-purged on later uploads. Hashing is not anonymization. Operator identities in the
+For rate limiting the server keeps a keyed hash of each uploading client's address for
+about an hour. The key stays on the server, and expired entries are deleted every ten
+minutes. Hashing is not anonymization. The server program writes no request log unless
+its operator turns one on; a hosting provider or proxy in front of it may keep its own
+log of addresses. Operator identities in the
 curation registry remain private; public records use opaque instrument identifiers.

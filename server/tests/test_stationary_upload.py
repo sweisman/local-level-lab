@@ -17,7 +17,9 @@ def test_stationary_upload_without_flight_or_gps_preserves_original_and_reports_
     app=create_app(tmp_path/'store'); client=TestClient(app)
     response=client.post('/api/v1/sessions',files={'file':('ground.zip',path.read_bytes())})
     assert response.status_code==201,response.text
-    ident=response.json()['id']; process(app.state.store)
+    ident=response.json()['id']
+    assert client.get('/api/v1/sessions').json()==[]
+    process(app.state.store)
     assert client.get('/api/v1/sessions').json()[0]['kind']=='stationary'
     result=client.get('/api/v1/sessions/'+ident).json()
     assert result['stationary_metadata']['latitude_deg']==-30.

@@ -58,20 +58,25 @@ Markdown for the technical evidence record; it is not a lightweight documentatio
 ~/venv/bin/lll-server --data /srv/lll serve --host 127.0.0.1 --port 8000
 ~/venv/bin/lll-server --data /srv/lll process
 ~/venv/bin/lll-server --data /srv/lll process --reprocess
+~/venv/bin/lll-server --data /srv/lll list
 ~/venv/bin/lll-server --data /srv/lll collate
 ~/venv/bin/lll-server --data /srv/lll export dump/
 ```
 
 Use a reverse proxy for TLS, upload limits and public deployment. Raw archives remain unchanged
-when generated reports are reprocessed. The [curation guide](CURATION.md) describes instrument
-registration, bench certification, session approval, migration and deployment constraints.
+when generated reports are reprocessed. The [curation guide](CURATION.md) describes release,
+hold and removal of uploads, instrument registration, bench certification, session approval,
+migration and deployment constraints.
 
 Public endpoints are upload and index at `/api/v1/sessions`, session metadata at
 `/api/v1/sessions/{id}`, original archives at `/api/v1/sessions/{id}/raw`, session reports at
-`/api/v1/sessions/{id}/report`, and the pooled report at `/report`.
+`/api/v1/sessions/{id}/report`, and the pooled report at `/report`. An upload is released
+automatically when `process` analyses it successfully. The index (`limit` up to 500, `offset`),
+archives, reports and the pooled report cover released sessions only.
 
 Configuration uses `LLL_DATA`, `LLL_MAX_UPLOAD_MB` (default 200), `LLL_MAX_UNCOMPRESSED_MB`
-(default 2000), and `LLL_UPLOADS_PER_HOUR` (default 20). Per-IP limits use the address seen
+(default 2000), `LLL_UPLOADS_PER_HOUR` (default 20) and `LLL_MAX_STORE_GB` (default 50, all
+stored uploads together). Per-IP limits use the address seen
 by the application, so configure trusted forwarding correctly behind a proxy.
 
 ## Android

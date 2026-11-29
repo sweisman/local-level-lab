@@ -135,6 +135,10 @@ The run charged 2,416 of its 3,618 allowed model evaluations and sealed 18
 fits. Nothing was refitted. All 14 software tests in the qualification
 report passed. [Saved metrics](fit-result.json)
 
+The saved fits are attached to the release `evidence-slower-flight-20261129`.
+Restore them before running the command below.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
+
 ```sh
 env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py \
   --workers 1 --threads 1 -- ~/venv/bin/python -m lll.ilvis0_slower_leg_fits_report

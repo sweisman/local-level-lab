@@ -25,12 +25,16 @@ a checkout.
 | Release tag | Contents | Unpacked | Compressed |
 |---|---|---:|---:|
 | `evidence-prediction-validation-20261109` | The 4,346 `fit.json` files of the [prediction validation](VALIDATION_CONTINUATION.md) study and its continuation | 6.5 GiB | 0.8 GiB |
+| `evidence-slower-flight-20261129` | The complete saved folders of the [scan for steady flight below 700 km/hour](ilvis0-slower-legs/RESULT.md) and of the [18 fits of its two intervals](ilvis0-slower-legs/FIT_RESULT.md): 1,322 files | 9.5 MiB | 0.8 MiB |
+| `evidence-stretch-checks-20261128` | The complete saved folders of the [disc-with-field check](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) and the [wider-gyro-offset check](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md), with their recovery runs: 1,721 files | 58.6 MiB | 8.5 MiB |
 
-Each archived file was read back and matched against its recorded SHA-256
-before the loose copy was removed from `data/`. The studies' manifests,
-journals, summaries and smaller artifacts stay in place, and the status
-command still works without the fits. Restore the fits before re-checking
-that study's saved-data report or hashing its artifacts. The release notes
+Each archived file was read back and matched against its recorded SHA-256.
+For the prediction validation release, the loose fits were then removed from
+`data/`. The studies' manifests, journals, summaries and smaller artifacts
+stay in place, and the status command still works without the fits. Restore
+the fits before re-checking that study's saved-data report or hashing its
+artifacts. The slower-flight and stretch-check releases are small and hold whole
+study folders, so a reader can rebuild those pages' tables from them. Each release's notes
 give the download, unpack and verification commands.
 
 ## Earlier pending evidence inventory

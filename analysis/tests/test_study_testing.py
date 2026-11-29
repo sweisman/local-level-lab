@@ -7,6 +7,12 @@ from lll.studies.artifacts import ArchiveStore
 from lll.studies.testing import run
 
 
+@pytest.fixture(autouse=True)
+def _own_keep_setting(monkeypatch):
+    """CI sets the keep flag for the whole suite, so each test here states its own setting."""
+    monkeypatch.delenv(testing.KEEP_RESTORED,raising=False)
+
+
 @pytest.mark.parametrize('stage',['create','send'])
 def test_socket_denial_stops_before_lock_restore_or_child_start(tmp_path,monkeypatch,stage):
     def denied(*a,**k):raise PermissionError('local socket denied')

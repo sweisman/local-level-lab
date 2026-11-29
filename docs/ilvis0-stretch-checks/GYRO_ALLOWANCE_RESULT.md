@@ -160,6 +160,10 @@ the recovery 3,461 of 3,618. Together they sealed 243 new fits. Nothing was
 refitted. [Saved metrics and receipt](gyro-allowance-result.json) ·
 [Review finding S1](../red-team-20261125/README.md#s1-only-one-gyro-offset-allowance-was-fitted)
 
+The saved fits are attached to the release `evidence-stretch-checks-20261128`.
+Restore them before running the command below.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
+
 ```sh
 env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py \
   --workers 1 --threads 1 -- ~/venv/bin/python -m lll.ilvis0_stretch_checks_report gyro-allowance

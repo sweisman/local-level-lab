@@ -9,7 +9,9 @@ description = "Local Level Lab upload server and public dataset"
 license = "AGPL-3.0-or-later"
 authors = [{ name = "Scott Weisman" }]
 requires-python = ">=3.11"
-dependencies = ["lll", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+# Floors exclude releases with known upload-parsing flaws: FastAPI 0.115.3 is the first to require
+# Starlette 0.40, and python-multipart 0.0.18 fixed a denial of service on malformed form data.
+dependencies = ["lll", "fastapi>=0.115.3", "uvicorn>=0.30", "python-multipart>=0.0.18"]
 
 [project.optional-dependencies]
 test = ["pytest", "httpx"]

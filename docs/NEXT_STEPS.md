@@ -12,7 +12,9 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 | Done | [Aircraft flight records compared](#finished-since-the-review) on 32 stretches | Nothing |
 | Done | [Search for steady flight below 700 km/hour](#finished-since-the-review) | Nothing |
 | Done | [Fits of the two intervals at 550 km/hour](#finished-since-the-review) | Nothing |
-| Proposed | [Measure the radius and the rotation rate](#proposed-on-data-already-held) | A fixed plan |
+| Running | [Can the fitting procedure tell which shape made a GPS track?](ilvis0-known-answer/PLAN.md) | 72 fits of tracks made from known settings |
+| Running | [What can one steady stretch measure?](ilvis0-parameter-information/PLAN.md) | Model runs on 27 stretches, no fits |
+| Proposed | [Measure the radius and the rotation rate](#proposed-on-data-already-held) | The result of the check above, then a fixed plan |
 | Proposed | [Check the 16 recovered intervals](#proposed-on-data-already-held) | A fixed plan |
 | Waiting | [NASA flight RF04 and ESA flight 187](#needs-records-from-outside) | Motion or antenna records held by others |
 | Waiting | [Confirmation on the reserved ESA flights](#before-confirmation-on-the-reserved-esa-flights) | Error limits and a fixed decision rule |

@@ -5,7 +5,24 @@
 
 # Provisional primary corpus (policy pilot-2, software 0.6.0)
 
-All structurally valid uploads remain public, unmodified CC0 archives. Publication does not confer scientific eligibility. Only a curator's local CLI can approve provenance; uploaded install IDs, unit IDs, synthetic flags and purported certificates cannot establish it.
+Every structurally valid upload is kept unmodified. It is released automatically, with no manual step, when `process` analyses it successfully. Released uploads are public CC0 archives. Release does not confer scientific eligibility. Only a curator's local CLI can approve provenance; uploaded install IDs, unit IDs, synthetic flags and purported certificates cannot establish it.
+
+## Release, hold and removal
+
+A released upload joins the public list, its original archive and report become downloadable, and `collate` and `export` include it. Entered location and notes are published as typed; nobody reads them first.
+
+`process` leaves an upload held in three cases: its analysis failed, an earlier upload or a removed session already carried its session ID (it may be an altered copy), or a curator holds it. Run `process` on a timer to make release hands-off.
+
+Use `lll-server --data /path/to/data` before each command:
+
+- `list` shows every upload as `released` or `held`, with the reason.
+- `release-session SESSION` publishes an upload that the automatic release left held.
+- `hold-session SESSION` takes a released upload out of public view. It stays held when analysed again.
+- `process --no-release` analyses without publishing, for an operator who wants to release by hand.
+- `remove-session SESSION` deletes the archive, its reports and its record, withdraws any approval, and blocks the same file from being uploaded again. Use it for a removal request.
+- After `hold-session` or `remove-session`, run `collate` and `export` again so the pooled report and the exported copy no longer include the session.
+
+Whoever holds the identifier returned by an upload can read that session's status and metadata before release. Sessions stored before the release step existed stay released.
 
 ## Operator workflow
 
@@ -28,7 +45,7 @@ Use `lll-server --data /path/to/data` before each command:
 ```
 
 3. **Before the flight**, run `certify-unit UNIT evidence.json`. It stamps approval time now; a supplied timestamp cannot backdate approval. Changing settings requires a new certificate. The checks are explicit curator attestations, not automatically inferred from a flight calibration.
-4. Upload and `process` the flight. Verify its physical provenance, then run `approve-session SESSION CERTIFICATE`. The export includes public provenance.json for auditing eligibility; it omits operator identities. Approval binds the exact archive hash to the registered instrument and its certificate. A later bench approval cannot qualify an earlier flight.
+4. Upload and `process` the flight. `process` analyses new uploads only; add `--retry-failed` to try failed or interrupted ones again. Verify its physical provenance, then run `approve-session SESSION CERTIFICATE`. The export includes public provenance.json for auditing eligibility; it omits operator identities. Approval binds the exact archive hash to the registered instrument and its certificate. A later bench approval cannot qualify an earlier flight.
 5. Run `collate`. `revoke-session SESSION` withdraws approval; rerun `collate` to regenerate the published report.
 
 There is no public administrative endpoint. Protect the data directory and CLI credentials. This is a controlled research corpus, not cryptographic proof of a physical flight: trusted curators must inspect evidence and prevent duplicate physical registrations.
@@ -64,7 +81,9 @@ To migrate all stored sessions, run `process --reprocess`, check failures, then 
 The standalone collation gate also excludes results whose analysis version is not 0.6.0 or whose
 convergence diagnostic is absent. Raw archives and their approval hashes remain unchanged.
 
-The server admits at most two concurrent uploads across workers sharing its SQLite database. Bodies are bounded before multipart parsing (archive limit plus 64 KiB framing allowance), spool to disk, and are hashed and validated in a worker thread. There are separate persistent hourly attempt and accepted-session quotas. Duplicate archives do not consume accepted quota. Admission leases expire after six minutes; requests time out after five. Deploy behind a reverse proxy with body, connection and rate limits, adequate temporary-disk capacity, and a single shared local data directory. Separate servers with separate SQLite databases do not share quotas.
+The server admits at most two concurrent uploads across workers sharing its SQLite database, and one at a time from any client address. A body that stops arriving for 20 seconds gives its slot back. Bodies are bounded before multipart parsing (archive limit plus 64 KiB framing allowance), spool to disk, and are hashed and validated in a worker thread. The archive's directory is bounded before its member list is read. There are separate persistent hourly attempt and accepted-session quotas, both per client address; the install ID carries no quota because the uploader types it. Duplicate archives do not consume accepted quota. All stored uploads together are capped by `LLL_MAX_STORE_GB` (default 50). Admission leases expire after six minutes; requests time out after five.
+
+Client addresses are stored only as a keyed hash for about an hour. The key is the file `address-key` in the data directory; keep it private. Expired entries are deleted on each upload and every ten minutes. `serve` writes no request log unless `--access-log` is given. A reverse proxy keeps its own log: set its retention to match [the privacy statement](../PRIVACY.md), and have it pass the client address in `X-Forwarded-For` from the local host, or every participant shares one quota. Deploy behind a reverse proxy with body, connection and rate limits, adequate temporary-disk capacity, and a single shared local data directory. Separate servers with separate SQLite databases do not share quotas.
 
 Android journals preserve complete local records across process death. Recovery truncates incomplete tails and conservatively excludes the session from primary results. Upload jobs use immutable snapshots and the destination selected at consent time. Legacy gzip recordings can still be shared; start a new session to record with journals.
 

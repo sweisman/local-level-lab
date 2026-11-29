@@ -111,7 +111,9 @@ checkout with their evidence, and any available evidence still has to pass
 the original checks. A public CI pass covers software and available public
 evidence. It cannot substitute for a complete local replay.
 
-The GitHub job sets `LLL_TEST_KEEP_RESTORED_FIXTURES=1`. With that setting the
+Before the long suite, the GitHub job checks that no page listed in a study
+folder's evidence receipt has been edited. That check needs no archive files
+and fails within minutes. The job also sets `LLL_TEST_KEEP_RESTORED_FIXTURES=1`. With that setting the
 runner still compares every restored file with its recorded SHA-256 after the
 tests, so a test that alters a fixture fails the job. It then leaves the files
 in place and does not read the archive packs a second time, because the hosted

@@ -79,6 +79,10 @@ sealed 104 new fits. Nothing was refitted. Six focused software tests passed
 before launch. [Saved metrics and receipt](disc-field-result.json) ·
 [Review finding S3](../red-team-20261125/README.md#s3-the-disc-was-rarely-given-the-background-field)
 
+The saved fits are attached to the release `evidence-stretch-checks-20261128`.
+Restore them before running the command below.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
+
 ```sh
 env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py \
   --workers 1 --threads 1 -- ~/venv/bin/python -m lll.ilvis0_stretch_checks_report disc-field
