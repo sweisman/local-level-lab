@@ -14,7 +14,7 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 | Done | [Fits of the two intervals at 550 km/hour](#finished-since-the-review) | Nothing |
 | Done | [Can the fitting procedure tell which shape made a GPS track?](#finished-since-the-review) | Nothing |
 | Done | [What one steady stretch can measure](#finished-since-the-review) | Nothing |
-| Proposed | [Find what a disc's fit needs to finish](#proposed-on-data-already-held) | A fixed plan |
+| Running | [Find what a disc's fit needs to finish](ilvis0-known-answer-search/PLAN.md) | 96 searches of tracks made from known settings |
 | Proposed | [Measure the radius and the rotation rate](#proposed-on-data-already-held) | The check above, then a fixed plan |
 | Proposed | [Check the 16 recovered intervals](#proposed-on-data-already-held) | A fixed plan |
 | Waiting | [NASA flight RF04 and ESA flight 187](#needs-records-from-outside) | Motion or antenna records held by others |
@@ -35,7 +35,7 @@ An [adversarial review](red-team-20261125/README.md) of the saved fits found no 
 
 ## Proposed on data already held
 
-- **Find what a disc's fit needs to finish.** The known-answer check showed that 200 evaluations from one start often leave a disc's fit short of its best. On tracks a disc made, the best cost is known, so the number of evaluations and starts needed to reach it can be measured. Every candidate would then get that same allowance on the real stretches. Until then the published disc costs stand as upper limits. [Known-answer result](ilvis0-known-answer/RESULT.md)
+- **Find what a disc's fit needs to finish (running).** The known-answer check showed that 200 evaluations from one start often leave a disc's fit short of its best. On tracks a disc made, the best cost is known, so the searching needed to reach it can be measured. Under a plan fixed in advance, each of the 12 made tracks is fitted by the candidate that made it, with the published fit repeated for up to five rounds from three different starts. A control starts from the known instrument settings. If an allowance recovers every case, every candidate would then get that same allowance on real stretches. If none does, the next step is a change of solving method. Until then the published disc costs stand as upper limits. [Plan](ilvis0-known-answer-search/PLAN.md) · [Known-answer result](ilvis0-known-answer/RESULT.md)
 - **Measure the radius and the rotation rate.** Fit the globe's size, its turning and the background rotation freely and report each with its spread across flight dates. The parameter-information check shows what a plan needs: rotation and turning fitted and reported together, results at every gyro-offset allowance, and the spread across flight dates as the measure of uncertainty. The plan should also take its evaluation allowance from the check above, because most fits of this kind do not finish in 200 evaluations. [What one stretch can measure](ilvis0-parameter-information/RESULT.md) · [Rotation field](ROTATION_FIELD.md)
 - **Check the 16 recovered intervals.** Before any is fitted, each needs a check of the information it carries about the fitted parameters, and a fixed fitting plan.
 

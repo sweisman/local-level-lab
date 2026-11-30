@@ -144,7 +144,9 @@ part, so the steps were small enough.
   tests run before the study was frozen.
 
 The tables are rebuilt from the 27 sealed sensitivity files by the command
-below. Those files are not yet attached to a release.
+below. The files are attached to the release
+`evidence-procedure-checks-20261130`. Restore them before running it.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
 
 ```sh
 env PYTHONPATH=analysis python analysis/tests/run_numerical.py --workers 1 --threads 1 -- python -m lll.ilvis0_parameter_information_report --joint

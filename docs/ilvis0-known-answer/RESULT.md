@@ -258,8 +258,10 @@ track.
   [`tests.xml`](tests.xml) record the stretches, the known settings, the
   bound sources and the tests run before the study was frozen.
 
-The tables are rebuilt from the 72 sealed fits by the command below. Those
-files are not yet attached to a release.
+The tables are rebuilt from the 72 sealed fits by the command below. The
+fits are attached to the release `evidence-procedure-checks-20261130`.
+Restore them before running it.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
 
 ```sh
 env PYTHONPATH=analysis python analysis/tests/run_numerical.py --workers 1 --threads 1 -- python -m lll.ilvis0_known_answer_report
