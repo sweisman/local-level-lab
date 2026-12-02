@@ -237,7 +237,10 @@ had recovered without meeting the stopping check.
   at the known cost of 4.82. The wrong candidates were not searched further
   here, so this check cannot say which candidate would end lowest.
 - **Next.** A change of solving method, tested on these tracks before any
-  real stretch is refitted. It needs its own fixed plan.
+  real stretch is refitted. It needs its own fixed plan. That check is now
+  running: the fit is repeated until its stopping check is met, on these
+  cases and on 45 new ones.
+  [Plan of that check](../ilvis0-known-answer-finish/PLAN.md)
 
 ## Limits
 
@@ -277,7 +280,9 @@ stopped with an error.
   run before the study was frozen.
 
 The tables are rebuilt from the 96 sealed searches by the command below. The
-sealed searches are kept locally and are not yet attached to a release.
+searches are attached to the release `evidence-known-answer-search-20261202`.
+Restore them before running it.
+[Release files](../REPOSITORY_STORAGE.md#large-evidence-kept-as-release-files)
 
 ```sh
 env PYTHONPATH=analysis python analysis/tests/run_numerical.py --workers 1 --threads 1 -- python -m lll.ilvis0_known_answer_search_report
