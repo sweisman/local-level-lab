@@ -221,7 +221,10 @@ limits, which is the kind of answer the procedure did not finish here.
   unknown. The check gives no corrected ratio.
 - **A next check.** Find how many evaluations and starts a disc's fit needs
   to get back to a track it made. Then give every candidate that same
-  allowance on the real stretches. This needs its own fixed plan.
+  allowance on the real stretches. This needs its own fixed plan. That check
+  has since run: five rounds recovered 23 of 24 cases, one short of its
+  rule, so no allowance was adopted.
+  [Repeated search](../ilvis0-known-answer-search/RESULT.md)
 
 ## Limits
 
