@@ -237,10 +237,11 @@ had recovered without meeting the stopping check.
   at the known cost of 4.82. The wrong candidates were not searched further
   here, so this check cannot say which candidate would end lowest.
 - **Next.** A change of solving method, tested on these tracks before any
-  real stretch is refitted. It needs its own fixed plan. That check is now
-  running: the fit is repeated until its stopping check is met, on these
-  cases and on 45 new ones.
-  [Plan of that check](../ilvis0-known-answer-finish/PLAN.md)
+  real stretch is refitted. It needs its own fixed plan. That check has
+  since run: the fit was repeated until its stopping check was met, on
+  these cases and on 45 new ones. One search met the stopping check without
+  recovering, so that rule was not adopted either.
+  [Result of that check](../ilvis0-known-answer-finish/RESULT.md)
 
 ## Limits
 
