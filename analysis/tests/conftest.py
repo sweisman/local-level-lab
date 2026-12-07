@@ -17,16 +17,102 @@ def prioritize_peak_memory_tests(items):
                .rsplit('/', 1)[-1] not in PEAK_MEMORY_MODULES)
 
 
+# The suite can be split into parts that separate machines run side by side. A file's part is fixed
+# by its path alone. Each file therefore runs in exactly one part, a new file needs no list to be
+# updated, and all of a file's tests stay together in their order.
+# Set this to 'K/N', such as '2/4', to run part K of N. Unset, every test runs.
+PART = 'LLL_TEST_PART'
+# Changing this text deals the files out differently. This one was picked for four parts: on the
+# hosted run times of December 2026 its slowest part was within 4% of an even share.
+DEAL = 'deal-62:'
+
+
+def requested_part(text):
+    """Read 'K/N'. Anything else stops the run: a misread part must not pass as a complete suite."""
+    import re
+
+    found = re.fullmatch(r'([1-9][0-9]*)/([1-9][0-9]*)', text)
+    if not found or int(found[1]) > int(found[2]):
+        raise pytest.UsageError(f'{PART} must be K/N with 1 <= K <= N, such as 2/4: {text!r}')
+    return int(found[1]), int(found[2])
+
+
+def part_of(name, parts):
+    """The part, counted from 1, that runs the test file with this path below the repository."""
+    import hashlib
+
+    return int.from_bytes(hashlib.sha256((DEAL+name).encode()).digest()[:8], 'big') % parts+1
+
+
+def split_parts(items, root, text, everywhere=()):
+    """Return the requested part's tests and the tests left to the other parts.
+
+    A file named in `everywhere` runs in every part.
+    """
+    import os
+
+    part, parts = requested_part(text)
+    kept, left = [], []
+    for item in items:
+        name = os.path.relpath(item.path, root).replace(os.sep, '/')
+        mine = item.path.name in everywhere or part_of(name, parts) == part
+        (kept if mine else left).append(item)
+    return kept, left
+
+
+def choose_part(config, items, root, everywhere=()):
+    """Keep the requested part's tests in a pytest run. Without a request, keep them all."""
+    import os
+
+    # Taken out of the environment, so a test that starts its own pytest run gets all of its tests.
+    text = os.environ.pop(PART, None)
+    if text is None:
+        return
+    kept, left = split_parts(items, root, text, everywhere)
+    config.hook.pytest_deselected(items=left)
+    items[:] = kept
+
+
+_ONE_THREAD_STARTED = []
+
+
+def one_thread_for_linear_programs():
+    """Start the linear-program solver's shared worker pool with one thread, once in this process.
+
+    The solver keeps one pool for the whole process, sized by its first call. A later call that asks
+    for a different number of threads returns without solving. The library asks for one thread, so
+    its tests passed or failed according to which test had used the solver first.
+    """
+    if _ONE_THREAD_STARTED:
+        return
+    _ONE_THREAD_STARTED.append(True)
+    import warnings
+
+    from scipy.optimize import OptimizeWarning, linprog
+
+    with warnings.catch_warnings():
+        warnings.filterwarnings('ignore', message='Unrecognized options detected', category=OptimizeWarning)
+        fit = linprog([1.], bounds=[(0., 1.)], method='highs', options=dict(threads=1))
+    if not fit.success:
+        raise RuntimeError('the linear-program solver had already started with another number of threads: '
+                           + str(fit.message))
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_setup(item):
+    # Before the test's own fixtures. The peak-memory controls must start without extra memory in use.
+    if item.path.name not in PEAK_MEMORY_MODULES:
+        one_thread_for_linear_programs()
+
+
 def pytest_collection_modifyitems(config, items):
     prioritize_peak_memory_tests(items)
     import os
     from pathlib import Path
 
-    import suite_parts
-
     root = Path(__file__).resolve().parents[2]
     # The peak-memory controls are a phase of their own, so they run in every part.
-    suite_parts.choose(config, items, root, everywhere=PEAK_MEMORY_MODULES)
+    choose_part(config, items, root, everywhere=PEAK_MEMORY_MODULES)
     if os.environ.get('LLL_PUBLIC_CHECKOUT_TESTS') != '1':
         return
 

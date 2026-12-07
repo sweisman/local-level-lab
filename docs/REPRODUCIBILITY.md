@@ -132,6 +132,14 @@ any failure. Setting `LLL_TEST_PART=2/4` runs part 2 of 4 on any checkout in the
 same way. Without the setting every test runs, and a value that is not a part
 stops the run.
 
+The first split run found tests whose result depended on which test ran before
+them. The linear-program solver keeps one pool of worker threads for a whole
+process and sizes it at its first call. A later call that asks for a different
+number of threads returns without solving. The library asks for one thread, so
+the tests now start the solver with one thread before the first test that could
+use it. A program that calls the solver with its default threads first, and then
+calls this library, meets the same failure.
+
 For a full local run that must survive the command session ending, use
 `test-detached` with the same thread options. Its `run.log`, status and XML
 reports remain in `data/study-test-runtime`. Wait for `state: complete` and
