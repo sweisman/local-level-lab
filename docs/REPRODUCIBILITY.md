@@ -121,6 +121,17 @@ checkout is discarded. Use the setting only on a checkout that will be thrown
 away. A local run without it deletes its temporary copies as before. A newer
 push to the same branch cancels the job still running for the older one.
 
+The GitHub job runs the suite as four parts side by side. Each part is a
+separate machine with its own checkout and its own restored fixtures, so the
+wait is set by the slowest part instead of the whole suite. A test file's part
+is fixed by its path. Every file therefore runs in exactly one part, all of its
+tests stay together in their usual order, and a new file needs no list to be
+updated. The peak-memory tests run first in every part. A test checks that the
+job starts every part, because a part left out would skip its files without
+any failure. Setting `LLL_TEST_PART=2/4` runs part 2 of 4 on any checkout in the
+same way. Without the setting every test runs, and a value that is not a part
+stops the run.
+
 For a full local run that must survive the command session ending, use
 `test-detached` with the same thread options. Its `run.log`, status and XML
 reports remain in `data/study-test-runtime`. Wait for `state: complete` and

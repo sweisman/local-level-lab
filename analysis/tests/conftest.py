@@ -17,18 +17,22 @@ def prioritize_peak_memory_tests(items):
                .rsplit('/', 1)[-1] not in PEAK_MEMORY_MODULES)
 
 
-def pytest_collection_modifyitems(items):
+def pytest_collection_modifyitems(config, items):
     prioritize_peak_memory_tests(items)
     import os
+    from pathlib import Path
 
+    import suite_parts
+
+    root = Path(__file__).resolve().parents[2]
+    # The peak-memory controls are a phase of their own, so they run in every part.
+    suite_parts.choose(config, items, root, everywhere=PEAK_MEMORY_MODULES)
     if os.environ.get('LLL_PUBLIC_CHECKOUT_TESTS') != '1':
         return
-    from pathlib import Path
 
     from closed_evidence_fixtures import missing_by_node
     from lll.studies.readers import evidence
 
-    root = Path(__file__).resolve().parents[2]
     _, catalog = evidence(str(root))
     missing = missing_by_node(root, catalog['paths'])
     for item in items:

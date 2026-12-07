@@ -25,6 +25,8 @@ process-wide peak-memory limits run first; otherwise memory used by unrelated
 earlier tests can make those limits fail. Historical source-bound tests check
 that changed checkout code cannot reuse an old qualification receipt. Reproduce
 the original passing calculation from its frozen source snapshot and environment.
+The GitHub job runs the same command as four parts side by side; see
+[Reproducibility](REPRODUCIBILITY.md).
 
 Synthetic sessions are excluded from ordinary collation; the example explicitly enables them.
 Analysis produces a machine-readable result and an HTML report. Neither a software quality label
