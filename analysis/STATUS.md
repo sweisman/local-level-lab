@@ -104,6 +104,19 @@ The service does not restart by itself, because every restart seals the tasks in
 progress as interrupted. It ends at a reboot, and at logout unless lingering is
 enabled for the account. Run the same command again afterwards.
 
+The December fixed-globe continuations seal each round separately. Start or resume
+the sequence with these two user services from the repository. The second waits
+for the first study's final receipt, verifies the three results, runs the 11-interval
+audit, and checks both prerequisites before starting the 16-interval fits.
+Each new primary or repeat phase appears in the canonical study status. A completed
+phase is verified and reused when the sequence resumes. Use the actual checkout and
+interpreter paths on the host.
+
+```sh
+systemd-run --user --collect --unit=lll-standard-continuation-v1 --working-directory="$PWD" --setenv=PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --workers 2 --threads 1 -- ~/venv/bin/python -m lll.ilvis0_standard_continuation run
+systemd-run --user --collect --unit=lll-recovered-sequence-v1 --working-directory="$PWD" --setenv=PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --workers 2 --threads 1 --reserved-threads 2 -- ~/venv/bin/python -m lll.ilvis0_recovered_sequence run
+```
+
 Completion records take precedence over stale progress snapshots after their
 manifest and summary hashes are checked. While work is unfinished, known task
 results supply progress and immutable receipt chains supply charged-call counts.
