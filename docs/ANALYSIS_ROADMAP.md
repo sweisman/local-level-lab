@@ -39,6 +39,8 @@ Public raw file access and usable flight geometry remain unverified for it.
 
 ## Dependency-ordered backlog
 
+The next NASA work compares [three continued standard-globe fits](ilvis0-standard-continuation/PLAN.md), then checks [installation, timing and parameter sensitivity on 11 additional intervals](ilvis0-receiver-information/PLAN.md). The [16-interval fitting plan](ilvis0-recovered-fits/PLAN.md) fixes its repeat and comparison rules before the first observed search.
+
 For R01, the [comparison of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
 found that gyro offsets and gravity moved alongside radius. Even on dates
 where the standard fit met its stopping check, the cost fell by up to 17%.

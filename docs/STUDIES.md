@@ -50,6 +50,8 @@ These look at the recorded turning directly, apart from the full fit.
 
 ## Review of the result and the checks that followed
 
+Three follow-ups have fixed plans. They cover [extra fitting time for the standard globe](ilvis0-standard-continuation/PLAN.md), [instrument setup and timing on 11 intervals](ilvis0-receiver-information/PLAN.md), and [primary and repeat fits on the earlier 16 intervals](ilvis0-recovered-fits/PLAN.md).
+
 A review tried to break the fitted result, then ran the checks it called for. Its comparison with the aircraft's own flight records is listed under [outside records](#outside-records-of-how-the-nasa-aircraft-moved).
 
 | Study | What it found |

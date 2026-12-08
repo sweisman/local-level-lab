@@ -6,6 +6,9 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 
 | Status | Work | Waiting on |
 | --- | --- | --- |
+| Planned | [Continue the standard globe on three control dates](ilvis0-standard-continuation/PLAN.md) | Compare both archived free-globe costs with the fixed fit after further searching |
+| Planned | [Audit the 11 additional GPS-selected intervals](ilvis0-receiver-information/PLAN.md) | Verify installation and timing before evaluating parameter sensitivity |
+| Planned | [Fit and repeat the 16 recovered intervals](ilvis0-recovered-fits/PLAN.md) | Completion of the preceding checks and qualification of the fitting procedure |
 | Done | [Larger gyro-offset allowances](#finished-since-the-review) on one stretch per flight date | Nothing |
 | Done | [A disc with the background field](#finished-since-the-review) on all 53 stretches | Nothing |
 | Done | [Selection repeated without the navigation-status flag](#finished-since-the-review) | Nothing |

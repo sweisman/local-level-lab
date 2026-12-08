@@ -21,8 +21,9 @@ def request(root, *, sources, output, report):
     return qualify(root, sources=sources, environment=runtime_environment(), output=output, report=report)
 
 
-def prepare(root, *, identity, scope, adapter, plan, sources, qualification, tests, inputs, tasks, wall_s):
-    """Check the software and recovery qualifications, stage them and freeze one single-worker study."""
+def prepare(root, *, identity, scope, adapter, plan, sources, qualification, tests, inputs, tasks, wall_s,
+            workers=1):
+    """Check the software and recovery qualifications and freeze the declared workers."""
     from .ilvis0_control_shards import runtime_environment
     from .studies.artifacts import atomic, encoded
     from .studies.qualification import checked
@@ -50,6 +51,6 @@ def prepare(root, *, identity, scope, adapter, plan, sources, qualification, tes
             atomic(path, value)
         inputs[key] = path.relative_to(root).as_posix()
     definition = dict(id=identity, scope=scope, adapter=adapter, sources=sorted(set(sources+[plan])),
-        inputs=inputs, tasks=tasks, workers=1, threads=1, maximum_wall_s=wall_s)
+        inputs=inputs, tasks=tasks, workers=workers, threads=1, maximum_wall_s=wall_s)
     manifest = Definition.from_dict(definition, root).prepare(root)
     return dict(study=identity, tasks=len(tasks), limits=manifest['limits'], allocation=manifest['allocation'])
