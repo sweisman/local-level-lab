@@ -3,17 +3,24 @@ package io.github.sweisman.locallevellab.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
+import android.companion.AssociationRequest
+import android.companion.BluetoothLeDeviceFilter
+import android.companion.CompanionDeviceManager
 import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +33,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -53,7 +61,7 @@ import io.github.sweisman.locallevellab.recording.imu.Variant
 
 fun bluetoothPermissions(): Array<String> =
     if (Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
-    else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+    else emptyArray()
 
 fun hasBluetoothPermissions(ctx: Context) =
     bluetoothPermissions().all { ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED }
@@ -113,6 +121,8 @@ fun ImuSettings(nav: androidx.navigation.NavController) {
         bonded.forEach { d ->
             Text("${d.name ?: "unnamed"}", Modifier.fillMaxWidth().clickable { choose(d.address, d.name ?: "") }.padding(vertical = 8.dp))
         }
+    } else if (Build.VERSION.SDK_INT < 31) {
+        LegacyBlePicker(::choose)
     } else {
         val found = remember { mutableStateListOf<Pair<String, String>>() }
         var scanning by remember { mutableStateOf(false) }
@@ -173,6 +183,43 @@ fun ImuSettings(nav: androidx.navigation.NavController) {
     SwitchRow("Next bench session: auto-zero ON (polarity test)", autoOn) { autoOn = it; p.benchAutoZeroOn = it }
     Para("Only for a bench session made while this is on. Compare it with one made with it off: test with a known slow turn whether auto-zero removes steady motion. Stationary participant recordings always force it off.", muted = true)
     OutlinedButton({ RecorderService.dropLink(ctx) }, Modifier.fillMaxWidth()) { Text("Disconnect test: drop the link, reconnect in 5 s") }
+}
+
+/** Android 8–11 can show nearby devices in a system picker without granting app location access. */
+@Suppress("DEPRECATION")
+@Composable
+private fun LegacyBlePicker(choose: (String, String) -> Unit) {
+    val context = LocalContext.current
+    val manager = remember { context.getSystemService(CompanionDeviceManager::class.java) }
+    var error by remember { mutableStateOf("") }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val device = result.data?.getParcelableExtra<ScanResult>(CompanionDeviceManager.EXTRA_DEVICE)?.device
+            if (device != null) choose(device.address, device.name.orEmpty())
+            else error = "Android did not return a Bluetooth LE device."
+        }
+    }
+    if (manager != null && context.packageManager.hasSystemFeature(PackageManager.FEATURE_COMPANION_DEVICE_SETUP)) {
+        OutlinedButton({
+            error = ""
+            val request = AssociationRequest.Builder().addDeviceFilter(BluetoothLeDeviceFilter.Builder().build()).build()
+            runCatching {
+                manager.associate(request, object : CompanionDeviceManager.Callback() {
+                    override fun onDeviceFound(chooserLauncher: IntentSender) {
+                        picker.launch(IntentSenderRequest.Builder(chooserLauncher).build())
+                    }
+                    override fun onFailure(reason: CharSequence?) { error = reason?.toString() ?: "Device search failed." }
+                }, null)
+            }.onFailure { error = "Android could not open the device picker." }
+        }, Modifier.fillMaxWidth()) { Text("Choose a nearby IMU") }
+    }
+    if (error.isNotEmpty()) Para(error)
+    var address by remember { mutableStateOf("") }
+    OutlinedTextField(value = address, onValueChange = { address = it.trim().uppercase(java.util.Locale.ROOT) },
+        label = { Text("Known Bluetooth address") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+    OutlinedButton({ choose(address, "") }, enabled = BluetoothAdapter.checkBluetoothAddress(address)) {
+        Text("Use this address")
+    }
 }
 
 // ---------- dashboard pieces ----------

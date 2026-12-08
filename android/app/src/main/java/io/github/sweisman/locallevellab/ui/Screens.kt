@@ -195,7 +195,6 @@ fun SettingsScreen(nav: NavController) {
     val p = remember { Prefs(ctx) }
     var url by remember { mutableStateOf(p.serverUrl) }
     var unmetered by remember { mutableStateOf(p.unmeteredOnly) }
-    var calLat by remember { mutableStateOf(p.shareCalLatitude) }
     var calMin by remember { mutableIntStateOf(p.calPositionMinutes) }
     var driftMin by remember { mutableIntStateOf(p.driftMinutes) }
     Page("Settings", nav) {
@@ -205,8 +204,6 @@ fun SettingsScreen(nav: NavController) {
             modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
         Para("Uploads go only to this address, and only when you tap Upload. It must start with https://.", muted = true)
         SwitchRow("Upload on Wi-Fi only", unmetered) { unmetered = it; p.unmeteredOnly = it }
-        SwitchRow("Save calibration latitude (rounded to 0.5°)", calLat) { calLat = it; p.shareCalLatitude = it }
-        Para("This optional legacy bench setting stores a coarse location. New stationary recordings use the location you enter; the rate diagnostic does not use latitude.", muted = true)
         Stepper("Calibration minutes per position", calMin, 2..15) { calMin = it; p.calPositionMinutes = it }
         Stepper("Drift run minutes", driftMin, 10..240, step = 10) { driftMin = it; p.driftMinutes = it }
         HorizontalDivider(Modifier.padding(vertical = 12.dp))

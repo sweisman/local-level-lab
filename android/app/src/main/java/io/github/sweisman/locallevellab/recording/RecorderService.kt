@@ -12,13 +12,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
-import android.location.GnssStatus
-import android.location.Location
-import android.location.LocationListener
-import android.location.LocationManager
 import android.os.BatteryManager
 import android.os.Build
-import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.IBinder
@@ -46,9 +41,6 @@ import java.io.OutputStreamWriter
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.zip.GZIPOutputStream
-import kotlin.math.cos
-import kotlin.math.floor
-import kotlin.math.sin
 
 /** One gzip CSV member appended to a stream file. Values are written exactly as delivered. */
 private class CsvGz(file: File, header: String) {
@@ -95,8 +87,8 @@ private class ImuWriter(file: File) {
 
 /**
  * Foreground service that owns the IMU link and records one phase of a session at a time (a
- * calibration position, a drift run, the placement check or the flight). Every Bluetooth read,
- * GNSS fix and file write happens on one background thread, so the screen can be off and the
+ * stationary block, a bench calibration position or a drift run). Every Bluetooth read
+ * and file write happens on one background thread, so the screen can be off and the
  * app in the background. If Android kills the service it restarts and resumes the phase.
  *
  * Between phases the link stays up for a while, so the screens can show the IMU's orientation
@@ -105,7 +97,6 @@ private class ImuWriter(file: File) {
 class RecorderService : Service(), ImuLink.Listener {
     private lateinit var thread: HandlerThread
     private lateinit var handler: Handler
-    private var lm: LocationManager? = null
     private var wake: PowerManager.WakeLock? = null
     private lateinit var prefs: Prefs
 
@@ -133,7 +124,6 @@ class RecorderService : Service(), ImuLink.Listener {
     private var startNs = 0L
     private var targetStillS = 0.0
     private var imuOut: ImuWriter? = null
-    private var gnss: CsvGz? = null
     private var events: CsvGz? = null
     private var drops = 0
 
@@ -144,16 +134,6 @@ class RecorderService : Service(), ImuLink.Listener {
     private val gyroRing = ArrayDeque<DoubleArray>()  // 1-s gyro means over the last 5 min
     private var displayBias: DoubleArray? = null
     private val calSums = HashMap<String, DoubleArray>()  // per-position gyro sums for display bias
-    private var refGravity: DoubleArray? = null
-    private var refBlocks = 0
-    private var shiftBlocks = 0
-    private var lastFixNs = 0L
-    private var lastVz = 0.0
-    private var lastAlt = Double.NaN
-    private val accum = HashMap<Transport.Model, Double>()
-    private var transportAccum = 0.0
-    private var sats = 0
-
     // reminders to turn the IMU
     private var nextTurnAtMs = 0L
     private var turnAlerted = false
@@ -166,7 +146,6 @@ class RecorderService : Service(), ImuLink.Listener {
         thread = HandlerThread("lll-recorder").apply { start() }
         handler = Handler(thread.looper)
         recovery = RecoveryLoop({ handler.postDelayed(it, 5000) }, { handler.removeCallbacks(it) })
-        lm = getSystemService(LocationManager::class.java)
         handler.post(batteryTick)
     }
 
@@ -189,8 +168,7 @@ class RecorderService : Service(), ImuLink.Listener {
                 val sid = intent.getStringExtra(EXTRA_SESSION) ?: return START_STICKY
                 val ph = intent.getStringExtra(EXTRA_PHASE) ?: return START_STICKY
                 val target = intent.getDoubleExtra(EXTRA_TARGET_STILL_S, 0.0)
-                val allowNoGps = intent.getBooleanExtra("allow_no_gps", false)
-                handler.post { startPhase(sid, ph, target, allowNoGps = allowNoGps) }
+                handler.post { startPhase(sid, ph, target) }
             }
             ACTION_STOP -> handler.post { stopPhase() }
             ACTION_EVENT -> {
@@ -224,10 +202,7 @@ class RecorderService : Service(), ImuLink.Listener {
     private fun goForeground(text: String) {
         val n = notification(text)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            var type = 0
-            if (canConnect()) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-            if (hasPerm(Manifest.permission.ACCESS_FINE_LOCATION)) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-            if (type != 0) startForeground(NOTIF_ID, n, type) else startForeground(NOTIF_ID, n)
+            startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
         } else startForeground(NOTIF_ID, n)
     }
 
@@ -355,18 +330,11 @@ class RecorderService : Service(), ImuLink.Listener {
     // ---- phases ----
 
     @SuppressLint("MissingPermission")
-    private fun startPhase(sessionId: String, ph: String, target: Double, resume: Boolean = false, allowNoGps: Boolean = false) {
+    private fun startPhase(sessionId: String, ph: String, target: Double, resume: Boolean = false) {
         synchronized(SessionStore) {
         if (resume && (prefs.activeSession != sessionId || prefs.activePhase != ph)) return
         recovery.clear()
-        var flightStartedWithoutFix = false
-        if (ph == "flight") {
-            if (!hasPerm(Manifest.permission.ACCESS_FINE_LOCATION)) { fail("Precise location permission is required"); return }
-            val fresh = lastFixNs > 0 && SystemClock.elapsedRealtimeNanos() - lastFixNs < 30_000_000_000L && Live.state.value.hAccM < 100
-            if (!fresh && !allowNoGps && !resume) { fail("GPS is missing or stale; acknowledge this on the placement screen"); return }
-            flightStartedWithoutFix = !fresh
-        }
-        if (phase == "placement_check" && ph == "flight" && session?.id == sessionId) closePhase()
+        if (ph == "flight" || ph == "placement_check") { fail("Historical aircraft sessions are read-only"); return }
         if (phase != null) { fail("Stop the current phase first"); return }
         handler.removeCallbacks(idleStop)
         val s = SessionStore.load(this, sessionId) ?: run { fail("session not found"); return }
@@ -393,7 +361,6 @@ class RecorderService : Service(), ImuLink.Listener {
             } else fail("Wait for verified IMU settings, then start recording")
             return
         }
-        if (ph == "flight" && !hasPerm(Manifest.permission.ACCESS_FINE_LOCATION)) { fail("Precise location permission is required for flight recording"); return }
         if (resume || File(s.dir, "recording.marker").exists()) {
             var lost = 0L
             for (name in listOf("imu.bin", "gnss.csv", "events.csv")) lost += Journal.repair(File(s.dir, name + ".journal"), name == "imu.bin")
@@ -407,11 +374,10 @@ class RecorderService : Service(), ImuLink.Listener {
         phase = ph; targetStillS = target
         startNs = if (resume) prefs.activeStartNs else SystemClock.elapsedRealtimeNanos()
         if (!resume) { prefs.activeSession = sessionId; prefs.activePhase = ph; prefs.activeStartNs = startNs; prefs.activeTargetStillS = target.toFloat() }
-        stillS = 0.0; streak = 0.0; refGravity = null; refBlocks = 0; shiftBlocks = 0; drops = 0
-        accum.clear(); transportAccum = 0.0; lastFixNs = 0L; gyroRing.clear(); lastAlt = Double.NaN
+        stillS = 0.0; streak = 0.0; drops = 0
+        gyroRing.clear()
         displayBias = s.local.optJSONArray("display_bias")?.let { a -> DoubleArray(3) { a.getDouble(it) } }
-        val inAircraft = ph == "flight" || ph == "placement_check"
-        block = if (inAircraft) BlockStats(0.25, 0.03) else BlockStats(0.06, 0.006)
+        block = BlockStats(0.06, 0.006)
         blockStartNs = 0L; gyroInBlock = 0
 
         wake = wake ?: getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "lll:recording").apply {
@@ -419,15 +385,6 @@ class RecorderService : Service(), ImuLink.Listener {
         }
         events = CsvGz(File(s.dir, "events.csv.journal"), "t_ns,kind,detail")
         event(if (resume) "phase_resume" else "phase_start", ph)
-        if (ph == "flight") {
-            // Preserve a fresh phone-clock anchor even when there is no GNSS. This is
-            // a wall-clock observation, not a claim that the phone clock is correct.
-            val elapsedBefore = SystemClock.elapsedRealtimeNanos()
-            val utcMs = System.currentTimeMillis()
-            val elapsedAfter = SystemClock.elapsedRealtimeNanos()
-            event("clock_anchor", "elapsed_ns=$elapsedBefore utc_ms=$utcMs elapsed_after_ns=$elapsedAfter source=phone_wall_clock")
-            event("gnss_start", "fresh_fix=${!flightStartedWithoutFix} acknowledged=$allowNoGps resume=$resume")
-        }
         imuOut = ImuWriter(File(s.dir, "imu.bin.journal"))
         ensureLink()
         if (imuConnected) {
@@ -437,28 +394,7 @@ class RecorderService : Service(), ImuLink.Listener {
         val unit = prefs.unitId(prefs.imuAddress)
         if (s.manifest.optJSONObject("imu")?.optString("unit_id") != unit) SessionStore.addFlag(s, "imu_changed_mid_session")
 
-        if (inAircraft && hasPerm(Manifest.permission.ACCESS_FINE_LOCATION)) {
-            gnss = CsvGz(File(s.dir, "gnss.csv.journal"),
-                "t_ns,utc_ms,lat,lon,alt_m,speed_mps,bearing_deg,h_acc_m,v_acc_m,speed_acc_mps,bearing_acc_deg,sats_used")
-            lm?.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, locListener, thread.looper)
-            lm?.registerGnssStatusCallback(gnssCb, handler)
-        }
-        if (ph.startsWith("cal_") && ph.endsWith(".up0")) {
-            s.manifest.getJSONObject("privacy").optJSONObject("cal_locations")?.remove(ph.substringBefore("."))
-        }
-        if (ph.startsWith("cal_") && hasPerm(Manifest.permission.ACCESS_FINE_LOCATION) && prefs.shareCalLatitude) {
-            val name = ph.substringBefore(".")
-            val locations = s.manifest.getJSONObject("privacy").optJSONObject("cal_locations") ?: JSONObject().also { s.manifest.getJSONObject("privacy").put("cal_locations", it) }
-            if (!locations.has(name)) {
-                val last = listOf(LocationManager.PASSIVE_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
-                    .mapNotNull { runCatching { lm?.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.elapsedRealtimeNanos }
-                val age = last?.let { (SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos) / 1e9 }
-                if (last != null && age != null && age in 0.0..900.0) locations.put(name, JSONObject().put("lat_deg", floor(last.latitude * 2 + 0.5) / 2).put("age_s", age))
-            }
-        }
-        // reminders to turn the IMU, during the flight only
-        val every = prefs.indexAlertMinutes
-        nextTurnAtMs = if (ph == "flight" && every > 0) SystemClock.elapsedRealtime() + every * 60_000L else 0L
+        nextTurnAtMs = 0L
         turnAlerted = false
         s.save()
         Live.activity(if (resume) "Resumed recording $ph after a restart" else "Started recording $ph")
@@ -481,13 +417,11 @@ class RecorderService : Service(), ImuLink.Listener {
     private fun closePhase() {
         val s = session ?: return
         val ph = phase ?: return
-        lm?.removeUpdates(locListener)
-        lm?.unregisterGnssStatusCallback(gnssCb)
         handler.removeCallbacks(uiTick)
         val endNs = SystemClock.elapsedRealtimeNanos()
         event("phase_stop", "$ph still_s=${"%.1f".format(stillS)} link_drops=$drops")
-        imuOut?.close(); gnss?.close(); events?.close()
-        imuOut = null; gnss = null; events = null
+        imuOut?.close(); events?.close()
+        imuOut = null; events = null
         File(s.dir, "recording.marker").delete()
         SessionStore.addPhase(s, ph, startNs, endNs, stillS)
         prefs.activeSession = null; prefs.activePhase = null
@@ -557,7 +491,6 @@ class RecorderService : Service(), ImuLink.Listener {
 
     private fun markShift(msg: String) {
         session?.let { SessionStore.addFlag(it, "placement_shift") }
-        refGravity = null; refBlocks = 0
         Live.activity(msg)
     }
 
@@ -613,70 +546,7 @@ class RecorderService : Service(), ImuLink.Listener {
         }
         gyroRing.addLast(g)
         while (gyroRing.size > 300) gyroRing.removeFirst()
-        // A placement shift in cruise: the tilt moves more than 2° from the cruise reference
-        if (ph == "flight") {
-            val inCruise = lastFixNs != 0L && Live.state.value.speedMps > 100 && kotlin.math.abs(lastVz) < 2.0
-            if (inCruise && refGravity == null && refBlocks++ >= 60) refGravity = block.lastAccelMean.copyOf()
-            val ref = refGravity
-            if (inCruise && ref != null) {
-                if (BlockStats.angleDeg(ref, block.lastAccelMean) > 2.0) shiftBlocks++ else shiftBlocks = 0
-                if (shiftBlocks == 60) { event("placement_shift", "auto tilt>2deg"); markShift("The IMU's tilt changed by more than 2°") }
-            }
-        }
         if (targetStillS > 0 && stillS >= targetStillS) stopPhase()
-    }
-
-    // ---- GNSS ----
-
-    private val locListener = object : LocationListener {
-        override fun onLocationChanged(l: Location) = onFix(l)
-        @Deprecated("Deprecated in Java") override fun onStatusChanged(p: String?, s: Int, b: Bundle?) {}
-        override fun onProviderEnabled(p: String) = event("gnss_provider", "enabled")
-        override fun onProviderDisabled(p: String) = event("gnss_provider", "disabled")
-    }
-
-    private val gnssCb = object : GnssStatus.Callback() {
-        override fun onSatelliteStatusChanged(status: GnssStatus) {
-            sats = (0 until status.satelliteCount).count { status.usedInFix(it) }
-        }
-    }
-
-    private fun onFix(l: Location) {
-        val w = gnss ?: return
-        fun f(has: Boolean, v: Float) = if (has) v.toString() else ""
-        w.row(
-            l.elapsedRealtimeNanos, l.time.toString(), l.latitude.toString(), l.longitude.toString(),
-            if (l.hasAltitude()) l.altitude.toString() else "",
-            f(l.hasSpeed(), l.speed), f(l.hasBearing(), l.bearing), f(l.hasAccuracy(), l.accuracy),
-            f(l.hasVerticalAccuracy(), l.verticalAccuracyMeters), f(l.hasSpeedAccuracy(), l.speedAccuracyMetersPerSecond),
-            f(l.hasBearingAccuracy(), l.bearingAccuracyDegrees), sats.toString(),
-        )
-        if (lastFixNs == 0L) Live.activity("GPS fix: $sats satellites")
-        // display-only predictions, accumulated over the flight
-        val lat = Math.toRadians(l.latitude)
-        val psi = Math.toRadians(l.bearing.toDouble())
-        val v = l.speed.toDouble()
-        val vN = v * cos(psi); val vE = v * sin(psi)
-        val dt = if (lastFixNs == 0L) 0.0 else ((l.elapsedRealtimeNanos - lastFixNs) / 1e9).coerceAtMost(5.0)
-        if (!lastAlt.isNaN() && dt > 0) lastVz = 0.9 * lastVz + 0.1 * ((l.altitude - lastAlt) / dt)
-        lastAlt = l.altitude
-        lastFixNs = l.elapsedRealtimeNanos
-        for (m in Transport.Model.entries) {
-            val p = Transport.norm(Transport.predict(m, lat, l.altitude, vN, vE))
-            accum[m] = (accum[m] ?: 0.0) + Math.toDegrees(p * dt)
-        }
-        transportAccum += Math.toDegrees(Transport.norm(Transport.transportRate(lat, l.altitude, vN, vE)) * dt)
-        Live.state.update {
-            it.copy(
-                hasFix = true, speedMps = v, altM = l.altitude, bearingDeg = l.bearing.toDouble(), latDeg = l.latitude,
-                sats = sats, hAccM = l.accuracy.toDouble(),
-                predictedDph = Transport.Model.entries.associateWith { m ->
-                    Transport.norm(Transport.predict(m, lat, l.altitude, vN, vE)) * Transport.RAD_TO_DEG_PER_HOUR
-                },
-                transportDph = Transport.norm(Transport.transportRate(lat, l.altitude, vN, vE)) * Transport.RAD_TO_DEG_PER_HOUR,
-                accumulatedDeg = accum.toMap(), transportAccumDeg = transportAccum,
-            )
-        }
     }
 
     // ---- periodic ----
@@ -697,7 +567,6 @@ class RecorderService : Service(), ImuLink.Listener {
 
     private val uiTick = object : Runnable {
         override fun run() {
-            Live.state.update { it.copy(hasFix = lastFixNs > 0 && SystemClock.elapsedRealtimeNanos() - lastFixNs < 30_000_000_000L && it.hAccM < 100) }
             publish()
             if (nextTurnAtMs > 0 && !turnAlerted && SystemClock.elapsedRealtime() >= nextTurnAtMs) {
                 turnAlerted = true
@@ -706,8 +575,7 @@ class RecorderService : Service(), ImuLink.Listener {
             }
             if (++uiTicks % 10 == 0) phase?.let { ph ->
                 val st = Live.state.value
-                updateNotification("Recording $ph · ${fmtElapsed(st.elapsedS)} · IMU ${if (imuConnected) "%.0f Hz".format(st.imuRateHz) else "reconnecting"}" +
-                    if (st.hasFix) " · GPS ${st.sats} sats" else "")
+                updateNotification("Recording $ph · ${fmtElapsed(st.elapsedS)} · IMU ${if (imuConnected) "%.0f Hz".format(st.imuRateHz) else "reconnecting"}")
             }
             handler.postDelayed(this, 1000)
         }
@@ -749,7 +617,6 @@ class RecorderService : Service(), ImuLink.Listener {
                 elapsedS = (SystemClock.elapsedRealtimeNanos() - startNs) / 1e9,
                 stillS = stillS, stillStreakS = streak, isStill = streak > 0, targetStillS = targetStillS,
                 gravityAxis = gravityAxis(gm), gravity = FloatArray(3) { i -> gm[i].toFloat() },
-                tiltShiftDeg = refGravity?.let { r -> BlockStats.angleDeg(r, gm) } ?: 0.0,
                 accelSd = block.lastAccelSd, gyroSdDps = Math.toDegrees(block.lastGyroSd),
                 imuBytes = imuOut?.bytes ?: 0, imuBadChecksums = parser?.badChecksums ?: 0, imuDrops = drops,
                 imuVolt = lastVolt, imuTempC = lastTemp,
@@ -778,9 +645,9 @@ class RecorderService : Service(), ImuLink.Listener {
         private const val ALERT_TURN = 2
         private const val ALERT_LINK = 3
 
-        fun start(ctx: Context, sessionId: String, phase: String, targetStillS: Double = 0.0, allowNoGps: Boolean = false) {
+        fun start(ctx: Context, sessionId: String, phase: String, targetStillS: Double = 0.0) {
             ContextCompat.startForegroundService(ctx, Intent(ctx, RecorderService::class.java).setAction(ACTION_START)
-                .putExtra(EXTRA_SESSION, sessionId).putExtra(EXTRA_PHASE, phase).putExtra(EXTRA_TARGET_STILL_S, targetStillS).putExtra("allow_no_gps", allowNoGps))
+                .putExtra(EXTRA_SESSION, sessionId).putExtra(EXTRA_PHASE, phase).putExtra(EXTRA_TARGET_STILL_S, targetStillS))
         }
 
         fun stop(ctx: Context) {

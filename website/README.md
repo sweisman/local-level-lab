@@ -28,7 +28,12 @@ first table or section, under "Technical notes from the original report".
 
 Open `http://localhost:8000`. The generated site includes a build report, sitemap,
 responsive tables, equations and Mermaid diagrams. Equations and diagrams load
-pinned browser libraries; document text and navigation work without JavaScript.
+pinned browser libraries from this site. Document text and navigation work
+without JavaScript. The build expands `vendor/browser-libraries.zip` offline,
+including the MathJax fonts, extensions and speech maps. To reproduce the
+bundle, download the mathjax 3.2.2 and mermaid 11.12.0 npm release tarballs
+and pass both paths in that order to `~/venv/bin/python website/vendor/pack.py`.
+The packer verifies their SHA-512 digests and includes both licenses.
 The builder follows explicit documentation links and never inventories local
 data directories. It does not run analysis, change measurements or rewrite source
 documents. Rebuild into a fresh output directory.

@@ -124,6 +124,13 @@ flowchart LR
     assert '<code>$literal$</code>' in text
     assert '<code class="language-python">' in text
     assert 'class="language-mermaid"' in text
+    assert "script-src 'self'" in text
+    scripts = (out/'assets/site.js').read_text()
+    assert 'cdn.jsdelivr' not in scripts
+    for path in ('mathjax-3.2.2/tex-mml-chtml.js', 'mathjax-3.2.2/input/tex/extensions/ams.js',
+                 'mathjax-3.2.2/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff',
+                 'mathjax-3.2.2/sre/mathmaps/en.json', 'mermaid-11.12.0/mermaid.min.js'):
+        assert (out/'assets/vendor'/path).is_file()
     assert 'docs/method.md' in text
 
 

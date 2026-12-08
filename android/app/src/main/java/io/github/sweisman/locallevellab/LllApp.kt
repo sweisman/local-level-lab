@@ -50,11 +50,6 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("unmetered_only", true)
         set(v) = p.edit().putBoolean("unmetered_only", v).apply()
 
-    /** Store the calibration latitude rounded to 0.5° (needed for the ground Earth-rate test). */
-    var shareCalLatitude: Boolean
-        get() = p.getBoolean("share_cal_lat", true)
-        set(v) = p.edit().putBoolean("share_cal_lat", v).apply()
-
     var calPositionMinutes: Int
         get() = p.getInt("cal_pos_min", 3)
         set(v) = p.edit().putInt("cal_pos_min", v.coerceIn(2, 15)).apply()

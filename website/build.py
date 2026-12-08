@@ -10,6 +10,7 @@ import posixpath
 import re
 import shutil
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from zipfile import ZipFile
 
 import markdown
 from markdown.extensions import Extension
@@ -266,6 +267,8 @@ def build(root,output,*,assets,base_path='',navigation=True):
     missing_fragments=[r for r in fragments if r['fragment'] not in rendered[r['target']]['ids']]
     output.mkdir(parents=True)
     shutil.copytree(assets,output/'assets')
+    with ZipFile(HERE/'vendor/browser-libraries.zip') as libraries:
+        libraries.extractall(output/'assets/vendor')
     for source,page in rendered.items():
         nav=''.join(f'<a href="{site_url(name,base_path)}"'+(' aria-current="page"' if name==source else '')+'>'+html.escape(label)+'</a>' for label,name in NAVIGATION) if navigation else ''
         canonical=DOMAIN+site_url(source)
@@ -277,6 +280,7 @@ def build(root,output,*,assets,base_path='',navigation=True):
         title=html.escape(title,quote=True);description=html.escape(DESCRIPTION,quote=True)
         template=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Local Level Lab">

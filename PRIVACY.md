@@ -15,20 +15,19 @@ New participant recordings are stationary ground experiments, not flights.
 - Random install and unit IDs linking related recordings. The Bluetooth address remains
   on the phone; the IDs are not derived from your identity.
 
-The stationary flow does not request continuous GPS or airline, flight, airport,
-aircraft or seat information. Location is entered manually. Instrument tests may retain
-a coarse cached calibration latitude if that legacy setting and location permission
-are enabled. Old flight archives remain readable and retain their original exact GPS
-and flight metadata; they are not rewritten into ground recordings.
+In the current source build, any coordinates in a new stationary recording come
+from the participant. Bench recordings do not read a cached phone location.
+Older app releases could save a rounded calibration latitude. Historical archives
+can contain that latitude, precise GPS tracks and flight metadata.
 
 ## Permissions and network
 
 Bluetooth is used to connect to the selected IMU. Notifications show progress and
 announce completed blocks. Background recording uses a foreground service and wake lock.
-The app also declares the location permission. On Android 11 and earlier the system
-requires it before an app may search for Bluetooth devices. Otherwise only the older
-flight recorder and the instrument-test setting above use it; the stationary flow
-records no position from the phone.
+The current source build requests no location permission. On Android 8–11,
+Android's companion-device picker can find a Bluetooth LE instrument. A known
+Bluetooth address also works. On Android 12 and later the app requests nearby
+device access. The classic Bluetooth instrument uses Android's paired-device list.
 
 The app includes no analytics or advertising SDK. It does not collect contacts,
 account details or a hardware-derived participant ID. Uploads occur only when you
