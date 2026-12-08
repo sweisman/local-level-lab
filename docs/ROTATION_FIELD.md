@@ -13,6 +13,17 @@ the separate ESA replication has protected confirmation groups. This proposal
 does not open those groups for field-model development or create a competing
 execution queue.
 
+Two studies have since taken a first step. A fit that leaves the globe's
+size, its turning and the size of the rotation free was
+[tested on GPS tracks made from known values](ilvis0-measured-globe-known-answer/RESULT.md).
+Under the rule fixed in advance, the rotation could not be judged at any
+gyro-offset allowance, so that fit reports no rotation rate. Only the size
+qualified, and it was then
+[measured on 27 real stretches](ilvis0-measured-size/RESULT.md). In both
+studies the rotation kept the standard direction pattern and only its size
+was free, which is narrower than the free field this page describes. A
+freely measured rotation field still has no qualified method.
+
 The [existing 53-stretch metadata](ilvis0-current-findings-20261015/stretch-analytics.csv)
 show why a free-field fit needs a separate design check: 49 stretches are in
 the Southern Hemisphere and four in the Northern Hemisphere; 51 use recorded
