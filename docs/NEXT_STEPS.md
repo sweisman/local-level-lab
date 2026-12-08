@@ -41,6 +41,13 @@ An [adversarial review](red-team-20261125/README.md) of the saved fits found no 
 
 ## Proposed on data already held
 
+The [diagnosis of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
+found that eight unreported stretch midpoints fill the apparent gap around
+the standard radius. The largest cost reductions went with substantial shifts
+in several fitted settings. A changing sensor offset remains a possible cause.
+The cost on made tracks was measured against known generating settings, while
+the reference for a real track was an earlier fit.
+
 - **Check the 16 recovered intervals.** Before any is fitted, each needs a check of the information it carries about the fitted parameters, and a fixed fitting plan.
 
 ## Needs records from outside

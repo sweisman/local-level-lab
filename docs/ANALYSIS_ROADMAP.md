@@ -39,6 +39,11 @@ Public raw file access and usable flight geometry remain unverified for it.
 
 ## Dependency-ordered backlog
 
+For R01, the [comparison of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
+found that gyro offsets and gravity moved alongside radius. Even on dates
+where the standard fit met its stopping check, the cost fell by up to 17%.
+The cause of the difference from made tracks remains open.
+
 | ID | Priority | Status | Work or evidence |
 | --- | --- | --- | --- |
 | F01 | Foundation | Complete | [Record provenance and dependence](PROVENANCE_VERIFICATION.md) for the NASA and ESA groups. |
