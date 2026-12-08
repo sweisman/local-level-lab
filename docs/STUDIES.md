@@ -50,17 +50,18 @@ These look at the recorded turning directly, apart from the full fit.
 
 ## Review of the result and the checks that followed
 
-Three follow-ups have fixed plans. They cover [extra fitting time for the standard globe](ilvis0-standard-continuation/PLAN.md), [instrument setup and timing on 11 intervals](ilvis0-receiver-information/PLAN.md), and [primary and repeat fits on the earlier 16 intervals](ilvis0-recovered-fits/PLAN.md).
+The [primary and repeat fits on the earlier 16 intervals](ilvis0-recovered-fits/PLAN.md) are running.
 
 A review tried to break the fitted result, then ran the checks it called for. Its comparison with the aircraft's own flight records is listed under [outside records](#outside-records-of-how-the-nasa-aircraft-moved).
 
 | Study | What it found |
 | --- | --- |
 | [Adversarial review of the saved fits](red-team-20261125/README.md) | Found no error in the equations or the file decoding, and identified three weaknesses with the checks that would address them. Ran no new fits. |
+| [Further fitting time for the standard globe](ilvis0-standard-continuation/RESULT.md) | On the three preselected dates, one further round closed about 2.1%, less than 0.001%, and zero of the earlier cost gap to the two free fits. |
 | [Wider gyro offsets](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md) | Refitted one stretch per flight date with gyro offsets of up to 3, 10 and 30°/hour. At 3°/hour the globe fitted better on all 27. At 10°/hour and above the disc came close to the globe on three stretches near the North Pole, using offsets that follow the globe's turning. It stayed at least 9 times worse on all 23 southern stretches. |
 | [A disc with the same background field](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) | Gave the disc the field the globe had, on all 53 stretches at the published 1°/hour limit. The globe's cost stayed at least 42 times lower on the 52 stretches with a result. |
 | [Selection without the navigation-status flag](ilvis0-highspeed-alignment-ablation/RESULT.md) | Repeated the published selection on all 232 files without the instrument's own alignment report. Reproduced all 53 stretches and found 16 more short intervals from a second recorder. Ran no fits. |
-| [GPS-only motion of the 16 recovered intervals](ilvis0-highspeed-alignment-ablation/RECEIVER_MOTION_RESULT.md) | Fourteen of the 16 were flown as steadily as the published stretches, and two are just outside on one measure. None is fitted. |
+| [GPS-only motion of the 16 recovered intervals](ilvis0-highspeed-alignment-ablation/RECEIVER_MOTION_RESULT.md) | Fourteen of the 16 were flown as steadily as the published stretches, and two are just outside on one measure. The motion check used GPS alone. |
 | [Steady flight below 700 km/hour](ilvis0-slower-legs/RESULT.md) | Repeated the published selection on all 232 files for GPS ground speeds of 180 to 700 km/hour. Found two intervals of under five minutes, both at about 550 km/hour over the Arctic in April 2010. Ran no fits. |
 | [Fits of the two intervals at 550 km/hour](ilvis0-slower-legs/FIT_RESULT.md) | Gave both intervals the nine fits of the wider-gyro-offset check: 18 fits. The globe's pitch-gyro offset stayed within 0.05°/hour of zero. The disc with the field asked for −4.93°/hour on both, matching the lower speed. The closer disc came within 4% of the globe's cost at 10°/hour and above. |
 | [What one steady stretch can measure](ilvis0-parameter-information/RESULT.md) | Asked, without fits, whether one stretch holds information on the globe's size, turning and rotation, or whether the other fitted settings can hide it. On 27 stretches the best-case uncertainties were about 5%, 13% and 14%, and about 7%, 17% and 19% with all three free together. Two of the plan's three expectations did not hold as written. |
@@ -73,6 +74,7 @@ A review tried to break the fitted result, then ran the checks it called for. It
 | [Changing pitch-gyro offset on three made tracks](ilvis0-size-drift-screen/RESULT.md) | The expected size moved on all three. Only one date also cleared the cost threshold, short of the two needed for the nonlinear pilot. |
 | [Information on the 16 recovered intervals](ilvis0-recovered-information/RESULT.md) | All 128 model and processing checks had full local numerical rank, with 11 to 18 weak settings per check under the assumed GPS errors. Zero observed fits. |
 | [Wider high-speed selection using GPS](ilvis0-receiver-highspeed/RESULT.md) | All 83 distinct files were scanned. Of 49 candidate stretches, 25 fell inside the published GPS motion range, including 11 beyond the earlier 16 recovered intervals. |
+| [Installation, timing and information on the 11 additional stretches](ilvis0-receiver-information/RESULT.md) | All 11 passed. All 88 derivative checks had full local rank, with 8 to 19 weak settings per check. |
 
 ## Predicting GPS positions left out of the fit
 

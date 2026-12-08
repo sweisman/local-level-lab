@@ -39,7 +39,7 @@ Public raw file access and usable flight geometry remain unverified for it.
 
 ## Dependency-ordered backlog
 
-The next NASA work compares [three continued standard-globe fits](ilvis0-standard-continuation/PLAN.md), then checks [installation, timing and parameter sensitivity on 11 additional intervals](ilvis0-receiver-information/PLAN.md). The [16-interval fitting plan](ilvis0-recovered-fits/PLAN.md) fixes its repeat and comparison rules before the first observed search.
+The [three continued standard-globe fits](ilvis0-standard-continuation/RESULT.md) closed at most 2.11% of the earlier gap to either free fit. The remaining difference has no established cause. The [primary and repeat fits on the earlier 16](ilvis0-recovered-fits/PLAN.md) have started.
 
 For R01, the [comparison of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
 found that gyro offsets and gravity moved alongside radius. Even on dates
@@ -56,8 +56,10 @@ the seven reserved groups until aircraft error bounds and group calibration
 are available.
 
 The [wider receiver-only selection](ilvis0-receiver-highspeed/RESULT.md)
-found 11 additional stretches inside the published motion range. They
-need installation, timing and parameter-information checks before fitting.
+found 11 additional stretches inside the published motion range. All 11
+passed their installation and timing checks. All 88 derivative matrices
+had full numerical rank, with 8 to 19 weak settings per check. These
+stretches have received zero observed fits. [Audit results](ilvis0-receiver-information/RESULT.md)
 
 | ID | Priority | Status | Work or evidence |
 | --- | --- | --- | --- |
