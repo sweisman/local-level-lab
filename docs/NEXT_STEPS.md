@@ -18,7 +18,8 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 | Done | [Repeat the fit until its stopping check is met](#finished-since-the-review) | Nothing |
 | Done | [Can a fit return a known size, turning and rotation of the globe?](#finished-since-the-review) | Nothing |
 | Done | [Measure the globe's size on real stretches](#finished-since-the-review) | Nothing |
-| Proposed | [Check the 16 recovered intervals](#proposed-on-data-already-held) | A fixed plan |
+| Planned | [Information on the 16 recovered intervals](ilvis0-recovered-information/PLAN.md) | Eight model and processing combinations per interval |
+| Planned | [Wider GPS selection](ilvis0-receiver-highspeed/PLAN.md) | Check 83 distinct recordings in the 84-entry list |
 | Waiting | [NASA flight RF04 and ESA flight 187](#needs-records-from-outside) | Motion or antenna records held by others |
 | Waiting | [Confirmation on the reserved ESA flights](#before-confirmation-on-the-reserved-esa-flights) | Error limits and a fixed decision rule |
 
@@ -48,7 +49,8 @@ in several fitted settings. A changing sensor offset remains a possible cause.
 The cost on made tracks was measured against known generating settings, while
 the reference for a real track was an earlier fit.
 
-- **Check the 16 recovered intervals.** Before any is fitted, each needs a check of the information it carries about the fitted parameters, and a fixed fitting plan.
+- **Check the 16 recovered intervals.** The information check and rules for any later fits are fixed. [Plan](ilvis0-recovered-information/PLAN.md)
+- **Check a changing pitch-gyro offset on made tracks.** A read-only input stopped all three tasks before either sign of drift could be evaluated. A separately qualified correction preserves those failures and uses new arrays for the two changes. [Technical result](ilvis0-size-drift-screen/TECHNICAL_RESULT.md) · [Corrected plan](ilvis0-size-drift-screen/CORRECTION_PLAN.md)
 
 ## Needs records from outside
 

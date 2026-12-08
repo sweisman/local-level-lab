@@ -143,7 +143,12 @@ the runner resolves the checkout root once per batch and checks every path
 component for symlinks. It verifies each opened pack and each restored file's
 contents. On a local sample of 2,400 small files, restoration took 0.36 seconds
 and the final check took 0.11 seconds, down from 1.15 and 0.73 seconds.
-Hosted timing depends on the machine and the full fixture mix.
+In the first hosted run with this change, the four jobs took 16:48, 15:07,
+23:27 and 24:00. Their pytest phases took 5:39, 7:11, 7:20 and 7:44.
+The longest job in the preceding main run took 25:48. Part 2 finished
+restoring its fixtures about six minutes before part 4 in the new run.
+Host and filesystem variation therefore still account for much of the
+difference in finishing times. [Hosted measurement](https://github.com/sweisman/local-level-lab/actions/runs/48024407766)
 
 The first split run found tests whose result depended on which test ran before
 them. The linear-program solver keeps one pool of worker threads for a whole
