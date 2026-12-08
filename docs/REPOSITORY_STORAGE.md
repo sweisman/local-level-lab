@@ -32,6 +32,7 @@ a checkout.
 | `evidence-known-answer-finish-20261204` | The complete saved folders of the [search repeated until its stopping check is met](ilvis0-known-answer-finish/RESULT.md) (69 searches, every round saved): 820 files | 28.2 MiB | 3.7 MiB |
 | `evidence-measured-globe-known-answer-20261207` | The complete saved folders of the [check of a fit with the globe's size, turning and rotation free](ilvis0-measured-globe-known-answer/RESULT.md) (162 searches, every round saved): 1,439 files | 47.0 MiB | 5.4 MiB |
 | `evidence-measured-size-20261208` | The complete saved folders of the [measurement of the globe's size on real stretches](ilvis0-measured-size/RESULT.md) (54 searches, every round saved): 706 files | 20.3 MiB | 3.2 MiB |
+| [`evidence-review-checks-20261208`](https://github.com/sweisman/local-level-lab/releases/tag/evidence-review-checks-20261208) | Both [pitch-drift screens](ilvis0-size-drift-screen/RESULT.md), the [16-interval information check](ilvis0-recovered-information/RESULT.md) and the [83-file GPS selection](ilvis0-receiver-highspeed/RESULT.md), including the first screen's three failures. 1,546 files. | 21.3 MiB | 7.2 MiB |
 
 Each archived file was read back and matched against its recorded SHA-256.
 For the prediction validation release, the loose fits were then removed from

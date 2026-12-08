@@ -18,8 +18,9 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 | Done | [Repeat the fit until its stopping check is met](#finished-since-the-review) | Nothing |
 | Done | [Can a fit return a known size, turning and rotation of the globe?](#finished-since-the-review) | Nothing |
 | Done | [Measure the globe's size on real stretches](#finished-since-the-review) | Nothing |
-| Planned | [Information on the 16 recovered intervals](ilvis0-recovered-information/PLAN.md) | Eight model and processing combinations per interval |
-| Planned | [Wider GPS selection](ilvis0-receiver-highspeed/PLAN.md) | Check 83 distinct recordings in the 84-entry list |
+| Done | [Information on the 16 recovered intervals](ilvis0-recovered-information/RESULT.md) | Later observed fits need a separate executable freeze |
+| Done | [Pitch drift on made tracks](ilvis0-size-drift-screen/RESULT.md) | One of three dates met both thresholds. The nonlinear pilot is closed. |
+| Done | [Wider GPS selection](ilvis0-receiver-highspeed/RESULT.md) | Check installation and parameter information on the 11 additional candidates before fitting |
 | Waiting | [NASA flight RF04 and ESA flight 187](#needs-records-from-outside) | Motion or antenna records held by others |
 | Waiting | [Confirmation on the reserved ESA flights](#before-confirmation-on-the-reserved-esa-flights) | Error limits and a fixed decision rule |
 
@@ -49,8 +50,8 @@ in several fitted settings. A changing sensor offset remains a possible cause.
 The cost on made tracks was measured against known generating settings, while
 the reference for a real track was an earlier fit.
 
-- **Check the 16 recovered intervals.** The information check and rules for any later fits are fixed. [Plan](ilvis0-recovered-information/PLAN.md)
-- **Check a changing pitch-gyro offset on made tracks.** A read-only input stopped all three tasks before either sign of drift could be evaluated. A separately qualified correction preserves those failures and uses new arrays for the two changes. [Technical result](ilvis0-size-drift-screen/TECHNICAL_RESULT.md) · [Corrected plan](ilvis0-size-drift-screen/CORRECTION_PLAN.md)
+- **Observed fits on recovered intervals.** The information check is complete and the rules for later fits are fixed. Every model had full numerical rank at its starting point, although many settings had weak effects. The next step would qualify the executable fitting procedure on controls. [Result and fitting plan](ilvis0-recovered-information/RESULT.md)
+- **Difference between real and made tracks.** The tested change in pitch-gyro offset moved the projected size enough on all three controls, but only one also showed the required cost reduction. The nonlinear pilot is closed. The cause on the real recordings remains open. [Drift screen](ilvis0-size-drift-screen/RESULT.md)
 
 ## Needs records from outside
 
@@ -71,7 +72,7 @@ All seven reserved ESA flight groups remain unscored. Their exact training and s
 2. **Freeze the forecast and decision rules.** Decide how much of a flight to use for calibration, which positions to withhold, what counts as accurate enough, and how to handle failed or inconclusive comparisons. Test the complete rule on relevant known-answer cases before using it on the reserved flights. [Prediction method](PREDICTION_VALIDATION.md) · [Flight-group decision rule](FLIGHT_GROUP_DECISION.md)
 3. **Run the frozen comparison on the reserved ESA groups.** All seven have at least one 20-minute slice with verified timing. The timing check established continuity and left the comparison outcomes unopened. Use matched geometry tests, check absolute prediction error, and report missing or inconclusive groups. [Receiver screen](external-imu-data/ESA_CONFIRMATION_RECEIVER_INVENTORY_RESULT.md) · [Timing check](external-imu-data/ESA_CONFIRMATION_TIMING_RESULT.md)
 
-The error limits in step 1 come from a fine satellite-range score on one two-minute development comparison, where aircraft range error would need to stay near 2 mm. The position comparison between the three candidates is much coarser. In the two complete settings on the ESA development flight, the withheld horizontal errors were 5 m for the globe with the field, 2,590 m for the zero-field globe and 3,997 m for the disc. A confirmation rule built on position error could work with a coarse, stated GPS allowance, and would need a rule for disc fits that do not converge. Whether to use the reserved groups that way is an open decision. [ESA matched forecasts](prediction-observed-development/ESA_400_120_MODEL_MATRIX_INTERPRETATION.md)
+The error limits in step 1 come from a fine satellite-range score on one two-minute development comparison, where aircraft range error would need to stay near 2 mm. The position comparison between the three candidates is much coarser. In the two complete settings on the ESA development flight, the withheld horizontal errors were 5 m for the globe with the field, 2,590 m for the zero-field globe and 3,997 m for the disc. Under the proposed rule, an unconverged disc makes the matched comparison unjudged. Even where the ranking is clear, the best globe has only 4.82 m of room under the existing withheld horizontal error limit. Independent error limits and group calibration are still needed. [Position-rule assessment](red-team-20261125/ESA_POSITION_RULE.md)
 
 Seven groups can reveal whether a frozen method carries over to other flights. Even if all seven pass, they are too few to establish 95% prediction coverage with 95% confidence by counting alone. [What the flight count can establish](PREDICTION_GROUP_COUNT.md)
 

@@ -371,6 +371,10 @@ decisions for the 84 GPS-promising, alignment-blocked files: keep 83 and remove 
 byte-identical duplicate. All 83 keepers have at least a minute of uninterrupted raw IMU
 data inside the GPS stretches; 22 also have a minute compatible with fused motion limits.
 Those diagnostic spans do not prove independent orientation or become scientific windows.
+The later [four-minute GPS-only selection](ilvis0-receiver-highspeed/RESULT.md)
+found 49 high-speed intervals on the 83 originals. Twenty-five were inside
+the published GPS motion range, including 11 beyond the earlier alignment
+check. No model was fitted on these additional intervals.
 The other 61 remain useful for investigation, with level-flight recovery still uncertain.
 Their [completed motion examination](ilvis0-motion-61-20261007/README.md) reproduced all
 earlier instantaneous checks exactly. In 53 files, measuring course rate over 2–12 seconds

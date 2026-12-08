@@ -35,6 +35,13 @@ Historical labels “rotating globe” and “still globe” refer to the first 
 
 ## How the NASA stretches were compared
 
+A later selection used a separate rule on 83 distinct recordings excluded
+from the original comparison. It required continuous raw samples, four
+minutes at 700 km/hour or more and at least 46⅔ km of sampled path. It
+then compared GPS speed, climb and course changes with the original 53
+stretches. Eleven additional intervals totaling 82.7 minutes fell inside
+that range. [GPS selection and its limits](ilvis0-receiver-highspeed/RESULT.md)
+
 1. Preserve original records, timestamps, raw increments and checksums. Select complete stretches with four minutes or more of usable data and GPS ground speed of at least 700 km/h throughout. The rules also require the instrument's own navigation computer to report full alignment, and all 53 stretches come from files where it did throughout. [A repeat without that requirement](ilvis0-highspeed-alignment-ablation/RESULT.md) reproduced all 53. A second rule, identical except for speed, now also selects steady flight at 180 to 700 km/h. It found [two short intervals](ilvis0-slower-legs/RESULT.md), which were [fitted separately](ilvis0-slower-legs/FIT_RESULT.md) under a plan fixed in advance and are not part of the 53. Earlier exploratory archive fits preceded this selection, and the same intervals were used throughout the published 53-stretch study. [Selection rules](ilvis0-highspeed-segments-20261008/ELIGIBILITY.md)
 2. For each complete stretch, reconstruct the flight under all three candidates. Fit the permitted calibration and starting-motion parameters with the same bounds for each model. [Archive guide](ILVIS0.md)
     - **Two processing cases.** Each candidate is fitted twice. One case assumes none of the background field was subtracted before the data were recorded. The other allows a common fraction to have been removed. For a candidate with no field, that second case adds a rotation of the opposite sign.

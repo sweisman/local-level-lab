@@ -42,7 +42,20 @@ Public raw file access and usable flight geometry remain unverified for it.
 For R01, the [comparison of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
 found that gyro offsets and gravity moved alongside radius. Even on dates
 where the standard fit met its stopping check, the cost fell by up to 17%.
-The cause of the difference from made tracks remains open.
+The cause of the difference from made tracks remains open. A linear change
+in the pitch-gyro offset reached the joint size and cost thresholds on
+one of three made tracks. The nonlinear pilot needed two dates.
+[Drift screen](ilvis0-size-drift-screen/RESULT.md)
+
+The [recovered-interval check](ilvis0-recovered-information/RESULT.md) found
+full local rank in all 128 cases, with many weak directions. The [ESA
+position-rule assessment](red-team-20261125/ESA_POSITION_RULE.md) retains
+the seven reserved groups until aircraft error bounds and group calibration
+are available.
+
+The [wider receiver-only selection](ilvis0-receiver-highspeed/RESULT.md)
+found 11 additional stretches inside the published motion range. They
+need installation, timing and parameter-information checks before fitting.
 
 | ID | Priority | Status | Work or evidence |
 | --- | --- | --- | --- |

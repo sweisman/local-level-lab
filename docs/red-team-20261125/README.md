@@ -159,13 +159,13 @@ The fit lets accelerometer scale vary by 15% and gyro scale by 2%, so errors of 
 
 - It ran no new fits, so S1, S3 and S7 are diagnosed, not resolved.
 - It did not run the full test suite or the verifiers that read the reserved ESA recordings.
-- The security review of the participant server and app is in [a separate note](SECURITY.md). Of its 13 findings, nine are fixed, two are reduced and two minor ones are open.
+- The [security review](SECURITY.md) covers 13 findings. Eleven now have source fixes and two are reduced. The Android location change still needs distribution to existing users.
 
 ## What can be done without new outside data
 
 The earlier plan waited on documents from other groups to bound aircraft errors at the millimetre level. That requirement comes from a fine satellite-range score on one two-minute ESA development comparison, where aircraft range error would need to stay near 2 mm. The position comparison between the three candidates is far coarser. In the two complete settings on the ESA development flight, the withheld horizontal errors were 5.18 m for the globe with the field, 2,590 m for the zero-field globe and 3,997 m for the disc. In the other two settings the disc fits did not converge. [ESA matched forecasts](../prediction-observed-development/ESA_400_120_MODEL_MATRIX_INTERPRETATION.md)
 
-Proposed checks, in order. None has been approved or started.
+The proposed checks and their subsequent results are listed below.
 
 | Check | What it settles | Needs |
 | --- | --- | --- |
@@ -174,8 +174,8 @@ Proposed checks, in order. None has been approved or started.
 | **3. Disc with the field on all 53 stretches.** | S3. **Done:** the globe's cost stayed at least 42 times lower on the 52 stretches with a result. [Result](../ilvis0-stretch-checks/DISC_FIELD_RESULT.md) | About 106 fits. |
 | **4. Aircraft records for the other 2011 and 2015 flights.** The separate one-second attitude record used for one stretch (flight RF04) is published for every flight in both campaigns. | Extends the independent motion check from 1 stretch to 32. The 2015 records stop on 22 October, so nine more stretches are not covered. **Done:** [result](../ncar-aircraft-records/MOTION_MATCH_RESULT.md). | A data order from NCAR; no fits. |
 | **5. Measure instead of compare.** Fit the rotation rate and the curvature freely and report an Earth radius and a rotation rate with their spread across flight dates. | Turns a tally into a measurement. Brings forward roadmap item R01. **Tested first on tracks made from known values:** every search got back to the known cost, but only the size, at 3°/hour, qualified for measurement under the rule fixed in advance. The rotation rate could not be judged. [Result](../ilvis0-measured-globe-known-answer/RESULT.md) **The size was then measured on 27 real stretches:** it is reported on 14, with a median of 1.019 times the standard size and a range of 0.971 to 1.035. The sizes scatter about three times wider than on the made tracks. [Size result](../ilvis0-measured-size/RESULT.md) | New fitting code; larger. |
-| **6. ESA confirmation on position error.** Freeze a rule based on withheld-position error for the three candidates, with a coarse stated GPS allowance and a stated treatment of disc fits that do not converge. | Independent aircraft and instrument. | A decision to use the seven reserved groups, which can be spent once. Best left until checks 1 to 3 are done. |
-| **7. A wider NASA selection** using receiver data only, from the 84 blocked files with possible stretches. | A larger set of never-fitted stretches. | A new frozen selection policy. |
+| **6. ESA confirmation on position error.** The proposed complete-case rule abstains on the development flight. Even where the rankings were wide apart, the preferred globe had only 4.82 m of horizontal RMS headroom. [Position-rule assessment](ESA_POSITION_RULE.md) | Independent aircraft and instrument. | Independently supported aircraft error limits and calibrated group tests. All seven reserved groups remain sealed. |
+| **7. A wider NASA selection** using receiver data only. **Done.** Of the 49 candidates found across 83 distinct recordings, 11 additional stretches fell inside the published GPS motion range. [Selection and results](../ilvis0-receiver-highspeed/RESULT.md) | A larger set of never-fitted stretches. | Installation, timing and parameter-information checks before any fits. |
 
 Fit times were not measured in this review. Timing one fit first would turn the counts above into hours.
 
