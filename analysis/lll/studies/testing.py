@@ -8,7 +8,7 @@ import subprocess
 import socket
 import sys
 import time
-from .artifacts import ArchiveStore,atomic,digest,encoded,safe_path
+from .artifacts import ArchiveStore,atomic,digest,encoded,safe_paths
 
 
 # Set to '1' only on a checkout that is discarded after the tests, such as a hosted CI runner.
@@ -47,8 +47,7 @@ def check_local_socket_io():
 
 def unchanged(root,catalog,names):
     """Check restored fixtures against the catalog and leave them in place."""
-    for name in names:
-        path=safe_path(root,name)
+    for name,path in safe_paths(root,names):
         if not path.is_file() or digest(path.read_bytes())!=catalog['paths'][name]['sha256']:
             raise ValueError('expanded evidence changed: '+name)
     return len(names)

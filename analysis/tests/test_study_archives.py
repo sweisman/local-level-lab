@@ -84,6 +84,25 @@ def test_unsafe_paths_rejected(tmp_path,name):
     with pytest.raises(ValueError):store.pack([name])
 
 
+@pytest.mark.parametrize('alias',['docs/./item','docs//item','docs/item/','docs/../item','docs/a\0b'])
+def test_batch_rejects_noncanonical_aliases(tmp_path,alias):
+    from lll.studies.artifacts import safe_paths
+    with pytest.raises(ValueError):
+        list(safe_paths(tmp_path,[alias]))
+
+
+def test_batch_rechecks_directory_links_between_aliases(tmp_path):
+    from lll.studies.artifacts import safe_paths
+    directory=tmp_path/'docs'
+    directory.mkdir()
+    paths=safe_paths(tmp_path,['docs/a','docs/b'])
+    assert next(paths)==('docs/a',directory/'a')
+    directory.rename(tmp_path/'moved')
+    directory.symlink_to(tmp_path/'moved',target_is_directory=True)
+    with pytest.raises(ValueError,match='symlink'):
+        next(paths)
+
+
 def test_restore_rejects_symlink_escape_and_never_overwrites(tmp_path):
     files=example(tmp_path);store=ArchiveStore(tmp_path);store.pack(files)
     dest=tmp_path/'dest';dest.mkdir();(dest/'docs').symlink_to(tmp_path/'docs',target_is_directory=True)

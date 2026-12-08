@@ -22,9 +22,8 @@ def prioritize_peak_memory_tests(items):
 # updated, and all of a file's tests stay together in their order.
 # Set this to 'K/N', such as '2/4', to run part K of N. Unset, every test runs.
 PART = 'LLL_TEST_PART'
-# Changing this text deals the files out differently. This one was picked for four parts: on the
-# hosted run times of December 2026 its slowest part was within 4% of an even share.
-DEAL = 'deal-62:'
+# This split balances estimated test time on the two passing December 8 hosted runs.
+DEAL = 'deal-16:'
 
 
 def requested_part(text):

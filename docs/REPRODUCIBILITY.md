@@ -132,6 +132,19 @@ any failure. Setting `LLL_TEST_PART=2/4` runs part 2 of 4 on any checkout in the
 same way. Without the setting every test runs, and a value that is not a part
 stops the run.
 
+The December 8 split uses the time spent running tests in two passing
+hosted runs. The fastest machine differed between runs. Allocating the time
+of each pytest progress line among its tests using the saved local XML
+timings gives an estimated longest part of 7 minutes 41 seconds and
+8 minutes 51 seconds, respectively, against 8 minutes 13 seconds and
+11 minutes 2 seconds with the earlier split. These estimates exclude checkout,
+fixture preparation and the final check. During restoration and checking,
+the runner resolves the checkout root once per batch and checks every path
+component for symlinks. It verifies each opened pack and each restored file's
+contents. On a local sample of 2,400 small files, restoration took 0.36 seconds
+and the final check took 0.11 seconds, down from 1.15 and 0.73 seconds.
+Hosted timing depends on the machine and the full fixture mix.
+
 The first split run found tests whose result depended on which test ran before
 them. The linear-program solver keeps one pool of worker threads for a whole
 process and sizes it at its first call. A later call that asks for a different

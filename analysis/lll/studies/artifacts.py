@@ -4,7 +4,7 @@ import hashlib
 import gzip
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import stat
 import zipfile
 
@@ -51,18 +51,28 @@ def atomic(path,data,*,durable=True):
 
 
 def safe_path(root,name):
-    if not isinstance(name,str) or not name or '\\' in name:
+    return _safe_relative_path(str(Path(root).resolve()),name)
+
+
+def _safe_relative_path(root,name):
+    """Walk from a resolved root. A plain component can escape only through a symlink."""
+    if not isinstance(name,str) or not name or '\\' in name or '\0' in name:
         raise ValueError('nonempty POSIX relative path required')
-    p=PurePosixPath(name)
-    if p.is_absolute() or '..' in p.parts or str(p)!=name or name=='.':
+    parts=name.split('/')
+    if any(part in ('','.','..') for part in parts):
         raise ValueError('unsafe relative path')
-    root=Path(root).resolve();out=root/name
-    if not out.resolve().is_relative_to(root):raise ValueError('path escapes declared root')
     current=root
-    for part in p.parts:
-        current=current/part
-        if current.is_symlink():raise ValueError('symlink in evidence path')
-    return out
+    for part in parts:
+        current=os.path.join(current,part)
+        if os.path.islink(current):raise ValueError('symlink in evidence path')
+    return Path(current)
+
+
+def safe_paths(root,names):
+    """Resolve the common root once per batch, and check every alias underneath it."""
+    root=str(Path(root).resolve())
+    for name in names:
+        yield name,_safe_relative_path(root,name)
 
 
 class ArchiveStore:
@@ -110,8 +120,8 @@ class ArchiveStore:
             legacy.unlink();legacy.with_suffix('.sha256').unlink()
 
     def _archive(self,name,catalog,*,fresh=False):
-        path=safe_path(self.directory,name)
         if fresh or name not in self._opened:
+            path=safe_path(self.directory,name)
             try:
                 if digest(path.read_bytes())!=catalog['packs'][name]:raise ValueError('pack checksum mismatch')
                 archive=zipfile.ZipFile(path)
@@ -217,8 +227,8 @@ class ArchiveStore:
 
     def restore(self,destination,*,names=None):
         catalog=self.catalog();names=sorted(catalog['paths'] if names is None else set(names));pending=[]
-        for name in names:
-            record=catalog['paths'][name];path=safe_path(destination,name)
+        for name,path in safe_paths(destination,names):
+            record=catalog['paths'][name]
             if path.exists():
                 if not path.is_file() or digest(path.read_bytes())!=record['sha256']:
                     raise ValueError('restore would overwrite changed file: '+name)
