@@ -31,13 +31,14 @@ a checkout.
 | `evidence-known-answer-search-20261202` | The complete saved folders of the [repeated search of the known-answer tracks](ilvis0-known-answer-search/RESULT.md) (96 searches, every round saved): 919 files | 33.6 MiB | 3.9 MiB |
 | `evidence-known-answer-finish-20261204` | The complete saved folders of the [search repeated until its stopping check is met](ilvis0-known-answer-finish/RESULT.md) (69 searches, every round saved): 820 files | 28.2 MiB | 3.7 MiB |
 | `evidence-measured-globe-known-answer-20261207` | The complete saved folders of the [check of a fit with the globe's size, turning and rotation free](ilvis0-measured-globe-known-answer/RESULT.md) (162 searches, every round saved): 1,439 files | 47.0 MiB | 5.4 MiB |
+| `evidence-measured-size-20261208` | The complete saved folders of the [measurement of the globe's size on real stretches](ilvis0-measured-size/RESULT.md) (54 searches, every round saved): 706 files | 20.3 MiB | 3.2 MiB |
 
 Each archived file was read back and matched against its recorded SHA-256.
 For the prediction validation release, the loose fits were then removed from
 `data/`. The studies' manifests, journals, summaries and smaller artifacts
 stay in place, and the status command still works without the fits. Restore
 the fits before re-checking that study's saved-data report or hashing its
-artifacts. The slower-flight, stretch-check, procedure-check, two repeated-search and free-size releases are small and hold whole
+artifacts. The slower-flight, stretch-check, procedure-check, two repeated-search, free-size and measured-size releases are small and hold whole
 study folders, so a reader can rebuild those pages' tables from them. Each release's notes
 give the download, unpack and verification commands.
 
