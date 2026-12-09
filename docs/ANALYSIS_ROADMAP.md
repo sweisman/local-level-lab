@@ -39,7 +39,7 @@ Public raw file access and usable flight geometry remain unverified for it.
 
 ## Dependency-ordered backlog
 
-The [three continued standard-globe fits](ilvis0-standard-continuation/RESULT.md) closed at most 2.11% of the earlier gap to either free fit. The remaining difference has no established cause. The [primary and repeat fits on the earlier 16](ilvis0-recovered-fits/PLAN.md) have started.
+The [three continued standard-globe fits](ilvis0-standard-continuation/RESULT.md) closed at most 2.11% of the earlier gap to either free fit. The remaining difference has no established cause. 77 of 128 pairs met every repeat check. 1 of 16 stretches had a complete shape comparison. [Primary and repeat results](ilvis0-recovered-fits/RESULT.md)
 
 For R01, the [comparison of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
 found that gyro offsets and gravity moved alongside radius. Even on dates

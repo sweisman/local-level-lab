@@ -50,7 +50,7 @@ These look at the recorded turning directly, apart from the full fit.
 
 ## Review of the result and the checks that followed
 
-The [primary and repeat fits on the earlier 16 intervals](ilvis0-recovered-fits/PLAN.md) are running.
+77 of 128 pairs met every repeat check. 1 of 16 stretches had a complete shape comparison. [Primary and repeat results](ilvis0-recovered-fits/RESULT.md)
 
 A review tried to break the fitted result, then ran the checks it called for. Its comparison with the aircraft's own flight records is listed under [outside records](#outside-records-of-how-the-nasa-aircraft-moved).
 

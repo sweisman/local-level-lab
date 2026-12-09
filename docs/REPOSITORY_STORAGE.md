@@ -24,6 +24,7 @@ a checkout.
 
 | Release tag | Contents | Unpacked | Compressed |
 |---|---|---:|---:|
+| [`evidence-recovered-flight-checks-20261209`](https://github.com/sweisman/local-level-lab/releases/tag/evidence-recovered-flight-checks-20261209) | The [three continued standard-globe fits](ilvis0-standard-continuation/RESULT.md), the [11-interval audit](ilvis0-receiver-information/RESULT.md), and the [16-interval fitting campaign](ilvis0-recovered-fits/RESULT.md). 2,681 files. | 60.4 MiB | 10.9 MiB |
 | `evidence-prediction-validation-20261109` | The 4,346 `fit.json` files of the [prediction validation](VALIDATION_CONTINUATION.md) study and its continuation | 6.5 GiB | 0.8 GiB |
 | `evidence-slower-flight-20261129` | The complete saved folders of the [scan for steady flight below 700 km/hour](ilvis0-slower-legs/RESULT.md) and of the [18 fits of its two intervals](ilvis0-slower-legs/FIT_RESULT.md): 1,322 files | 9.5 MiB | 0.8 MiB |
 | `evidence-stretch-checks-20261128` | The complete saved folders of the [disc-with-field check](ilvis0-stretch-checks/DISC_FIELD_RESULT.md) and the [wider-gyro-offset check](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md), with their recovery runs: 1,721 files | 58.6 MiB | 8.5 MiB |

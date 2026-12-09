@@ -8,7 +8,7 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 | --- | --- | --- |
 | Done | [Continued standard globe on three control dates](ilvis0-standard-continuation/RESULT.md) | Extra searching closed at most 2.11% of the earlier cost gap |
 | Done | [Audit of the 11 additional GPS-selected intervals](ilvis0-receiver-information/RESULT.md) | All 11 passed the installation and timing checks. All 88 derivative checks had full local rank |
-| Running | [Fit and repeat the 16 recovered intervals](ilvis0-recovered-fits/PLAN.md) | One primary and one perturbed repeat per model and processing case |
+| Done | [Primary and repeat results](ilvis0-recovered-fits/RESULT.md) | 77 of 128 pairs met every repeat check. 1 of 16 stretches had a complete shape comparison. |
 | Done | [Larger gyro-offset allowances](#finished-since-the-review) on one stretch per flight date | Nothing |
 | Done | [A disc with the background field](#finished-since-the-review) on all 53 stretches | Nothing |
 | Done | [Selection repeated without the navigation-status flag](#finished-since-the-review) | Nothing |
@@ -56,7 +56,7 @@ control dates, continuing that fit left about 98% to 100% of each gap to the
 two free fits. The remaining difference still has no established cause.
 [Continued fits](ilvis0-standard-continuation/RESULT.md)
 
-- **Observed fits on recovered intervals.** Every model had full numerical rank at its starting point, although many settings had weak effects. The fitting procedure passed its saved-cost and known-trajectory repeat controls. The 16-interval fitting campaign has started. [Fitting plan](ilvis0-recovered-fits/PLAN.md)
+- **Observed fits on recovered intervals.** Every model had full numerical rank at its starting point, although many settings had weak effects. The fitting procedure passed its saved-cost and known-trajectory repeat controls. 77 of 128 pairs met every repeat check. 1 of 16 stretches had a complete shape comparison. [Primary and repeat results](ilvis0-recovered-fits/RESULT.md)
 - **Difference between real and made tracks.** The tested change in pitch-gyro offset moved the projected size enough on all three controls, but only one also showed the required cost reduction. The nonlinear pilot is closed. The cause on the real recordings remains open. [Drift screen](ilvis0-size-drift-screen/RESULT.md)
 
 ## Needs records from outside
