@@ -50,8 +50,6 @@ These look at the recorded turning directly, apart from the full fit.
 
 ## Review of the result and the checks that followed
 
-77 of 128 pairs met every repeat check. 1 of 16 stretches had a complete shape comparison. [Primary and repeat results](ilvis0-recovered-fits/RESULT.md)
-
 A review tried to break the fitted result, then ran the checks it called for. Its comparison with the aircraft's own flight records is listed under [outside records](#outside-records-of-how-the-nasa-aircraft-moved).
 
 | Study | What it found |
@@ -73,6 +71,7 @@ A review tried to break the fitted result, then ran the checks it called for. It
 | [What moved in the saved searches](ilvis0-measured-size-diagnosis/RESULT.md) | On 27 dates the cost drop and the departure from standard size had a rank correlation of 0.50. Constant gyro offsets and gravity also moved. Eight unreported midpoints fall in the gap around the standard radius. |
 | [Changing pitch-gyro offset on three made tracks](ilvis0-size-drift-screen/RESULT.md) | The expected size moved on all three. Only one date also cleared the cost threshold, short of the two needed for the nonlinear pilot. |
 | [Information on the 16 recovered intervals](ilvis0-recovered-information/RESULT.md) | All 128 model and processing checks had full local numerical rank, with 11 to 18 weak settings per check under the assumed GPS errors. Zero observed fits. |
+| [Primary and repeat fits on the 16 recovered intervals](ilvis0-recovered-fits/RESULT.md) | Of 128 pairs, 77 passed every check. Only the 24 September 2015 recording passed for all eight model and processing combinations. It overlapped a published stretch and favored the globe. The other 15 intervals were unresolved. |
 | [Wider high-speed selection using GPS](ilvis0-receiver-highspeed/RESULT.md) | All 83 distinct files were scanned. Of 49 candidate stretches, 25 fell inside the published GPS motion range, including 11 beyond the earlier 16 recovered intervals. |
 | [Installation, timing and information on the 11 additional stretches](ilvis0-receiver-information/RESULT.md) | All 11 passed. All 88 derivative checks had full local rank, with 8 to 19 weak settings per check. |
 

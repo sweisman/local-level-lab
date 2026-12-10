@@ -22,6 +22,18 @@ command to reproduce their headline result from saved outputs. For one
 archived study, use its evidence path in the scoped verification command
 below. Use a full archive audit when you need to check every pack.
 
+For the December NASA follow-ups, use a clean checkout of the release tag.
+The release includes checksums for the archive and all 2,681 files inside.
+Follow its download, verification and extraction instructions, then run
+the command below from the checkout. It rebuilds the three result pages
+from the saved globe continuations, the 11-interval audit and the paired
+fits on the 16 recovered intervals. It starts zero fits.
+[Verified evidence release](https://github.com/sweisman/local-level-lab/releases/tag/evidence-recovered-flight-checks-20261209)
+
+```sh
+env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --threads 1 -- ~/venv/bin/python -m lll.ilvis0_recovered_sequence report
+```
+
 The [ESA direction table checker](prediction-observed-development/ESA_DIRECTION_ANGLE_PAIRS_RESULT.md#recompute-the-public-tables)
 reproduces the direction, antenna-offset and calibration-transfer tables
 from three small saved reports. It uses standard Python and requires no original

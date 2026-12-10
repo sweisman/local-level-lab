@@ -21,12 +21,18 @@ and [independent confirmation plans](NEXT_STEPS.md) are tracked separately.
 
 The [complete-stretch scope](ilvis0-highspeed-segments-20261008/README.md) selects every
 supported interval lasting at least four minutes with receiver ground speed at least 700 km/h
-throughout. A versioned inventory records files, exact UTC times, speed and exclusions before
+throughout and full alignment reported by the navigation computer. A versioned inventory records files, exact UTC times, speed and exclusions before
 fitting. Whole stretches are primary joint fits; shorter sections check consistency with the
 same parameters. These criteria do not establish model separation. See the
 [shared methodology](METHODOLOGY.md).
 
-A second rule, identical except for speed, selects steady flight at 180 to 700 km/h. It
+Removing the alignment requirement added 16 stretches from a second recorder. Fourteen
+overlap flight time already studied. Only the overlapping recording on 24 September 2015
+passed every repeat check and favored the globe under both processing assumptions.
+The other 15, including the two additional flight legs, were unresolved.
+[Selection](ilvis0-highspeed-alignment-ablation/RESULT.md) · [Primary and repeat fits](ilvis0-recovered-fits/RESULT.md)
+
+A separate rule changes only the speed range to select steady flight at 180 to 700 km/h. It
 found [two intervals of under five minutes](ilvis0-slower-legs/RESULT.md). They were
 [fitted separately](ilvis0-slower-legs/FIT_RESULT.md) at wider gyro-offset allowances
 and are not part of the 53 fitted stretches.
@@ -374,7 +380,9 @@ Those diagnostic spans do not prove independent orientation or become scientific
 The later [four-minute GPS-only selection](ilvis0-receiver-highspeed/RESULT.md)
 found 49 high-speed intervals on the 83 originals. Twenty-five were inside
 the published GPS motion range, including 11 beyond the earlier alignment
-check. No model was fitted on these additional intervals.
+check. All 11 passed the installation and timing audit. On each stretch,
+the eight checks of parameter sensitivity found some weak settings.
+These 11 intervals have received zero model fits. [Audit results](ilvis0-receiver-information/RESULT.md)
 The other 61 remain useful for investigation, with level-flight recovery still uncertain.
 Their [completed motion examination](ilvis0-motion-61-20261007/README.md) reproduced all
 earlier instantaneous checks exactly. In 53 files, measuring course rate over 2–12 seconds
