@@ -47,7 +47,7 @@ An [adversarial review](red-team-20261125/README.md) of the saved fits found no 
 
 ## Proposed on data already held
 
-The saved-fit comparison found three cases where the two searches agreed on cost but differed by more than a centimetre on at least one axis. A second recorder covers some of the same flight time on 11 of the 14 stretches with a reported radius. The next NASA study first replays 15 known-answer searches, then fits all 11 GPS-selected stretches using the earlier fixed repeat rules. [Failure counts and recorder coverage](ilvis0-receiver-fits/CHECKS.md) · [Fitting plan](ilvis0-receiver-fits/PLAN.md)
+The saved-fit comparison found three cases where the two searches agreed on cost but differed by more than a centimetre on at least one axis. A second recorder covers some of the same flight time on 11 of the 14 stretches with a reported radius. On 15 known tracks, 14 searches recovered the cost and none recovered the noise-free trajectory within a centimetre on all axes. The separately qualified continuation fits all 11 GPS-selected stretches using the earlier fixed repeat rules. [Failure counts and recorder coverage](ilvis0-receiver-fits/CHECKS.md) · [Known trajectories](ilvis0-receiver-fits/CONTROL_RESULT.md) · [Fitting plan](ilvis0-receiver-fits/PLAN.md) · [Continuation](ilvis0-receiver-fits/CORRECTION.md)
 
 The [diagnosis of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
 found that eight unreported stretch midpoints fill the apparent gap around

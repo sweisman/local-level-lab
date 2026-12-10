@@ -74,7 +74,7 @@ A review tried to break the fitted result, then ran the checks it called for. It
 | [Primary and repeat fits on the 16 recovered intervals](ilvis0-recovered-fits/RESULT.md) | Of 128 pairs, 77 passed every check. Only the 24 September 2015 recording passed for all eight model and processing combinations. It overlapped a published stretch and favored the globe. The other 15 intervals were unresolved. |
 | [Wider high-speed selection using GPS](ilvis0-receiver-highspeed/RESULT.md) | All 83 distinct files were scanned. Of 49 candidate stretches, 25 fell inside the published GPS motion range, including 11 beyond the earlier 16 recovered intervals. |
 | [Installation, timing and information on the 11 additional stretches](ilvis0-receiver-information/RESULT.md) | All 11 passed. All 88 derivative checks had full local rank, with 8 to 19 weak settings per check. |
-| [Known-trajectory replay and fits on the 11 GPS-selected stretches](ilvis0-receiver-fits/PLAN.md) | The plan covers 15 known-answer replays followed by up to 88 primary fits and 88 repeats. [Earlier fit failures and paired-recorder coverage](ilvis0-receiver-fits/CHECKS.md) |
+| [Known-trajectory replay and fits on the 11 GPS-selected stretches](ilvis0-receiver-fits/PLAN.md) | Fourteen of 15 known-track searches recovered the cost. All 15 missed the noise-free trajectory by more than a centimetre on at least one axis. The [verified readback](ilvis0-receiver-fits/CONTROL_RESULT.md) precedes up to 88 primary fits and 88 repeats. [Earlier fit failures and paired-recorder coverage](ilvis0-receiver-fits/CHECKS.md) |
 
 ## Predicting GPS positions left out of the fit
 
