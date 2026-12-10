@@ -117,6 +117,16 @@ systemd-run --user --collect --unit=lll-standard-continuation-v1 --working-direc
 systemd-run --user --collect --unit=lll-recovered-sequence-v1 --working-directory="$PWD" --setenv=PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --workers 2 --threads 1 --reserved-threads 2 -- ~/venv/bin/python -m lll.ilvis0_recovered_sequence run
 ```
 
+The 11 GPS-selected interval fits use one service for the known-trajectory replay,
+primaries and repeats. Its three phases have separate entries in the status
+registry. From the repository root, start or resume the published plan with the
+following command after checking available threads. The sequence verifies and
+reuses sealed tasks. Its `report` action reads completed phases without fitting.
+
+```sh
+systemd-run --user --collect --unit=lll-receiver-fits-v1 --working-directory="$PWD" --setenv=PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --workers 2 --threads 1 -- ~/venv/bin/python -m lll.ilvis0_receiver_fits run
+```
+
 Completion records take precedence over stale progress snapshots after their
 manifest and summary hashes are checked. While work is unfinished, known task
 results supply progress and immutable receipt chains supply charged-call counts.

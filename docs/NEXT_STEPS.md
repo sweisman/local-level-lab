@@ -47,6 +47,8 @@ An [adversarial review](red-team-20261125/README.md) of the saved fits found no 
 
 ## Proposed on data already held
 
+The saved-fit comparison found three cases where the two searches agreed on cost but differed by more than a centimetre on at least one axis. A second recorder covers some of the same flight time on 11 of the 14 stretches with a reported radius. The next NASA study first replays 15 known-answer searches, then fits all 11 GPS-selected stretches using the earlier fixed repeat rules. [Failure counts and recorder coverage](ilvis0-receiver-fits/CHECKS.md) · [Fitting plan](ilvis0-receiver-fits/PLAN.md)
+
 The [diagnosis of the 54 saved searches](ilvis0-measured-size-diagnosis/RESULT.md)
 found that eight unreported stretch midpoints fill the apparent gap around
 the standard radius. The largest cost reductions went with substantial shifts
@@ -73,6 +75,8 @@ Leads already followed:
 ## Before confirmation on the reserved ESA flights
 
 All seven reserved ESA flight groups remain unscored. Their exact training and scoring times are ready to bind to a qualified plan. [Confirmation preflight](external-imu-data/ESA_CONFIRMATION_PREFLIGHT.md)
+
+A check of both complete settings on development flight 187 identifies the tightest absolute position limits and the range of conditions a calibration would need to cover. [Development error margins and open requirements](external-imu-data/ESA_CONFIRMATION_READINESS.md)
 
 1. **Establish the error limits.** Use the independent checks to bound aircraft motion and GPS error. Check that those bounds apply under the conditions recorded on the reserved flights. [Evidence needed](ANALYSIS_ROADMAP.md#what-would-advance-the-next-test)
 2. **Freeze the forecast and decision rules.** Decide how much of a flight to use for calibration, which positions to withhold, what counts as accurate enough, and how to handle failed or inconclusive comparisons. Test the complete rule on relevant known-answer cases before using it on the reserved flights. [Prediction method](PREDICTION_VALIDATION.md) · [Flight-group decision rule](FLIGHT_GROUP_DECISION.md)
