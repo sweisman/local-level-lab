@@ -51,6 +51,8 @@ in the pitch-gyro offset reached the joint size and cost thresholds on
 one of three made tracks. The nonlinear pilot needed two dates.
 [Drift screen](ilvis0-size-drift-screen/RESULT.md)
 
+The [24 October recorder comparison](ilvis0-radius-recorder/PLAN.md) asks whether a changing pitch difference persists under two clock conventions and two averaging times. An error shared by both recorders cancels in their difference.
+
 The [recovered-interval check](ilvis0-recovered-information/RESULT.md) found
 full local rank in all 128 cases, with many weak directions. The [ESA
 position-rule assessment](red-team-20261125/ESA_POSITION_RULE.md) retains
