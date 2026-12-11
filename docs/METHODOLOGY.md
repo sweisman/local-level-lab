@@ -21,6 +21,8 @@ and tests how well that path accounts for the receiver observations.
 
 The gyro record is the direct measurement of angular motion. Exactly how much it contributes to the final shape comparison is still under study. In the acceleration-only checks, force does not uniquely determine the aircraft’s orientation. Separate receiver outputs and inertial increments also leave open shared measurement errors and any onboard corrections. [Provenance](ILVIS0.md#measurement-provenance-and-independence) · [Measurement contribution](ilvis0-measurement-contribution/README.md)
 
+Two recorders on the same flight can check how timing affects their relative gyro readings. On 24 October 2009, adjusting the clock by 5–10 milliseconds reversed the apparent pitch trend in three of four comparisons. Their difference alone could not identify a changing offset in either recorder. [Paired-recorder check](ilvis0-radius-recorder/RESULT.md)
+
 ## The physical comparison
 
 On a globe, the direction of local down changes as the aircraft moves. For a level path at 900 km/h, the curvature term is about eight degrees per hour. The recorded angular motion also contains aircraft maneuvers and may contain a geographic background field.

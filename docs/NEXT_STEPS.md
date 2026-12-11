@@ -6,6 +6,7 @@ The fitted comparison is complete for the 53 selected NASA stretches. The globe 
 
 | Status | Work | Waiting on |
 | --- | --- | --- |
+| Done | [Relative pitch on the two 24 October recorders](ilvis0-radius-recorder/RESULT.md) | Clock alignment reversed the direction in three of four comparisons. The proposed follow-up fits did not qualify. |
 | Done | [Continued standard globe on three control dates](ilvis0-standard-continuation/RESULT.md) | Extra searching closed at most 2.11% of the earlier cost gap |
 | Done | [Audit of the 11 additional GPS-selected intervals](ilvis0-receiver-information/RESULT.md) | All 11 passed the installation and timing checks. All 88 derivative checks had full local rank |
 | Done | [Primary and repeat fits on 16 recovered stretches](ilvis0-recovered-fits/RESULT.md) | One overlapping recording favored the globe under both processing assumptions. The other 15 stretches were unresolved. |
@@ -47,7 +48,7 @@ An [adversarial review](red-team-20261125/README.md) of the saved fits found no 
 
 ## Proposed on data already held
 
-The next [paired-recorder check](ilvis0-radius-recorder/PLAN.md) uses the 24 October 2009 stretch to test how timing and mounting affect the relative pitch reading. The [ESA reference requirements](external-imu-data/ESA_CONFIRMATION_READINESS.md#which-records-could-establish-an-aircraft-error-bound) give the timing and accuracy information needed before scoring a reserved flight.
+The [paired-recorder check](ilvis0-radius-recorder/RESULT.md) found no consistent direction for the pitch difference on 24 October 2009. Timing changes of 5–10 ms reversed three comparisons, leaving the cause of the size-study cost drop open. For ESA, the [reference requirements](external-imu-data/ESA_CONFIRMATION_READINESS.md#which-records-could-establish-an-aircraft-error-bound) give the timing and accuracy information needed before scoring a reserved flight.
 
 The saved-fit comparison found three cases where the two searches agreed on cost but differed by more than a centimetre on at least one axis. A second recorder covers some of the same flight time on 11 of the 14 stretches with a reported radius. On 15 known tracks, 14 searches recovered the cost and none recovered the noise-free trajectory within a centimetre on all axes. The study sealed 88 primary tasks and 88 repeat tasks. 34 of 88 model and processing pairs passed the repeat checks. Of the 11 stretches, 11 remained unresolved. [Fit results](ilvis0-receiver-fits/RESULT.md) [Failure counts and recorder coverage](ilvis0-receiver-fits/CHECKS.md) · [Known trajectories](ilvis0-receiver-fits/CONTROL_RESULT.md) · [Fitting plan](ilvis0-receiver-fits/PLAN.md) · [Continuation](ilvis0-receiver-fits/CORRECTION.md)
 

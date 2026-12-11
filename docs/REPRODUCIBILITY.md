@@ -45,6 +45,8 @@ reproduces the direction, antenna-offset and calibration-transfer tables
 from three small saved reports. It uses standard Python and requires no original
 recordings, archive catalog or numerical fits.
 
+The [24 October recorder result](ilvis0-radius-recorder/RESULT.md#evidence-and-reproduction) includes the minute averages, clock comparisons and task receipt in the repository. Its readback command lists the eight trend choices, including the two identical readings where the earlier data selected zero shift.
+
 The [ESA forecast index checker](analysis-provenance/ESA_GROUP_EVIDENCE.md)
 rebuilds the exact receiver-row table and checks which positions were reused
 for fitting or scoring. It uses the saved report files and the group ledger.

@@ -75,7 +75,7 @@ A review tried to break the fitted result, then ran the checks it called for. It
 | [Wider high-speed selection using GPS](ilvis0-receiver-highspeed/RESULT.md) | All 83 distinct files were scanned. Of 49 candidate stretches, 25 fell inside the published GPS motion range, including 11 beyond the earlier 16 recovered intervals. |
 | [Installation, timing and information on the 11 additional stretches](ilvis0-receiver-information/RESULT.md) | All 11 passed. All 88 derivative checks had full local rank, with 8 to 19 weak settings per check. |
 | [Known-trajectory replay and fits on the 11 GPS-selected stretches](ilvis0-receiver-fits/PLAN.md) | Fourteen of 15 known-track searches recovered the cost. All 15 missed the noise-free trajectory by more than a centimetre on at least one axis. The [control readback](ilvis0-receiver-fits/CONTROL_RESULT.md) verified all 15 trajectories. 34 of 88 model and processing pairs passed the repeat checks. Of the 11 stretches, 11 remained unresolved. [Fit results](ilvis0-receiver-fits/RESULT.md) [Earlier fit failures and paired-recorder coverage](ilvis0-receiver-fits/CHECKS.md) |
-| [Relative pitch and timing on 24 October 2009](ilvis0-radius-recorder/PLAN.md) | A fixed comparison of two recorders on the flight with the largest cost reduction in the size study. |
+| [Relative pitch and timing on 24 October 2009](ilvis0-radius-recorder/RESULT.md) | On the flight with the largest size-study cost reduction, all four comparisons favored a falling pitch difference at zero shift. Earlier-selected time shifts reversed three. The result did not qualify for follow-up fits. |
 
 ## Predicting GPS positions left out of the fit
 
