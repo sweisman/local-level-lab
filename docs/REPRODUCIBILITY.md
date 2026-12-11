@@ -34,6 +34,12 @@ fits on the 16 recovered intervals. It starts zero fits.
 env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --threads 1 -- ~/venv/bin/python -m lll.ilvis0_recovered_sequence report
 ```
 
+The [11-stretch NASA evidence release](https://github.com/sweisman/local-level-lab/releases/tag/evidence-receiver-fits-20261210) contains the 15 control receipts and both observed phases. On its tagged checkout, verify and unpack the release as described in its notes, then replay the reports without fitting:
+
+```sh
+env PYTHONPATH=analysis ~/venv/bin/python analysis/tests/run_numerical.py --threads 1 -- ~/venv/bin/python -m lll.ilvis0_receiver_fit_continuation report
+```
+
 The [ESA direction table checker](prediction-observed-development/ESA_DIRECTION_ANGLE_PAIRS_RESULT.md#recompute-the-public-tables)
 reproduces the direction, antenna-offset and calibration-transfer tables
 from three small saved reports. It uses standard Python and requires no original

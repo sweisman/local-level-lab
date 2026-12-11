@@ -382,7 +382,7 @@ found 49 high-speed intervals on the 83 originals. Twenty-five were inside
 the published GPS motion range, including 11 beyond the earlier alignment
 check. All 11 passed the installation and timing audit. On each stretch,
 the eight checks of parameter sensitivity found some weak settings.
-These 11 intervals have received zero model fits. [Audit results](ilvis0-receiver-information/RESULT.md)
+All 11 intervals were later fitted. 34 of 88 model and processing pairs passed the repeat checks. Of the 11 stretches, 11 remained unresolved. [Fit results](ilvis0-receiver-fits/RESULT.md) [Audit results](ilvis0-receiver-information/RESULT.md)
 The other 61 remain useful for investigation, with level-flight recovery still uncertain.
 Their [completed motion examination](ilvis0-motion-61-20261007/README.md) reproduced all
 earlier instantaneous checks exactly. In 53 files, measuring course rate over 2–12 seconds

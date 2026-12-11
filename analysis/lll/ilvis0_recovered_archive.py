@@ -32,6 +32,11 @@ def inventory(root):
         raise ValueError('inconsistent standard-globe round history')
     roots = [root/'data'/(FIRST+f'{i:02d}') for i in rounds]
     roots.extend(root/'data'/s for s in (LATER if last['repeat_tasks'] else LATER[:2]))
+    return phase_members(root,roots)
+
+
+def phase_members(root,roots):
+    """List the closed phase folders, recovery stages and required input aliases."""
     names = set()
     for directory in roots:
         if not (directory/'completion.json').is_file():
@@ -102,7 +107,10 @@ def readback(path,expected):
 
 
 def build(root,directory):
-    names = inventory(root)
+    return build_archive(root,directory,inventory(root),PACK)
+
+
+def build_archive(root,directory,names,pack):
     directory.mkdir(parents=True,exist_ok=True)
     hashes = {}
     total = 0
@@ -117,9 +125,9 @@ def build(root,directory):
         raise ValueError('existing archive inventory changed')
     if not file_sums.exists():
         atomic(file_sums,sums)
-    target = directory/PACK
+    target = directory/pack
     if not target.exists():
-        partial = directory/(PACK+'.partial')
+        partial = directory/(pack+'.partial')
         subprocess.run(['tar','-cf',str(partial),'--use-compress-program=zstd -8 -T1','--mtime=@0',
             '--owner=0','--group=0','--numeric-owner','--no-recursion','--verbatim-files-from',
             '--files-from=-'],input=('\n'.join(names)+'\n').encode(),cwd=root,check=True)

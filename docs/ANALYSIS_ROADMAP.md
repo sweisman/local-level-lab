@@ -61,7 +61,7 @@ The [wider receiver-only selection](ilvis0-receiver-highspeed/RESULT.md)
 found 11 additional stretches inside the published motion range. All 11
 passed their installation and timing checks. All 88 derivative matrices
 had full numerical rank, with 8 to 19 weak settings per check. These
-stretches received zero observed fits in that audit. Fifteen known-trajectory replays showed that recovering the cost can leave decimetre errors in the fitted track. The separate plan allows up to 176 primary and repeat fits on the 11 stretches. Second recorders also cover some of the same minutes on 11 of the 14 stretches with reported radii. [Audit results](ilvis0-receiver-information/RESULT.md) · [Replay results](ilvis0-receiver-fits/CONTROL_RESULT.md) · [Fitting plan and readback](ilvis0-receiver-fits/CORRECTION.md) · [Fit failures and recorder overlap](ilvis0-receiver-fits/CHECKS.md)
+stretches received zero observed fits in that audit. Fifteen known-trajectory replays showed that recovering the cost can leave decimetre errors in the fitted track. 34 of 88 model and processing pairs passed the repeat checks. Of the 11 stretches, 11 remained unresolved. [Fit results](ilvis0-receiver-fits/RESULT.md) Second recorders also cover some of the same minutes on 11 of the 14 stretches with reported radii. [Audit results](ilvis0-receiver-information/RESULT.md) · [Replay results](ilvis0-receiver-fits/CONTROL_RESULT.md) · [Fitting plan and readback](ilvis0-receiver-fits/CORRECTION.md) · [Fit failures and recorder overlap](ilvis0-receiver-fits/CHECKS.md)
 
 | ID | Priority | Status | Work or evidence |
 | --- | --- | --- | --- |

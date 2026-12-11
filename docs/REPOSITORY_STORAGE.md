@@ -24,6 +24,7 @@ a checkout.
 
 | Release tag | Contents | Unpacked | Compressed |
 |---|---|---:|---:|
+| [`evidence-receiver-fits-20261210`](https://github.com/sweisman/local-level-lab/releases/tag/evidence-receiver-fits-20261210) | [Known trajectories and all observed fits on 11 GPS-selected stretches](ilvis0-receiver-fits/RESULT.md). 1,962 files. | 47.0 MiB | 8.8 MiB |
 | [`evidence-recovered-flight-checks-20261209`](https://github.com/sweisman/local-level-lab/releases/tag/evidence-recovered-flight-checks-20261209) | The [three continued standard-globe fits](ilvis0-standard-continuation/RESULT.md), the [11-interval audit](ilvis0-receiver-information/RESULT.md), and the [16-interval fitting campaign](ilvis0-recovered-fits/RESULT.md). 2,681 files. | 60.4 MiB | 10.9 MiB |
 | `evidence-prediction-validation-20261109` | The 4,346 `fit.json` files of the [prediction validation](VALIDATION_CONTINUATION.md) study and its continuation | 6.5 GiB | 0.8 GiB |
 | `evidence-slower-flight-20261129` | The complete saved folders of the [scan for steady flight below 700 km/hour](ilvis0-slower-legs/RESULT.md) and of the [18 fits of its two intervals](ilvis0-slower-legs/FIT_RESULT.md): 1,322 files | 9.5 MiB | 0.8 MiB |
