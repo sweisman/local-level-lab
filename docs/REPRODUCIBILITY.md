@@ -47,6 +47,8 @@ recordings, archive catalog or numerical fits.
 
 The [24 October recorder result](ilvis0-radius-recorder/RESULT.md#evidence-and-reproduction) includes the minute averages, clock comparisons and task receipt in the repository. Its readback command lists the eight trend choices, including the two identical readings where the earlier data selected zero shift.
 
+The [aircraft pitch sensitivity result](ilvis0-aircraft-pitch/RESULT.md#evidence-and-reproduction) includes all 240 sets of scores and the six date receipts. Its readback command counts the correctly identified unchanged, rising and falling recordings from the saved classifications.
+
 The [ESA forecast index checker](analysis-provenance/ESA_GROUP_EVIDENCE.md)
 rebuilds the exact receiver-row table and checks which positions were reused
 for fitting or scoring. It uses the saved report files and the group ledger.

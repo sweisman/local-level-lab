@@ -23,6 +23,8 @@ The gyro record is the direct measurement of angular motion. Exactly how much it
 
 Two recorders on the same flight can check how timing affects their relative gyro readings. On 24 October 2009, adjusting the clock by 5–10 milliseconds reversed the apparent pitch trend in three of four comparisons. Their difference alone could not identify a changing offset in either recorder. [Paired-recorder check](ilvis0-radius-recorder/RESULT.md)
 
+To check whether the aircraft's separate orientation record could detect a small pitch drift, we added known rising and falling offsets to six other flight recordings. Only two dates consistently distinguished both changes and the unchanged recording. This limits the use of the one-second aircraft record as a reference for drift of this size. [Aircraft pitch sensitivity](ilvis0-aircraft-pitch/RESULT.md)
+
 ## The physical comparison
 
 On a globe, the direction of local down changes as the aircraft moves. For a level path at 900 km/h, the curvature term is about eight degrees per hour. The recorded angular motion also contains aircraft maneuvers and may contain a geographic background field.

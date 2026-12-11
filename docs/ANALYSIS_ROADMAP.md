@@ -53,7 +53,7 @@ one of three made tracks. The nonlinear pilot needed two dates.
 
 On 24 October 2009, all four comparisons favored a falling pitch difference on the logged times. Shifts chosen on the earlier data reversed the direction in three comparisons. The relative drift failed the rule for a known-track follow-up. Explaining the size result still requires evidence that distinguishes sensor error from motion or timing. [Paired-recorder result](ilvis0-radius-recorder/RESULT.md)
 
-Five 2015 pairs have a separate aircraft attitude record. The [injection screen](ilvis0-aircraft-pitch/PLAN.md) tests the method on six other flight dates before any three-record comparison.
+The separate aircraft attitude record distinguished rising, falling and unchanged pitch offsets on two of six control dates. On four dates it assigned a trend to the unchanged recording. The five proposed three-record comparisons are closed at the tested ±0.1°/hour amplitude. Linking pitch drift to the size result would require a reference that resolves it against actual flight motion. [Sensitivity result](ilvis0-aircraft-pitch/RESULT.md)
 
 The [recovered-interval check](ilvis0-recovered-information/RESULT.md) found
 full local rank in all 128 cases, with many weak directions. The [ESA
