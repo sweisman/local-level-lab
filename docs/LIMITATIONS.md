@@ -24,13 +24,15 @@ Yes. Suppose we know the aircraft's path, add noise to its GPS positions and ask
 
 In [15 checks with known paths](ilvis0-receiver-fits/CONTROL_RESULT.md), 14 searches recovered the cost under the study rule. All 15 missed the true path by more than one centimetre root mean square on at least one axis. A centimetre of agreement between two solutions measures repeatability. The true path on a real flight is unknown.
 
+Changing the search method left this issue open. With noisy GPS positions on [one simulated flight](flight-diagnostics/SPATIAL.md), two searches passed their stopping checks and agreed within 0.003 mm per axis. Both missed the known height by 5.27 m root mean square. This example uses an assumed error model. It cannot measure the accuracy of the actual aircraft receivers.
+
 There is another limitation. A search can stop while a better solution still exists. The [disc search checks](ilvis0-known-answer-finish/RESULT.md) show why the reported cost ratios can overstate the gap. A ratio of costs is not a probability.
 
 ## Can we measure size or rotation directly?
 
 When size, turning and rotation varied together, only 14 of 27 dates qualified for a size estimate. The accepted estimates scattered more widely than in simulations. Several calibration settings changed too. We cannot yet assign the improvement to curvature alone. [Radius diagnosis](ilvis0-measured-size-diagnosis/RESULT.md)
 
-The [joint calculation](flight-diagnostics/CONTROLS.md) found most of the improvement in height. A [direct replay](flight-diagnostics/FOLLOWUP.md) placed 69% of the mean improvement in height changes lasting at least a minute. Calibration and starting values can imitate part of a size change even when different flights share a common size. The correction needed for a closer estimate remains unknown.
+The [joint calculation](flight-diagnostics/CONTROLS.md) found most of the improvement in height. A [direct replay](flight-diagnostics/FOLLOWUP.md) placed 69% of the mean improvement in the average height error and variations lasting at least a minute. On all 27 dates, changing the globe settings first made this error worse. Changing them last made it better. The [order check](flight-diagnostics/STEPS.md) shows how strongly the settings depend on one another.
 
 The main comparison supplies a background angular rate. Choosing a model with that rate cannot measure its exact value or identify its physical cause. If the instrument removed an unknown field before recording, the retained signal alone cannot separate the two. [Rotation study](ROTATION_FIELD.md)
 

@@ -6,7 +6,9 @@ These studies ask why flight paths are hard to reproduce and which quantities di
 - [What do the known paths tell us?](CONTROLS.md) Compare the saved size fits with controlled changes in motion and GPS errors. Inspect the limits on joint measurement.
 
 - [How much of the change is both slow and vertical?](FOLLOWUP.md) Examine the height record and compare the accuracy of bounded searches. [Separate follow-up bundle](FOLLOWUP_EVIDENCE.md)
+- [Which settings account for that change?](STEPS.md) Follow the settings in eight steps and see why the order matters.
 - [Does the advantage survive a nonlinear path?](NONLINEAR.md) Compare search results near the limits of the allowed settings.
+- [How close is a repeatable path to the true flight?](SPATIAL.md) Compare exact and noisy GPS positions on the same generated three-dimensional flight.
 
 ## Verify the saved results
 

@@ -24,7 +24,7 @@ test runner to finish before changing its evidence workspace.
 
 ## Inspect, verify and restore
 
-For the [flight diagnostics](flight-diagnostics/README.md), verify the packaged source, charges, failures and results together. The [local verification command](flight-diagnostics/README.md#verify-the-saved-results) reads the compressed evidence directly. The [height and solver checks](flight-diagnostics/FOLLOWUP_EVIDENCE.md) and [nonlinear controls](flight-diagnostics/NONLINEAR.md) have separate bundles.
+For the [flight diagnostics](flight-diagnostics/README.md), verify the packaged source, charges, failures and results together. The [local verification command](flight-diagnostics/README.md#verify-the-saved-results) reads the compressed evidence directly. The [height and solver checks](flight-diagnostics/FOLLOWUP_EVIDENCE.md), [nonlinear controls](flight-diagnostics/NONLINEAR.md), [order of adjustments](flight-diagnostics/STEPS.md#check-the-calculation) and [three-dimensional flight](flight-diagnostics/SPATIAL.md#check-the-result) each have a separate bundle and verification commands.
 
 Start with the [study index](STUDIES.md). Most result pages include a short
 command to reproduce their headline result from saved outputs. For one

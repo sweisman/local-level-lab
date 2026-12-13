@@ -299,9 +299,15 @@ def render(snapshot, later=()):
         text+='[Size on real stretches](ilvis0-measured-size/RESULT.md)\n\n'
     if later:
         text+=("Replaying all 27 dates showed where the fit improved. Height accounted for about 78% of "
-               "the average cost reduction. [Slow changes in height](flight-diagnostics/FOLLOWUP.md) alone accounted for 69%. The cause remains open. "
+               "the average cost reduction. [Slow changes in height](flight-diagnostics/FOLLOWUP.md) alone accounted for 69%. "
+               "On every date, [changing the globe settings first](flight-diagnostics/STEPS.md) made the slow height error worse. Changing them last made it better. "
                "The joint checks did not qualify a more precise size or a free rotation estimate. "
                "[Flight diagnostics](flight-diagnostics/CONTROLS.md)\n\n")
+        text+=("## Can a different search recover a known path?\n\n"
+               "On a [simulated three-dimensional flight](flight-diagnostics/SPATIAL.md), the alternative search "
+               "recovered the path with exact GPS positions. With simulated GPS errors, two searches agreed within "
+               "0.003 mm per axis but missed the known height by 5.27 m root mean square. The aircraft analysis "
+               "keeps its original search and acceptance rules.\n\n")
         text+=("## Do the models predict later positions?\n\n"
                "With the same background field, the globe had lower total forecast error in four NASA groups. "
                "It met every absolute position limit in three. Two complete comparisons on one ESA flight "

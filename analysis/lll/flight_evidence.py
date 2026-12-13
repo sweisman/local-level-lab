@@ -21,10 +21,24 @@ STUDIES['recovery']=RECOVERY+'stage-000/'
 EXTRA=[RECOVERY+n+'.json' for n in ('policy','plan','freeze','completion')]+[STUDIES['replay']+'stop-request.json',DOC+'recovery.md']
 
 
-def verify(path,receipt,*,followup=False,nonlinear=False):
-    studies=THIRD if nonlinear else SECOND if followup else STUDIES
-    followup=followup or nonlinear
-    if digest(path.read_bytes())!=receipt['sha256']:
+def inventory(followup, nonlinear, study):
+    if study is not None:
+        if study not in ('steps', 'spatial') or followup or nonlinear:
+            raise ValueError('unknown or conflicting evidence selection')
+        return Path(DOC)/(study+'-evidence.zip'), {study:'data/ilvis0-'+study+'-v1/'}
+    if nonlinear:
+        return NONLINEAR, THIRD
+    if followup:
+        return FOLLOWUP, SECOND
+    return BUNDLE, STUDIES
+
+
+def verify(path,receipt,*,followup=False,nonlinear=False,study=None):
+    _, studies=inventory(followup, nonlinear, study)
+    followup=studies is not STUDIES
+    if set(receipt['studies']) != set(studies):
+        raise ValueError('wrong study inventory')
+    if path.stat().st_size!=receipt['bytes'] or digest(path.read_bytes())!=receipt['sha256']:
         raise ValueError('bundle changed')
     with ZipFile(path) as z:
         seen=set() if followup else set(EXTRA)
@@ -66,6 +80,12 @@ def verify(path,receipt,*,followup=False,nonlinear=False):
                 if report['inputs']!={k:r['sha256'] for k,r in manifest['inputs'].items()
                                       if not k.startswith('continuation-')}:
                     raise ValueError('different public inputs')
+                if study:
+                    for label,suffix in [('plan','plan.md'),('qualification','qualification.json'),
+                                         ('qualification_tests','tests.xml')]:
+                        linked=Path(DOC)/(name+'-'+suffix)
+                        if digest(linked.read_bytes())!=report['inputs'][label]:
+                            raise ValueError('different public '+label)
                 rows=json.loads(z.read(prefix+'summary.json'))['results']
                 if name not in ('path-controls','recovery') and {r['identity'] for r in rows}!=set(report['results']):
                     raise ValueError('different task inventory')
@@ -85,36 +105,35 @@ def verify(path,receipt,*,followup=False,nonlinear=False):
                         raise ValueError('public output differs')
         if not followup and len(collected)!=27:
             raise ValueError('incomplete date coverage')
-        if len(seen)!=len(z.namelist()) or seen!=set(z.namelist()):
+        if len(seen)!=len(z.namelist()) or seen!=set(z.namelist()) or receipt.get('files',len(seen))!=len(seen):
             raise ValueError('unexpected entries')
         return len(seen)
 
 
-def package(*,followup=False,nonlinear=False):
-    bundle=NONLINEAR if nonlinear else FOLLOWUP if followup else BUNDLE
-    studies=THIRD if nonlinear else SECOND if followup else STUDIES
+def package(*,followup=False,nonlinear=False,study=None):
+    bundle, studies=inventory(followup, nonlinear, study)
     receipts={}
     with TemporaryDirectory(dir='/tmp') as folder:
         out=Path(folder)/'bundle.zip'
         with ZipFile(out,'w') as z:
             extra={}
-            for key in ([] if followup or nonlinear else EXTRA):
+            for key in (EXTRA if studies is STUDIES else []):
                 value=Path(key).read_bytes()
                 z.writestr(ZipInfo(key),value,compress_type=ZIP_DEFLATED)
                 extra[key]=digest(value)
             for name,prefix in studies.items():
-                study=Path(prefix).resolve()
+                folder_path=Path(prefix).resolve()
                 public=Path(folder)/name
                 plan=DOC+('path-controls' if name=='recovery' else name)+'-plan.md'
-                publication.publish(study,public,'# Frozen evidence for '+name,plan=plan)
-                publication.check(study,public)
+                publication.publish(folder_path,public,'# Frozen evidence for '+name,plan=plan)
+                publication.check(folder_path,public)
                 raw=(public/'evidence-receipt.json').read_bytes()
                 receipts[name]=digest(raw)
                 for key in sorted([*json.loads(raw)['artifacts'],'evidence-receipt.json']):
                     z.writestr(ZipInfo(prefix+key),(public/key).read_bytes(),compress_type=ZIP_DEFLATED)
         raw=out.read_bytes()
         receipt=dict(studies=receipts,extra=extra,sha256=digest(raw),bytes=len(raw))
-        receipt['files']=verify(out,receipt,followup=followup,nonlinear=nonlinear)
+        receipt['files']=verify(out,receipt,followup=followup,nonlinear=nonlinear,study=study)
         keep(bundle,raw)
         keep(bundle.with_suffix('.json'),encoded(receipt))
     return receipt
@@ -126,10 +145,12 @@ if __name__=='__main__':
     which=parser.add_mutually_exclusive_group()
     which.add_argument('--followup',action='store_true')
     which.add_argument('--nonlinear',action='store_true')
+    which.add_argument('--study',choices=('steps','spatial'))
     args=parser.parse_args()
+    options=dict(followup=args.followup,nonlinear=args.nonlinear,study=args.study)
     if args.package:
-        print(package(followup=args.followup,nonlinear=args.nonlinear))
+        print(package(**options))
     else:
-        bundle=NONLINEAR if args.nonlinear else FOLLOWUP if args.followup else BUNDLE
+        bundle,_=inventory(**options)
         receipt=json.loads(bundle.with_suffix('.json').read_bytes())
-        print('Verified files:',verify(bundle,receipt,followup=args.followup,nonlinear=args.nonlinear))
+        print('Verified files:',verify(bundle,receipt,**options))

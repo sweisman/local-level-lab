@@ -11,7 +11,7 @@ The [results](CURRENT_STATUS.md) cover three selections with different repeat ru
 
 ## Current milestones and finish line
 
-All six investigations and the three follow-up checks have results. The precision and calibration checks closed the proposed observed follow-ups. The remaining questions concern nonlinear height changes and three-dimensional software controls. See the [proposed sequence](NEXT_STEPS.md). The only authority for a live run is its frozen definition, charge journal, locks and completion record.
+The [height replay](flight-diagnostics/STEPS.md) shows why changing one group of settings at a time cannot explain the improvement. The [simulated flight](flight-diagnostics/SPATIAL.md) separates repeatability from accuracy. Neither result qualifies a new observed comparison. The [next questions](NEXT_STEPS.md) concern persistent errors and stable stopping. The only authority for a live run is its frozen definition, charge journal, locks and completion record.
 
 ## Dependency-ordered backlog
 
@@ -26,10 +26,12 @@ All six investigations and the three follow-up checks have results. The precisio
 | N07 · Slow height change | [27 time histories](flight-diagnostics/FOLLOWUP.md) | Slow height accounted for 69.3% of the mean gain. Even the combined first-order approximation failed. |
 | N08 · Calibration limits | [Generated paths](flight-diagnostics/FOLLOWUP.md#do-calibration-limits-improve-accuracy) | 71 of 72 bounded pairs touched a limit. Median error improved slightly. No centimetre recovery. |
 | N09 · Search strategy | [Matched solvers](flight-diagnostics/FOLLOWUP.md#can-we-make-the-search-more-reliable) | Both methods passed 72 pairs and rejected the ambiguous pair. The alternative qualified for software controls and passed [8/8 nonlinear height pairs](flight-diagnostics/NONLINEAR.md). The original passed 4/8. No solver change on real flights. |
+| N10 · Changes in small steps | [Two orders of adjustment](flight-diagnostics/STEPS.md) | Reconstructed all 54 changes. Just 23 of 27 dates improved from both starts, short of 24. The order reversed the apparent contribution on every date. No attribution to size. |
+| N11 · Full path recovery | [Generated three-dimensional flight](flight-diagnostics/SPATIAL.md) | Both clean pairs passed. Neither noisy pair recovered the path. Six of eight searches passed individually. Ambiguity was rejected. No change to the aircraft solver. |
 
 ## Execution order and completion checks
 
-The [combined evidence](flight-diagnostics/README.md) includes the initial failure, corrected replay and two-date recovery. No unfinished date remains. The [follow-up evidence](flight-diagnostics/FOLLOWUP_EVIDENCE.md) covers all 27 dates and 364 generated searches. The nonlinear example adds 32 searches, retaining all eight failures. Next test the sensitivity approximation in smaller steps and check a full three-dimensional synthetic path. Keep all failures, test both processing assumptions, and report the stationary disc comparison before interpreting the field controls. No completed allowance carries over. Qualification of a new method requires a separate finite plan and working recovery before any long run.
+The [evidence guide](flight-diagnostics/README.md) links the plans, counts, software and charges, including the first failed replay and the two-date recovery. Keep all failures, test both processing assumptions, and report the stationary disc comparison before interpreting field controls. No completed allowance carries over. Qualification of a new method requires a separate finite plan and working recovery before any long run.
 
 Use the [study index](STUDIES.md) to find the evidence. Keep the decision table here current. Change the [public questions](NEXT_STEPS.md) when the research direction changes, and the homepage only when the public conclusion changes.
 

@@ -34,7 +34,9 @@ The [detailed study record](STUDY_RECORD.md) keeps the full sequence, including 
 
 The [27-date replay and known paths](flight-diagnostics/CONTROLS.md) locate most of the improvement in the height coordinate. All 72 full-noise local projections repeated, but none recovered the true path to a centimetre on every axis. Joint curvature and free-field precision fell short. [Reproduce the diagnostics](flight-diagnostics/README.md)
 
-The [height and solver checks](flight-diagnostics/FOLLOWUP.md) found that slow changes in height account for 69% of the average improvement. Enforcing calibration limits helped accuracy only slightly. A different search used fewer evaluations in the local examples and passed [all eight nonlinear height pairs](flight-diagnostics/NONLINEAR.md). The original passed four. [Evidence](flight-diagnostics/FOLLOWUP_EVIDENCE.md)
+**Why did the fit improve?** [Slow changes in height](flight-diagnostics/FOLLOWUP.md) account for 69% of the average improvement. [Following the adjustments in eight steps](flight-diagnostics/STEPS.md) reproduced the change. On all 27 dates the globe settings made the slow height error worse when changed first and better when changed last. We cannot assign the gain to size alone.
+
+**Does a different search help?** The alternative search used fewer evaluations in the [local examples](flight-diagnostics/FOLLOWUP.md#can-we-make-the-search-more-reliable) and passed [all eight nonlinear height pairs](flight-diagnostics/NONLINEAR.md). On a [three-dimensional flight](flight-diagnostics/SPATIAL.md) it recovered both clean pairs. Both noisy pairs missed the true height by 5.27 m. The aircraft solver stays unchanged.
 
 ## The main comparison on NASA flight recordings
 

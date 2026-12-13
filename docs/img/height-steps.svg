@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 432" role="img">
+<title>Median total cost across 54 paths</title>
+<rect width="850" height="432" fill="#f6f8fc" rx="12"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193653">
+<text x="36" y="38" font-weight="700" font-size="21">Total cost relative to the standard fit</text>
+<path d="M85 352.0H792" stroke="#c8d4df"/>
+<text x="68" y="358.0" text-anchor="end">0×</text>
+<path d="M85 296.0H792" stroke="#c8d4df"/>
+<text x="68" y="302.0" text-anchor="end">10×</text>
+<path d="M85 240.0H792" stroke="#c8d4df"/>
+<text x="68" y="246.0" text-anchor="end">20×</text>
+<path d="M85 184.0H792" stroke="#c8d4df"/>
+<text x="68" y="190.0" text-anchor="end">30×</text>
+<path d="M85 128.0H792" stroke="#c8d4df"/>
+<text x="68" y="134.0" text-anchor="end">40×</text>
+<path d="M85 72.0H792" stroke="#c8d4df"/>
+<text x="68" y="78.0" text-anchor="end">50×</text>
+<polyline fill="none" stroke="#106d68" stroke-width="3" points="90,346.40 175,295.42 260,196.69 345,112.72 430,80.83 515,113.29 600,197.49 685,296.00 770,346.81"/>
+<circle cx="90" cy="346.40" r="6" fill="#106d68"/>
+<text x="90" y="330.40" text-anchor="middle" font-weight="700">1.00×</text>
+<text x="90" y="381" text-anchor="middle">0.0%</text>
+<circle cx="175" cy="295.42" r="6" fill="#106d68"/>
+<text x="157" y="279.42" text-anchor="middle" font-weight="700">10.1×</text>
+<text x="175" y="381" text-anchor="middle">12.5%</text>
+<circle cx="260" cy="196.69" r="6" fill="#106d68"/>
+<text x="242" y="180.69" text-anchor="middle" font-weight="700">27.7×</text>
+<text x="260" y="381" text-anchor="middle">25.0%</text>
+<circle cx="345" cy="112.72" r="6" fill="#106d68"/>
+<text x="327" y="96.72" text-anchor="middle" font-weight="700">42.7×</text>
+<text x="345" y="381" text-anchor="middle">37.5%</text>
+<circle cx="430" cy="80.83" r="6" fill="#106d68"/>
+<text x="430" y="64.83" text-anchor="middle" font-weight="700">48.4×</text>
+<text x="430" y="381" text-anchor="middle">50.0%</text>
+<circle cx="515" cy="113.29" r="6" fill="#106d68"/>
+<text x="533" y="97.29" text-anchor="middle" font-weight="700">42.6×</text>
+<text x="515" y="381" text-anchor="middle">62.5%</text>
+<circle cx="600" cy="197.49" r="6" fill="#106d68"/>
+<text x="618" y="181.49" text-anchor="middle" font-weight="700">27.6×</text>
+<text x="600" y="381" text-anchor="middle">75.0%</text>
+<circle cx="685" cy="296.00" r="6" fill="#106d68"/>
+<text x="703" y="280.00" text-anchor="middle" font-weight="700">10.0×</text>
+<text x="685" y="381" text-anchor="middle">87.5%</text>
+<circle cx="770" cy="346.81" r="6" fill="#106d68"/>
+<text x="770" y="330.81" text-anchor="middle" font-weight="700">0.93×</text>
+<text x="770" y="381" text-anchor="middle">100.0%</text>
+<text x="430" y="414" text-anchor="middle">Fraction of the change in settings</text></g></svg>

@@ -48,3 +48,22 @@ GitHub Pages uses the **GitHub Actions** publishing source and the custom domain
 `locallevellab.com`. DNS is managed separately at the domain registrar. HTTPS can
 be enforced once GitHub validates the DNS records and provisions its certificate.
 Site publication does not host the upload server or participant recordings.
+
+### Checking a deployment
+
+The homepage can still return HTTP 200 while the previous version is live.
+Compare the source digests in the public build report with a local build of
+the same revision. Run the build above first, then fetch the small report
+separately from the site.
+
+```sh
+curl --fail --silent --show-error --max-time 30 --max-filesize 2000000 --output /tmp/local-level-lab-live.json https://locallevellab.com/build-report.json
+~/venv/bin/python -B -c 'import json, sys; local, live = [json.load(open(p)) for p in sys.argv[1:]]; print("Local and live page counts", local["page_count"], live["page_count"]); sys.exit(0 if local["sources"] == live["sources"] else "Published Markdown differs")' /tmp/local-level-lab-site/build-report.json /tmp/local-level-lab-live.json
+```
+
+The comparison covers the linked Markdown. Check the changed page itself for
+updates to templates, images or summaries. If a deployment stalls at
+`syncing_files`, check the build log for site size and missing pages and
+anchors. GitHub imposes a [ten-minute deployment limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+Increasing the runner timeout cannot extend that limit. A successful build
+and upload can be reused by retrying only the failed deployment job.

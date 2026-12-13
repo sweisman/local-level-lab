@@ -29,7 +29,11 @@ A later check made GPS tracks of known origin on four stretches and ran the same
 
 A further check asked whether a fit that leaves the globe's size, turning and rotation free returns known values, on GPS tracks made from chosen ones. All 162 searches got back to the known cost, but two searches of the same track often returned different values. Under the rule fixed in advance only the size, with gyro offsets of up to 3°/hour allowed, qualified for measurement on real stretches. That measurement was then run on 27 real stretches, one per flight date. The size is reported on the 14 whose two searches agreed: a median of 1.019 times the standard globe's size, from 0.971 to 1.035. The standard size lies inside the middle half of those sizes. They scatter about three times wider than the check's errors on made tracks, and the result does not separate a globe 1.9% larger from the standard one. [Free size, turning and rotation](ilvis0-measured-globe-known-answer/RESULT.md) · [Size on real stretches](ilvis0-measured-size/RESULT.md)
 
-Replaying all 27 dates showed where the fit improved. Height accounted for about 78% of the average cost reduction. [Slow changes in height](flight-diagnostics/FOLLOWUP.md) alone accounted for 69%. The cause remains open. The joint checks did not qualify a more precise size or a free rotation estimate. [Flight diagnostics](flight-diagnostics/CONTROLS.md)
+Replaying all 27 dates showed where the fit improved. Height accounted for about 78% of the average cost reduction. [Slow changes in height](flight-diagnostics/FOLLOWUP.md) alone accounted for 69%. On every date, [changing the globe settings first](flight-diagnostics/STEPS.md) made the slow height error worse. Changing them last made it better. The joint checks did not qualify a more precise size or a free rotation estimate. [Flight diagnostics](flight-diagnostics/CONTROLS.md)
+
+## Can a different search recover a known path?
+
+On a [simulated three-dimensional flight](flight-diagnostics/SPATIAL.md), the alternative search recovered the path with exact GPS positions. With simulated GPS errors, two searches agreed within 0.003 mm per axis but missed the known height by 5.27 m root mean square. The aircraft analysis keeps its original search and acceptance rules.
 
 ## Do the models predict later positions?
 
