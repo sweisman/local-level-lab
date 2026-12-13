@@ -9,6 +9,18 @@ and tests how well that path accounts for the receiver observations.
 
 [Current findings](CURRENT_STATUS.md) · [Study index](STUDIES.md) · [Flight-stretch table](ilvis0-current-findings-20261015/STRETCHES.md)
 
+## How can flying level involve turning?
+
+Hold a pencil tangent to a ball and move it along the surface. To keep it tangent, you have to turn it. A level flight over a globe does the same thing. The aircraft can keep the same angle **relative to the local horizon** while its orientation changes in space.
+
+![Two level aircraft tangent to a curved surface. Their local down directions point toward the same centre. On a flat surface those directions are parallel.](img/local-down.svg)
+
+The turn in radians is distance divided by radius. At 900 km/h over a sphere of radius 6,371 km, that gives about 8.1° per hour, or **0.54° in four minutes**. Over one short, steady leg, a gyro that always reads a little high or low can imitate this effect. Changing the speed changes the predicted turn. A constant instrument offset stays the same.
+
+![Theoretical curvature rate rises from zero to 8.1 degrees per hour at 900 km/h. A constant 7.5 degree per hour offset crosses the curve near 834 km/h.](img/speed-bias.svg)
+
+Real aircraft bank, climb and change course. The models must account for those motions too. A pitch trace alone cannot settle the shape comparison.
+
 ## What each instrument contributes
 
 | Input | Role |
@@ -39,21 +51,26 @@ Historical labels “rotating globe” and “still globe” refer to the first 
 
 ## How the NASA stretches were compared
 
-A later selection used a separate rule on 83 distinct recordings excluded
-from the original comparison. It required continuous raw samples, four
-minutes at 700 km/hour or more and at least 46⅔ km of sampled path. It
-then compared GPS speed, climb and course changes with the original 53
-stretches. Eleven additional intervals totaling 82.7 minutes fell inside
-that range. All 11 passed the installation and timing audit. The audit checked
-how sensitive the predicted GPS path was to each adjustable setting and ran
-zero model fits. A separate campaign fitted all 11 using the same repeat rules as the 16 recovered intervals. [Fit results](ilvis0-receiver-fits/RESULT.md) · [GPS selection](ilvis0-receiver-highspeed/RESULT.md) · [Audit](ilvis0-receiver-information/RESULT.md)
-
 1. Preserve original records, timestamps, raw increments and checksums. The original rule required at least four minutes at a GPS ground speed of 700 km/h or more, with the navigation computer reporting full alignment. Earlier exploratory fits preceded this selection. The published comparison used the same 53 stretches throughout. Removing the alignment requirement reproduced all 53 and added 16 intervals from a second recorder. Those 16 were fitted separately using four models, two onboard-processing assumptions and a repeat for every fit. A separate change to the speed range (180 to 700 km/h) found two short intervals, also fitted separately. [Original selection](ilvis0-highspeed-segments-20261008/ELIGIBILITY.md) · [Alignment check](ilvis0-highspeed-alignment-ablation/RESULT.md) · [Recovered-interval fits](ilvis0-recovered-fits/RESULT.md) · [Slower-flight selection](ilvis0-slower-legs/RESULT.md) · [Slower-flight fits](ilvis0-slower-legs/FIT_RESULT.md)
 2. For each complete stretch, reconstruct the flight under all three candidates. Fit the permitted calibration and starting-motion parameters with the same bounds for each model. [Archive guide](ILVIS0.md)
     - **Two processing cases.** Each candidate is fitted twice. One case assumes none of the background field was subtracted before the data were recorded. The other allows a common fraction to have been removed. For a candidate with no field, that second case adds a rotation of the opposite sign.
     - **Gyro offsets.** The original comparison and the fits on the 16 recovered intervals allowed each gyro a constant offset of up to ±1°/hour. With the globe and its specified field, the original level-axis offsets came out near 0.1°/hour and did not change with speed. A separate study tested wider allowances on one stretch per flight date. [Review of the saved fits](red-team-20261125/README.md) · [Wider allowances](ilvis0-stretch-checks/GYRO_ALLOWANCE_RESULT.md)
 3. Verify numerical completion. Compare the lower-cost globe with the specified disc. Compare the two globe field cases after the shape comparison favors globe. When a required fit fails, the corresponding comparison remains unresolved. [Saved numerical results](CURRENT_STATUS.md)
 4. Test the interpretation with matched-field forecasts and measurement controls. The original three-model analysis pairs the disc with zero field. Later matched comparisons also give both geometries the same field, to separate the effects of shape and the prescribed field. [Matched NASA forecasts](ilvis0-measurement-contribution/MATCHED_FOUR_GROUP_AUDIT_RESULT.md)
+
+### Three views of the recorded gyro motion
+
+![Recorded pitch motion across 53 stretches, with the median in bold](ilvis0-gyro-overview/raw-pitch.png)
+
+**Recorded pitch.** All 53 traces end nose-down. Each line adds the recorded angular increments around the aircraft’s pitch axis. The plot uses gyro data alone. Both aircraft motion and a background field can contribute to the trace. [Graph and data](ilvis0-gyro-overview/README.md)
+
+![Pitch motion after subtracting the specified background field](ilvis0-background-subtracted/background-subtracted.png)
+
+**After subtracting the specified field.** All 53 end nose-down with that modeled contribution removed. The correction uses GPS latitude and direction. [Correction and data](ilvis0-background-subtracted/README.md)
+
+![Pitch motion after subtracting the specified field and estimated aircraft maneuvers](ilvis0-motion-subtracted/motion-subtracted.png)
+
+**After also subtracting estimated aircraft maneuvers.** All 52 traces with a complete maneuver estimate end nose-down. This illustration uses the instrument’s combined navigation solution, which already uses the gyro measurements and globe navigation equations. The fitted comparison uses the recorded IMU and separate GPS streams. [Correction and omitted stretch](ilvis0-motion-subtracted/README.md)
 
 ## Reading the results
 
@@ -65,6 +82,8 @@ zero model fits. A separate campaign fitted all 11 using the same repeat rules a
 | Lower withheld prediction error | A fit to earlier observations predicts later positions more closely than a competing fit. |
 | Absolute adequacy | The forecast meets independent position and physical limits for the stated check. |
 | Calibrated confidence | The full decision rule has a verified error rate under relevant uncertainty. For aircraft this remains open. |
+
+![Fitting uses the same GPS positions to estimate settings and compare paths. Forecasting separates early and late positions. Independent confirmation reserves entire flight groups.](img/validation.svg)
 
 The withheld-position test fits only earlier positions, then uses recorded IMU motion to predict the later route. NASA results are retrospective development tests on the original archive. The ESA development predictions come from one flight group. The separately reserved groups provide a later confirmation test after the aircraft error model and decision rules are qualified. [Withheld prediction](PREDICTION_VALIDATION.md) · [What comes next](NEXT_STEPS.md)
 

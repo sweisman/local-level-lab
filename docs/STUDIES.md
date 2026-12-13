@@ -2,16 +2,18 @@
 
 Every study on this site, grouped by the question it answers. Each group opens with what it found.
 
-**New here?** Read these four first:
+**New here?** Start with these five pages.
 
 1. [Verified findings](CURRENT_STATUS.md): the counts behind the headline result.
 2. [How the measurement works](METHODOLOGY.md): the instruments, the models compared and how to read a result.
-3. [Review of the saved fits](red-team-20261125/README.md): an attempt to break the result, and what it left open.
-4. [What comes next](NEXT_STEPS.md): the checks proposed next and what is still needed.
+3. [What limits the result?](LIMITATIONS.md) Selection, repeatability and measurement accuracy.
+4. [Review of the saved fits](red-team-20261125/README.md): an attempt to break the result, and what it left open.
+5. [What comes next](NEXT_STEPS.md): the checks proposed next and what is still needed.
 
 ## On this page
 
-- [The main comparison on NASA flight recordings](#the-main-comparison-on-nasa-flight-recordings). All 53 selected stretches favor the globe over the tested flat disc.
+- [What makes a flight informative?](#what-makes-a-flight-informative) Repeatability and calibration across dates.
+- [The main comparison on NASA flight recordings](#the-main-comparison-on-nasa-flight-recordings). All 53 original stretches favor the globe. Later selection rules yielded 16 and 11 further stretches. Only one of those 27 passed every check, on overlapping flight time.
 - [What the gyro record shows on its own](#what-the-gyro-record-shows-on-its-own). The recorded pitch motion, apart from the full fit.
 - [Review of the result and the checks that followed](#review-of-the-result-and-the-checks-that-followed). No error found in the equations or decoding. With wide gyro offsets the disc matches the globe near the North Pole, but not in the south.
 - [Predicting GPS positions left out of the fit](#predicting-gps-positions-left-out-of-the-fit). Globe forecasts had lower position error than disc forecasts in four NASA flight groups and on one ESA flight. Some comparisons remain unresolved.
@@ -25,6 +27,14 @@ Every study on this site, grouped by the question it answers. Each group opens w
 Two terms used throughout. An **IMU (inertial measurement unit)** contains gyroscopes and accelerometers. **RMS** (root mean square) is the typical size of an error or difference. The **ESA** flights are a separate European Space Agency survey program, flown with a different aircraft and IMU from the NASA archive. [Data sources](external-imu-data/README.md)
 
 The [detailed study record](STUDY_RECORD.md) keeps the full sequence, including failed tests, numerical recovery, and links to the original reports.
+
+## What makes a flight informative?
+
+[Repeatability across the two later selections](flight-diagnostics/SELECTION.md) explains why 105 of 216 pairs failed. Simply choosing similar flight motion did not predict which dates would pass. The [offset check](flight-diagnostics/SELECTION.md#can-a-single-pitch-offset-explain-different-flights) asks whether the calibration required on one date transfers to another.
+
+The [27-date replay and known paths](flight-diagnostics/CONTROLS.md) locate most of the improvement in the height coordinate. All 72 full-noise local projections repeated, but none recovered the true path to a centimetre on every axis. Joint curvature and free-field precision fell short. [Reproduce the diagnostics](flight-diagnostics/README.md)
+
+The [height and solver checks](flight-diagnostics/FOLLOWUP.md) found that slow changes in height account for 69% of the average improvement. Enforcing calibration limits helped accuracy only slightly. A different search used fewer evaluations in the local examples and passed [all eight nonlinear height pairs](flight-diagnostics/NONLINEAR.md). The original passed four. [Evidence](flight-diagnostics/FOLLOWUP_EVIDENCE.md)
 
 ## The main comparison on NASA flight recordings
 

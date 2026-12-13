@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title">
+<title id="title">Level flight and the changing direction of down</title>
+<style>text{fill:#153647;font:18px system-ui,sans-serif;text-anchor:middle}.head{font-weight:700}.small{font-size:15px}.globe,.amber,.base{stroke:#00796b;stroke-width:4;fill:none}.amber{stroke:#ad4b0b}.base{stroke:#536c7b;stroke-width:2}.dash{stroke-dasharray:7 6}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536c7b"/></marker>
+<g id="plane"><path d="M-34 0L-39 -13H-32L-20 -4H23Q44 0 23 5H-31Z" fill="#153647"/><path d="M0 6V76" class="base" marker-end="url(#arrow)"/></g></defs>
+<rect width="760" height="260" fill="#f6f9fa" rx="10"/>
+<text x="190" y="34" class="head">Curved surface</text><text x="570" y="34" class="head">Flat surface</text>
+<path d="M30 161Q190 15 350 161" class="globe"/><path d="M410 103H730" class="amber"/>
+<use href="#plane" transform="translate(98 96) rotate(-28)"/><use href="#plane" transform="translate(282 96) rotate(28)"/>
+<use href="#plane" transform="translate(478 85)"/><use href="#plane" transform="translate(662 85)"/><text x="190" y="206" class="">Down changes direction</text><text x="570" y="206" class="">Down stays parallel</text><text x="380" y="242" class="small">Illustration only · curvature exaggerated</text>
+</svg>

@@ -192,6 +192,8 @@ def headline(snapshot):
     # or without the specified field, against the tested disc.
     tally=snapshot['tally']
     unresolved = tally['unresolved'] + tally['ambiguous']
+    if tally['globe']==snapshot['total']:
+        return f"**{tally['globe']} of {snapshot['total']} selected stretches favored a globe over the tested flat disc.**"
     return (f"**{tally['globe']} of {snapshot['total']} selected stretches favored a globe over the tested flat disc.** "
             f"The flat disc was preferred in {tally['flat']} stretches. "
             f"{unresolved} lacked a consistent preference.")
@@ -199,7 +201,7 @@ def headline(snapshot):
 
 def status_block(snapshot,prefix):
     return (START+'\n'+headline(snapshot)+'\n'
-            f"The [verified results]({prefix}CURRENT_STATUS.md) give the model and repeat counts.\n"+END)
+            f"See [all three selections]({prefix}CURRENT_STATUS.md) and the checks each one had to pass.\n"+END)
 
 
 def replace_block(text,block):
@@ -209,16 +211,51 @@ def replace_block(text,block):
     return text[:a]+block+text[b:]
 
 
-def render(snapshot):
+def extensions(root):
+    rows=[]
+    for study, label, count in [('recovered','Alignment requirement removed',16),
+                                ('receiver','Further GPS selection',11)]:
+        path=f'ilvis0-{study}-fits'
+        raw=(root/'docs'/path/'result.json').read_bytes()
+        data=json.loads(raw)
+        intervals=data['intervals']
+        if len(intervals)!=count or len({r['segment_id'] for r in intervals})!=count:
+            raise ValueError('Incomplete selection '+path)
+        decisions=[]
+        for interval in intervals:
+            fits=interval['fits']
+            outcome=interval['comparison']['conditional_shape_preference']
+            if (len(fits)!=8 or len({(r['case'],r['model']) for r in fits})!=8
+                    or outcome not in ('globe','flat','unresolved')
+                    or (outcome!='unresolved' and not all(r['agreement']['qualified'] for r in fits))):
+                raise ValueError('Inconsistent extended comparison '+path)
+            decisions.append(outcome)
+        rows.append(f"| [{label}]({path}/RESULT.md) | {count} | {decisions.count('globe')} | "
+                    f"{decisions.count('flat')} | {decisions.count('unresolved')} |")
+    return rows
+
+
+def render(snapshot, later=()):
     tally=snapshot['tally'];prefix=FINDINGS.removeprefix('docs/')+'/'
-    text='# Current airborne analysis status\n\n'
+    text='# What the flights show\n\n'
     text+=headline(snapshot)+'\n\n'
+    if later:
+        text+="## What changed when we broadened the selection?\n\n"
+        text+="| Selection | Stretches | Globe | Disc | Unresolved |\n|---|---:|---:|---:|---:|\n"
+        text+=f"| [Original high-speed sample]({prefix}STRETCHES.md) | {snapshot['total']} | {tally['globe']} | {tally['flat']} | {tally['unresolved']+tally['ambiguous']} |\n"
+        text+="\n".join(later)+"\n\n"
+        text+=("The later studies required agreement across eight pairs of searches. Only one stretch cleared "
+               "every check, on an overlapping recorder. Different checks and shared flight time make a pooled "
+               "win rate misleading. Of 105 failing pairs, 100 had a search that did not converge. "
+               "[Repeatability study](flight-diagnostics/SELECTION.md) · [Why outcomes remain unresolved](LIMITATIONS.md)\n\n"
+               "## The original comparison\n\n")
     text+=f"The selected stretches total **{snapshot['minutes']:.1f} minutes**. "
     text+='Later reruns that repaired numerical failures kept the same preselected intervals and original measurements.\n\n'
-    text+='| Outcome | Stretches |\n|---|---:|\n'
-    for name,label in [('globe','Globe preferred'),('flat','Specified flat disc preferred'),
+    if not later:
+        text+='| Outcome | Stretches |\n|---|---:|\n'
+        for name,label in [('globe','Globe preferred'),('flat','Specified flat disc preferred'),
                        ('unresolved','Unresolved'),('ambiguous','Different preferences across assumptions')]:
-        text+=f'| {label} | {tally[name]} |\n'
+            text+=f'| {label} | {tally[name]} |\n'
     text+=f"\nOf the globe-preferred stretches, **{snapshot['background']}** also favor the specified background "
     text+='rotation field over zero field under both processing assumptions. The field was supplied to the model. '
     text+='Estimating it freely, explaining its cause and comparing solar and sidereal rates are separate questions.\n\n'
@@ -240,7 +277,7 @@ def render(snapshot):
         text+='A later check made GPS tracks of known origin on four stretches and ran the same fitting procedure on them. '
         text+='The candidate that made the track had the lowest cost in 23 of 24 cases, and the globe never had the lowest '
         text+='cost on a track a disc made. A disc\'s own fit often stopped short of the known answer, at up to 33 times '
-        text+='its cost. The disc costs on this page are therefore upper limits, and the ratios above overstate the gap by '
+        text+='its cost. The disc costs on this page are therefore upper limits, and the ratios above may overstate the gap by '
         text+='an unknown amount. Repeating the fit for up to five rounds got back to 23 of 24 cases, one short of the '
         text+='rule fixed in advance, so no longer search has been adopted for the published fits. Repeating it until '
         text+='the fit\'s own stopping check was met got back to 68 of 69 cases, but one search met that check at 1.13 '
@@ -248,6 +285,7 @@ def render(snapshot):
         text+='[Known-answer check](ilvis0-known-answer/RESULT.md) · '
         text+='[Repeated search](ilvis0-known-answer-search/RESULT.md) · '
         text+='[Search to the stopping check](ilvis0-known-answer-finish/RESULT.md)\n\n'
+        text+='## How large is the globe?\n\n'
         text+='A further check asked whether a fit that leaves the globe\'s size, turning and rotation free returns '
         text+='known values, on GPS tracks made from chosen ones. All 162 searches got back to the known cost, but two '
         text+='searches of the same track often returned different values. Under the rule fixed in advance only the '
@@ -259,6 +297,18 @@ def render(snapshot):
         text+='standard one. '
         text+='[Free size, turning and rotation](ilvis0-measured-globe-known-answer/RESULT.md) · '
         text+='[Size on real stretches](ilvis0-measured-size/RESULT.md)\n\n'
+    if later:
+        text+=("Replaying all 27 dates showed where the fit improved. Height accounted for about 78% of "
+               "the average cost reduction. [Slow changes in height](flight-diagnostics/FOLLOWUP.md) alone accounted for 69%. The cause remains open. "
+               "The joint checks did not qualify a more precise size or a free rotation estimate. "
+               "[Flight diagnostics](flight-diagnostics/CONTROLS.md)\n\n")
+        text+=("## Do the models predict later positions?\n\n"
+               "With the same background field, the globe had lower total forecast error in four NASA groups. "
+               "It met every absolute position limit in three. Two complete comparisons on one ESA flight "
+               "favored the globe and two settings remained unresolved. All were development tests. "
+               "[NASA forecasts](ilvis0-measurement-contribution/MATCHED_FOUR_GROUP_AUDIT_RESULT.md) · "
+               "[ESA forecasts](prediction-observed-development/ESA_400_120_MODEL_MATRIX_INTERPRETATION.md)\n\n"
+               "## How to read the counts\n\n")
     text+='These are fitted model preferences, and their statistical significance has not been calibrated. '
     text+='The aircraft error model and independent confirmation remain open. Overlapping recordings and shared instruments are accounted for '
     text+='in the [recording groups](analysis-provenance/NASA_GROUP_EVIDENCE.md).\n\n'
@@ -284,7 +334,18 @@ def render(snapshot):
 
 def generate(root=ROOT,check=False):
     snapshot=load_snapshot(root)
-    outputs={root/'docs/CURRENT_STATUS.md':render(snapshot)}
+    later=extensions(root)
+    if later:
+        source=root/'docs/flight-diagnostics/selection-results.json'
+        evidence=json.loads(source.read_bytes())
+        for key in ('recovered','receiver'):
+            if sha(root/f'docs/ilvis0-{key}-fits/result.json')!=evidence['inputs'][key]:
+                raise ValueError('selection report sources changed')
+        counts=evidence['results']['selection']['data']['counts']
+        failures=sum(sum(c.values())-c['pass'] for c in counts.values())
+        if (failures,sum(c['convergence'] for c in counts.values()))!=(105,100):
+            raise ValueError('repeat diagnostic narrative needs review')
+    outputs={root/'docs/CURRENT_STATUS.md':render(snapshot,later)}
     for name in PAGES:
         path=root/name;prefix='docs/' if name=='README.md' else ''
         outputs[path]=replace_block(path.read_text(),status_block(snapshot,prefix))

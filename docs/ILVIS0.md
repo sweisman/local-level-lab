@@ -1,8 +1,8 @@
 # NASA IceBridge archive and instruments
 
 <!-- current-status:start -->
-**53 of 53 selected stretches favored a globe over the tested flat disc.** The flat disc was preferred in 0 stretches. 0 lacked a consistent preference.
-The [verified results](CURRENT_STATUS.md) give the model and repeat counts.
+**53 of 53 selected stretches favored a globe over the tested flat disc.**
+See [all three selections](CURRENT_STATUS.md) and the checks each one had to pass.
 <!-- current-status:end -->
 
 NASA’s Operation IceBridge aircraft carried survey-grade inertial measurement
@@ -14,7 +14,7 @@ which measurements entered the comparison. [Method](METHODOLOGY.md)
 The [stretch table](ilvis0-current-findings-20261015/STRETCHES.md) lists the
 53 selected intervals. The [detailed CSV](ilvis0-current-findings-20261015/stretch-analytics.csv)
 adds track metadata, measured rates and fit costs. [Development predictions](PAPER_DATASET.md#prediction-evidence-kept-separately)
-and [independent confirmation plans](NEXT_STEPS.md) are tracked separately.
+and [later selections](flight-diagnostics/SELECTION.md) are tracked separately.
 
 [Measurement streams](#measurement-provenance-and-independence) ·
 [Instrument quality](#instrument-quality) · [Decoding and recovery](#commands-and-recovery)

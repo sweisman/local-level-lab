@@ -87,6 +87,7 @@ def test_missing_or_duplicate_generated_markers_fail():
 def test_stale_excerpt_is_detected_without_writing(tmp_path,monkeypatch):
     module=builder();snapshot=module.summarize([row('a','globe','True')]);snapshot['receipt_sha256']='a'*64
     monkeypatch.setattr(module,'load_snapshot',lambda root:snapshot)
+    monkeypatch.setattr(module,'extensions',lambda root:[])
     for name in module.PAGES:
         path=tmp_path/name;path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(module.START+'\n'+module.END+'\n')
@@ -100,3 +101,21 @@ def test_stale_excerpt_is_detected_without_writing(tmp_path,monkeypatch):
 def test_committed_landing_pages_match_verified_evidence():
     module=builder()
     assert module.generate(module.ROOT,check=True)==[]
+
+
+def test_extended_selections_are_separate_and_require_all_pairs(tmp_path):
+    import json
+    module=builder()
+    for group,n in [('receiver',11),('recovered',16)]:
+        d=tmp_path/'docs'/('ilvis0-'+group+'-fits')
+        d.mkdir(parents=True)
+        fit=[dict(case=case,model=model,agreement=dict(qualified=False)) for case in range(2) for model in range(4)]
+        intervals=[dict(segment_id=str(i),comparison=dict(conditional_shape_preference='unresolved'),fits=fit)
+                   for i in range(n)]
+        (d/'result.json').write_text(json.dumps(dict(intervals=intervals)))
+    rows=module.extensions(tmp_path)
+    assert len(rows)==2 and '| 16 | 0 | 0 | 16 |' in rows[0] and '| 11 | 0 | 0 | 11 |' in rows[1]
+    intervals[0]['comparison']['conditional_shape_preference']='globe'
+    (d/'result.json').write_text(json.dumps(dict(intervals=intervals)))
+    with pytest.raises(ValueError):
+        module.extensions(tmp_path)

@@ -1,0 +1,6 @@
+# N07–N09 · Readback of the height and solver controls
+
+Combine the [time histories](height-plan.md) and [generated searches](solver-plan.md) only after verifying both sets of complete receipts. No new fits. Use one thread and one 60-second diagnostic block per task within a common one-minute limit. Do not retry completed failures.
+
+1. Check the full 27 groups against the saved replay inventory and both starts against the earlier total. Calculate the mean slow and fast contributions separately in height and in the combined horizontal coordinates. Use fractions of the standard cost, equal weight per date and ratios of those means. Repeat leaving out each group. Count dates where both starts clear the frozen shape and magnitude checks for each candidate source. Retain unsuccessful explanations.
+2. Verify one free and four bounded records per generated case and four ambiguity searches. Compare like with like on all nine dates. Check reconstructed cost, physical error and feasibility from the saved displacement and reduced matrices. Count bounded stops, repeat passes, errors against truth, active limits and solver differences. Apply the predefined eligibility tests, including the synthetic ambiguity and fresh position checks. Report descriptive comparisons separately from eligibility.

@@ -15,6 +15,8 @@ Moving the packs to other storage requires a retrieval and restoration check
 before relying on the new location. Git retains older blobs in history even
 after their paths leave the current checkout.
 
+The [flight diagnostics bundle](flight-diagnostics/README.md) is self-contained for checking the new task outputs. It preserves the unsuccessful replay separately. Historical parent runs still use the releases below.
+
 ## Large evidence kept as release files
 
 Some saved results are too large to keep as loose files or to add to the

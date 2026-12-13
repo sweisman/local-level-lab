@@ -2,18 +2,11 @@
 
 ## Purpose and status
 
-The main airborne model comparison is complete. This follow-on has not yet fitted
-a free rotation field; measurement-contribution and predictive checks come first.
-It asks **what persistent rotation the original
-IMU measurements support**, independently of choosing a physical explanation for it.
+The original comparison supplies a background field. The follow-up asks **what persistent angular motion the recorded inertial measurement unit (IMU) data support** when its value is unknown. The [current roadmap](ANALYSIS_ROADMAP.md) separates the curvature and field questions into N04 and N05. All seven ESA confirmation groups remain closed.
 
-This is follow-on work under R01/R02 in the [authoritative roadmap](ANALYSIS_ROADMAP.md).
-Completing measurement-contribution checks and withheld prediction takes priority;
-the separate ESA replication has protected confirmation groups. This proposal
-does not open those groups for field-model development or create a competing
-execution queue.
+The [joint field screen](flight-diagnostics/CONTROLS.md#can-multiple-flights-measure-a-common-size-or-rotation) tested three independent coefficients at zero field on 27 dates. It did not reach the precision target. This leaves an observed trial and the solar–sidereal comparison on hold.
 
-Two studies have since taken a first step. A fit that leaves the globe's
+Two earlier studies tested a narrower model. A fit that leaves the globe's
 size, its turning and the size of the rotation free was
 [tested on GPS tracks made from known values](ilvis0-measured-globe-known-answer/RESULT.md).
 Under the rule fixed in advance, the rotation could not be judged at any

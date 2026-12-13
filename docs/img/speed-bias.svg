@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 306" role="img" aria-labelledby="title">
+<title id="title">Expected level turn in degrees per hour by speed in km/h</title>
+<style>text{fill:#153647;font:18px system-ui,sans-serif;text-anchor:middle}.head{font-weight:700}.small{font-size:15px}.globe,.amber,.base{stroke:#00796b;stroke-width:4;fill:none}.amber{stroke:#ad4b0b}.base{stroke:#536c7b;stroke-width:2}.dash{stroke-dasharray:7 6}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536c7b"/></marker>
+<g id="plane"><path d="M-34 0L-39 -13H-32L-20 -4H23Q44 0 23 5H-31Z" fill="#153647"/><path d="M0 6V76" class="base" marker-end="url(#arrow)"/></g></defs>
+<rect width="760" height="306" fill="#f6f9fa" rx="10"/>
+<text x="185" y="29" class="head">Turn in degrees per hour</text>
+<path d="M78 46V231H698" class="base"/>
+<path d="M78 231L678 51" class="globe"/>
+<path d="M78 81H698" class="amber dash"/>
+<circle cx="578" cy="81" r="6" fill="#153647"/><text x="51" y="237" class="">0</text><text x="51" y="177" class="">3</text><text x="51" y="117" class="">6</text><text x="51" y="57" class="">9</text><text x="78.0" y="256" class="">0</text><text x="228.0" y="256" class="">250</text><text x="378.0" y="256" class="">500</text><text x="528.0" y="256" class="">750</text><text x="678.0" y="256" class="">1000</text><text x="380" y="288" class="">Ground speed (km/h)</text><text x="245" y="68" class="">Example offset · 7.5°/h</text><text x="564" y="161" class="">Curvature · speed ÷ radius</text><text x="557" y="28" class="small">Same reading near 834 km/h</text>
+</svg>

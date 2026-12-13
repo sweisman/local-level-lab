@@ -14,6 +14,8 @@ tables below preserve unsuccessful comparisons and show where recordings
 share observations. [NASA forecasts](ilvis0-measurement-contribution/MATCHED_FOUR_GROUP_AUDIT_RESULT.md) ·
 [ESA forecasts](prediction-observed-development/ESA_400_120_MODEL_MATRIX_INTERPRETATION.md)
 
+The original snapshot has a fixed selection. The [later recording inventory](flight-diagnostics/SELECTION.md) keeps the 16 recovered and 11 further GPS-selected stretches separate. It documents the failed pairs and shared flight time.
+
 | Evidence | What it includes |
 | --- | --- |
 | [Frozen NASA development snapshot](paper-development-dataset-v2/README.md) | 53 stretches, 318 latest model and processing comparisons, and 791 numerical-history records. |

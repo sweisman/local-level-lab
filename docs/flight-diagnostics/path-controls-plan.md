@@ -1,0 +1,9 @@
+# Corrected replay and local controls
+
+The [original plan](replay-plan.md) applies with the following changes, fixed before the corrected run. The first implementation attempted to inject a synthetic ramp into a read-only gyro array. Seven tasks failed and two were interrupted during cooperative shutdown. No scientific endpoint table was sealed. The [terminal record](replay-terminal.json) preserves the outcomes, 22 charged predictions and 138.49 seconds. No numerical result is being retried.
+
+Use an isolated copy for injection. Verify that the standard path simultaneously supplies the removal derivative. At the standard setting a unit change in the normalized rotation coordinate adds twice the angular field and a unit change in removal subtracts half of it. The derivatives differ by a factor of −4. The software test checks this identity, the read-only path, both task types and their exact charges.
+
+Replay all 27 dates, measure local size and field information and run both globe recovery controls. Restrict the injected error comparison, two disc controls and four-model cost comparison to the nine dates previously used to generate known paths. Require the injected shifts and gains to reach the original all-date medians. Compute the additional angular derivatives at zero. The unmodified zero-field path and the new implementation are compared in the software qualification. Report unconstrained projections as feasibility checks only.
+
+The new definition allows 27 tasks, four predictions on 18 dates and seven on nine dates. This totals 135 native calls plus 27 local diagnostic blocks, with two workers and one thread each for 760 seconds. Together the two definitions can consume at most 157 calls and 898.49 seconds after the first terminal receipt. No additional recovery allowance.

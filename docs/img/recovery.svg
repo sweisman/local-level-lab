@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title">
+<title id="title">Two nearly identical estimates miss the true path</title>
+<style>text{fill:#153647;font:18px system-ui,sans-serif;text-anchor:middle}.head{font-weight:700}.small{font-size:15px}.globe,.amber,.base{stroke:#00796b;stroke-width:4;fill:none}.amber{stroke:#ad4b0b}.base{stroke:#536c7b;stroke-width:2}.dash{stroke-dasharray:7 6}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536c7b"/></marker>
+<g id="plane"><path d="M-34 0L-39 -13H-32L-20 -4H23Q44 0 23 5H-31Z" fill="#153647"/><path d="M0 6V76" class="base" marker-end="url(#arrow)"/></g></defs>
+<rect width="760" height="260" fill="#f6f9fa" rx="10"/>
+<text x="380" y="32" class="head">Same fitted path, different from the known path</text>
+<path class="globe" d="M50 175 Q345 30 710 168"/>
+<path class="amber" d="M50 158 Q345 -12 710 141"/>
+<path class="base dash" d="M50 152 Q345 -16 710 136"/><circle cx="60" cy="175" r="4" fill="#536c7b"/><circle cx="131" cy="113" r="4" fill="#536c7b"/><circle cx="185" cy="70" r="4" fill="#536c7b"/><circle cx="212" cy="122" r="4" fill="#536c7b"/><circle cx="272" cy="64" r="4" fill="#536c7b"/><circle cx="370" cy="87" r="4" fill="#536c7b"/><circle cx="460" cy="53" r="4" fill="#536c7b"/><circle cx="520" cy="106" r="4" fill="#536c7b"/><circle cx="602" cy="89" r="4" fill="#536c7b"/><circle cx="666" cy="150" r="4" fill="#536c7b"/><text x="382" y="199" class="">Solid green · true path     Orange and dashed · two estimates</text><text x="380" y="233" class="small">Illustration only · dots represent noisy GPS readings</text>
+</svg>

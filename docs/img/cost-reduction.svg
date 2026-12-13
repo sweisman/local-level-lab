@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 317" role="img" aria-labelledby="title">
+<title id="title">Three views of the same 9.47 percentage point cost reduction</title>
+<rect width="680" height="317" fill="#f6f9fa" rx="10"/>
+<style>text{font:18px system-ui,sans-serif;fill:#153647}.label{font-weight:700;fill:white;text-anchor:middle}</style>
+<text x="24" y="30">By coordinate</text>
+<rect x="24" y="39" width="26.797804587805153" height="43" fill="#304967"/><text class="label" x="37.39890229390258" y="67">N</text>
+<rect x="50.79780458780515" y="39" width="112.25731944135177" height="43" fill="#995014"/><text class="label" x="106.92646430848103" y="67">East</text>
+<rect x="163.05512402915693" y="39" width="492.94487597084304" height="43" fill="#007365"/><text class="label" x="409.52756201457845" y="67">Height</text>
+<text x="24" y="124">By period</text>
+<rect x="24" y="133" width="575.2188057344098" height="43" fill="#304967"/><text class="label" x="311.6094028672049" y="161">60 seconds or longer</text>
+<rect x="599.2188057344098" y="133" width="56.78119426559015" height="43" fill="#995014"/><text class="label" x="627.6094028672048" y="161">Faster</text>
+<text x="24" y="218">By time within each flight</text>
+<rect x="24" y="227" width="240.83912262526226" height="43" fill="#304967"/><text class="label" x="144.41956131263112" y="255">First quarter</text>
+<rect x="264.83912262526223" y="227" width="85.21101262986407" height="43" fill="#995014"/><text class="label" x="307.44462894019426" y="255">Second</text>
+<rect x="350.0501352551263" y="227" width="176.62595430023487" height="43" fill="#007365"/><text class="label" x="438.3631124052437" y="255">Third</text>
+<rect x="526.6760895553612" y="227" width="129.3239104446388" height="43" fill="#584883"/><text class="label" x="591.3380447776806" y="255">Last</text>
+<text x="24" y="300">Each bar is the full mean reduction. N means north.</text></svg>

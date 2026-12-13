@@ -225,12 +225,13 @@ def test_link_preview_describes_telemetry_and_keeps_source_attribution_in_body(t
 def test_navigation_opens_current_findings_stretches_and_study_index(tmp_path):
     root=tmp_path/'repo';root.mkdir();write(root,'README.md','# Home\n')
     for name in ('docs/CURRENT_STATUS.md','docs/STUDIES.md','docs/NEXT_STEPS.md','docs/METHODOLOGY.md',
-                 'docs/ilvis0-current-findings-20261015/STRETCHES.md','docs/STATIONARY.md'):
+                 'docs/ilvis0-current-findings-20261015/STRETCHES.md','docs/STATIONARY.md','docs/LIMITATIONS.md'):
         write(root,name,'# Reference\n')
     out=tmp_path/'site';site.build(root,out,assets=site.HERE/'assets')
     text=(out/'index.html').read_text()
     assert 'href="/docs/CURRENT_STATUS.html"' in text
     assert 'href="/docs/STUDIES.html"' in text
+    assert 'href="/docs/LIMITATIONS.html"' in text
     assert 'href="/docs/NEXT_STEPS.html"' in text
     assert 'href="/docs/ilvis0-current-findings-20261015/STRETCHES.html"' in text
 

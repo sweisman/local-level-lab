@@ -1,0 +1,11 @@
+# N01 and N06 · Saved recordings and calibration transfer
+
+Use all 53 original stretches for context. Retain the alignment-ablation 16 and further GPS 11 as separate cohorts. Verify their 216 pairs against both sets of phase receipts. Take only receiver coordinates from the first primary track per interval for geography. Hold out complete dates. No observation is selected on fit quality or preference.
+
+Assign each pair the first failed step in order of convergence, projected gradient or replay, cost and track agreement, retaining simultaneous discrepancies. Reproduce the original one-part-per-million and 1 cm rules. Compare weak settings (remaining normalized sensitivity below one at the published 10⁻¹⁰ cutoff). All later intervals have IMU type 6. The original sample has a different instrument mix and qualification history, so it cannot train this predictor.
+
+Predict the fraction of eight passing pairs and the all-eight indicator from duration, median speed, climb and turn 95th percentiles, mean latitude, sine and cosine of end-to-end bearing and absolute clock discrepancy. Compare a training mean with the mean of the five nearest other dates after training-only standardization. Add average weak-column count in a separate comparison. Report held-date mean absolute error for the fraction and mean squared error for the indicator. A single qualifying date cannot validate a classifier.
+
+For calibration transfer use one published wide-allowance stretch per date and the two slower controls. At 10 and 30°/h, compare the three fitted pitch offsets with a common training median, a median per recorded instrument type (fall back to pooled), and those same pooled offsets after accounting for each candidate's geometric rate prediction. Retain unfinished endpoints and count stops. Compare held-date absolute error. This tests the transfer of settings, not GPS prediction. A claim of coherent calibration requires repeatable fits on all dates and independent evidence for the offset model.
+
+Two saved-data tasks, one thread, one charged diagnostic each, zero model calls, two minutes. Freeze source and inputs through the study runner. No technical retries authorized for this short readback. All results are exploratory.

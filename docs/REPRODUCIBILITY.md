@@ -1,5 +1,12 @@
 # Reproducing the studies
 
+Choose a starting point according to what you want to check.
+
+- **Inspect a result** in the [study index](STUDIES.md). Follow the result to its selection, plan and downloadable tables.
+- **Verify the headline** with `~/venv/bin/python docs/build_current_status.py --check` from the repository root. This checks the published evidence and generated text without fitting a flight.
+- **Rebuild a report** from saved results using the [commands below](#inspect-verify-and-restore). Some studies need a separate evidence download.
+- **Understand a numerical run** through its [definition, evaluator and report](#how-a-new-study-is-organized). Original measurements and the matching frozen environment are required for a full reconstruction.
+
 The public findings, flight tables, CSV downloads and figures remain ordinary
 files. Detailed evidence and historical source snapshots are stored in compressed,
 hash-checked packs inside this repository. Identical bytes are stored once,
@@ -16,6 +23,8 @@ Run publication, migration and compaction commands one at a time. Wait for the
 test runner to finish before changing its evidence workspace.
 
 ## Inspect, verify and restore
+
+For the [flight diagnostics](flight-diagnostics/README.md), verify the packaged source, charges, failures and results together. The [local verification command](flight-diagnostics/README.md#verify-the-saved-results) reads the compressed evidence directly. The [height and solver checks](flight-diagnostics/FOLLOWUP_EVIDENCE.md) and [nonlinear controls](flight-diagnostics/NONLINEAR.md) have separate bundles.
 
 Start with the [study index](STUDIES.md). Most result pages include a short
 command to reproduce their headline result from saved outputs. For one

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 905" role="img" aria-labelledby="title desc">
+<title id="title">Total reduction in cost and the contribution from slow changes in height</title>
+<desc id="desc">Each row shows one NASA flight date. Values are percentages of the original cost. A negative value means an increase.</desc>
+<rect width="700" height="905" rx="12" fill="#f6f9fa"/>
+<style>text{font:17px system-ui,sans-serif;fill:#203343}.axis{text-anchor:middle}.date{text-anchor:end;font-variant-numeric:tabular-nums}</style>
+<circle cx="45" cy="34" r="6" fill="#00685c"/><text x="60" y="40">Slow changes in height</text>
+<rect x="366" y="28" width="12" height="12" fill="#a74412"/><text x="390" y="40">Total change in cost</text>
+<path d="M155.0 86V865" stroke="#c1ced0"/><text class="axis" x="155.0" y="77">-5%</text>
+<path d="M218.75 86V865" stroke="#c1ced0"/><text class="axis" x="218.75" y="77">0%</text>
+<path d="M282.5 86V865" stroke="#c1ced0"/><text class="axis" x="282.5" y="77">5%</text>
+<path d="M346.25 86V865" stroke="#c1ced0"/><text class="axis" x="346.25" y="77">10%</text>
+<path d="M410.0 86V865" stroke="#c1ced0"/><text class="axis" x="410.0" y="77">15%</text>
+<path d="M473.75 86V865" stroke="#c1ced0"/><text class="axis" x="473.75" y="77">20%</text>
+<path d="M537.5 86V865" stroke="#c1ced0"/><text class="axis" x="537.5" y="77">25%</text>
+<path d="M601.25 86V865" stroke="#c1ced0"/><text class="axis" x="601.25" y="77">30%</text>
+<path d="M665.0 86V865" stroke="#c1ced0"/><text class="axis" x="665.0" y="77">35%</text>
+<path d="M218.75 86V865" stroke="#334f5b" stroke-width="1.7"/>
+<g><title>2009-10-20 · total 12.97% · slow height 10.04%</title>
+<text class="date" x="133" y="106">2009-10-20</text>
+<path d="M346.77 97 L384.09 103" stroke="#668791" stroke-width="2"/>
+<rect x="379.09" y="98" width="10" height="10" fill="#a74412"/>
+<circle cx="346.77" cy="97" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2009-10-24 · total 31.91% · slow height -1.10%</title>
+<text class="date" x="133" y="135">2009-10-24</text>
+<path d="M204.72 126 L625.65 132" stroke="#668791" stroke-width="2"/>
+<rect x="620.65" y="127" width="10" height="10" fill="#a74412"/>
+<circle cx="204.72" cy="126" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2009-10-25 · total 20.90% · slow height 14.33%</title>
+<text class="date" x="133" y="164">2009-10-25</text>
+<path d="M401.43 155 L485.23 161" stroke="#668791" stroke-width="2"/>
+<rect x="480.23" y="156" width="10" height="10" fill="#a74412"/>
+<circle cx="401.43" cy="155" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2009-10-27 · total 2.99% · slow height 1.85%</title>
+<text class="date" x="133" y="193">2009-10-27</text>
+<path d="M242.36 184 L256.86 190" stroke="#668791" stroke-width="2"/>
+<rect x="251.86" y="185" width="10" height="10" fill="#a74412"/>
+<circle cx="242.36" cy="184" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2009-10-29 · total 22.38% · slow height 26.11%</title>
+<text class="date" x="133" y="222">2009-10-29</text>
+<path d="M551.7 213 L504.14 219" stroke="#668791" stroke-width="2"/>
+<rect x="499.14" y="214" width="10" height="10" fill="#a74412"/>
+<circle cx="551.7" cy="213" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2009-11-05 · total 0.22% · slow height 0.09%</title>
+<text class="date" x="133" y="251">2009-11-05</text>
+<path d="M219.87 242 L221.6 248" stroke="#668791" stroke-width="2"/>
+<rect x="216.6" y="243" width="10" height="10" fill="#a74412"/>
+<circle cx="219.87" cy="242" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2010-03-22 · total 17.04% · slow height 5.97%</title>
+<text class="date" x="133" y="280">2010-03-22</text>
+<path d="M294.86 271 L436.05 277" stroke="#668791" stroke-width="2"/>
+<rect x="431.05" y="272" width="10" height="10" fill="#a74412"/>
+<circle cx="294.86" cy="271" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2010-03-29 · total 3.15% · slow height 1.48%</title>
+<text class="date" x="133" y="309">2010-03-29</text>
+<path d="M237.68 300 L258.91 306" stroke="#668791" stroke-width="2"/>
+<rect x="253.91000000000003" y="301" width="10" height="10" fill="#a74412"/>
+<circle cx="237.68" cy="300" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2010-04-09 · total 11.18% · slow height 10.88%</title>
+<text class="date" x="133" y="338">2010-04-09</text>
+<path d="M357.44 329 L361.28 335" stroke="#668791" stroke-width="2"/>
+<rect x="356.28" y="330" width="10" height="10" fill="#a74412"/>
+<circle cx="357.44" cy="329" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2010-04-14 · total 0.53% · slow height 0.62%</title>
+<text class="date" x="133" y="367">2010-04-14</text>
+<path d="M226.67 358 L225.56 364" stroke="#668791" stroke-width="2"/>
+<rect x="220.56" y="359" width="10" height="10" fill="#a74412"/>
+<circle cx="226.67" cy="358" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2011-10-08 · total 2.00% · slow height 0.59%</title>
+<text class="date" x="133" y="396">2011-10-08</text>
+<path d="M226.29 387 L244.26 393" stroke="#668791" stroke-width="2"/>
+<rect x="239.26" y="388" width="10" height="10" fill="#a74412"/>
+<circle cx="226.29" cy="387" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2011-10-10 · total 8.91% · slow height 11.28%</title>
+<text class="date" x="133" y="425">2011-10-10</text>
+<path d="M362.55 416 L332.39 422" stroke="#668791" stroke-width="2"/>
+<rect x="327.39" y="417" width="10" height="10" fill="#a74412"/>
+<circle cx="362.55" cy="416" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2011-10-12 · total 0.75% · slow height 0.10%</title>
+<text class="date" x="133" y="454">2011-10-12</text>
+<path d="M220.07 445 L228.27 451" stroke="#668791" stroke-width="2"/>
+<rect x="223.27" y="446" width="10" height="10" fill="#a74412"/>
+<circle cx="220.07" cy="445" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-09-24 · total 7.16% · slow height 4.91%</title>
+<text class="date" x="133" y="483">2015-09-24</text>
+<path d="M281.39 474 L310.02 480" stroke="#668791" stroke-width="2"/>
+<rect x="305.02" y="475" width="10" height="10" fill="#a74412"/>
+<circle cx="281.39" cy="474" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-09-26 · total 10.99% · slow height 8.99%</title>
+<text class="date" x="133" y="512">2015-09-26</text>
+<path d="M333.31 503 L358.93 509" stroke="#668791" stroke-width="2"/>
+<rect x="353.93" y="504" width="10" height="10" fill="#a74412"/>
+<circle cx="333.31" cy="503" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-09-29 · total 3.27% · slow height 2.45%</title>
+<text class="date" x="133" y="541">2015-09-29</text>
+<path d="M250.03 532 L260.5 538" stroke="#668791" stroke-width="2"/>
+<rect x="255.5" y="533" width="10" height="10" fill="#a74412"/>
+<circle cx="250.03" cy="532" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-03 · total 22.30% · slow height 21.24%</title>
+<text class="date" x="133" y="570">2015-10-03</text>
+<path d="M489.53 561 L503.08 567" stroke="#668791" stroke-width="2"/>
+<rect x="498.08" y="562" width="10" height="10" fill="#a74412"/>
+<circle cx="489.53" cy="561" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-05 · total 16.00% · slow height 20.34%</title>
+<text class="date" x="133" y="599">2015-10-05</text>
+<path d="M478.07 590 L422.72 596" stroke="#668791" stroke-width="2"/>
+<rect x="417.72" y="591" width="10" height="10" fill="#a74412"/>
+<circle cx="478.07" cy="590" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-07 · total 6.34% · slow height -1.96%</title>
+<text class="date" x="133" y="628">2015-10-07</text>
+<path d="M193.73 619 L299.6 625" stroke="#668791" stroke-width="2"/>
+<rect x="294.6" y="620" width="10" height="10" fill="#a74412"/>
+<circle cx="193.73" cy="619" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-10 · total 26.25% · slow height 18.61%</title>
+<text class="date" x="133" y="657">2015-10-10</text>
+<path d="M456.02 648 L553.4 654" stroke="#668791" stroke-width="2"/>
+<rect x="548.4" y="649" width="10" height="10" fill="#a74412"/>
+<circle cx="456.02" cy="648" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-12 · total 7.47% · slow height 6.77%</title>
+<text class="date" x="133" y="686">2015-10-12</text>
+<path d="M305.02 677 L314.02 683" stroke="#668791" stroke-width="2"/>
+<rect x="309.02" y="678" width="10" height="10" fill="#a74412"/>
+<circle cx="305.02" cy="677" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-17 · total 0.50% · slow height -0.07%</title>
+<text class="date" x="133" y="715">2015-10-17</text>
+<path d="M217.8 706 L225.11 712" stroke="#668791" stroke-width="2"/>
+<rect x="220.11" y="707" width="10" height="10" fill="#a74412"/>
+<circle cx="217.8" cy="706" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-20 · total 7.43% · slow height 5.66%</title>
+<text class="date" x="133" y="744">2015-10-20</text>
+<path d="M290.89 735 L313.43 741" stroke="#668791" stroke-width="2"/>
+<rect x="308.43" y="736" width="10" height="10" fill="#a74412"/>
+<circle cx="290.89" cy="735" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-22 · total 2.96% · slow height 1.05%</title>
+<text class="date" x="133" y="773">2015-10-22</text>
+<path d="M232.18 764 L256.44 770" stroke="#668791" stroke-width="2"/>
+<rect x="251.44" y="765" width="10" height="10" fill="#a74412"/>
+<circle cx="232.18" cy="764" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-25 · total 1.22% · slow height 1.02%</title>
+<text class="date" x="133" y="802">2015-10-25</text>
+<path d="M231.73 793 L234.29 799" stroke="#668791" stroke-width="2"/>
+<rect x="229.29" y="794" width="10" height="10" fill="#a74412"/>
+<circle cx="231.73" cy="793" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-27 · total 1.04% · slow height 0.23%</title>
+<text class="date" x="133" y="831">2015-10-27</text>
+<path d="M221.69 822 L232.01 828" stroke="#668791" stroke-width="2"/>
+<rect x="227.01" y="823" width="10" height="10" fill="#a74412"/>
+<circle cx="221.69" cy="822" r="5.5" fill="#00685c" stroke="white"/></g>
+<g><title>2015-10-29 · total 7.76% · slow height 5.58%</title>
+<text class="date" x="133" y="860">2015-10-29</text>
+<path d="M289.93 851 L317.7 857" stroke="#668791" stroke-width="2"/>
+<rect x="312.7" y="852" width="10" height="10" fill="#a74412"/>
+<circle cx="289.93" cy="851" r="5.5" fill="#00685c" stroke="white"/></g>
+<text class="axis" x="350" y="890">Reduction as a percentage of each date’s original cost</text></svg>
