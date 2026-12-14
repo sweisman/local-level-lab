@@ -2,11 +2,11 @@
 
 # Local Level Lab
 
-**Can an aircraft's motion tell us whether the surface beneath it curves?**
+**Testing Earth’s curvature with airborne lidar survey measurements.**
 
-Imagine flying straight and level at 900 km/h. On a globe, the direction of down changes as you travel. To stay level the aircraft turns through about eight degrees an hour. Can we see that small turn among all the other movements of a real flight?
+An aircraft flying level over a globe gradually turns as the direction of local down changes along its route. At 900 km/h, following that curve means about eight degrees of turning per hour. That is a measurable prediction.
 
-NASA's Operation IceBridge survey aircraft carried an **inertial measurement unit (IMU)**. Its gyroscopes recorded turns and its accelerometers recorded forces. We use those measurements to reconstruct the aircraft's path on a globe and on a specified flat disc, then compare each path with GPS. [How the test works](docs/METHODOLOGY.md)
+An **IMU (inertial measurement unit)** contains gyroscopes and accelerometers. The central measurement is the gyroscope record, which shows how the aircraft turns. Accelerometers help reconstruct its motion. GPS supplies route, speed and timing. Local Level Lab tests those recorded movements against globe and flat-disc predictions. The measurements, code and results are open. [How the measurement works](docs/METHODOLOGY.md)
 
 ## What the measurements show
 
@@ -15,13 +15,41 @@ NASA's Operation IceBridge survey aircraft carried an **inertial measurement uni
 See [all three selections](docs/CURRENT_STATUS.md) and the checks each one had to pass.
 <!-- current-status:end -->
 
-Those stretches belong to **27 recording groups**. Most follow similar routes over the Southern Ocean. When we broadened the selection, only one of 16 recovered stretches and none of 11 additional stretches passed every check. The one that did overlapped an original flight and favored the globe.
+Those stretches belong to **27 recording groups**. Most follow similar routes over the Southern Ocean. Of 27 additional stretches tested under stricter rules, only one passed every check. It overlapped an original flight and favored the globe. The other 26 remain unresolved.
 
-Most failed comparisons involved a search that did not converge. And when we let the globe’s size vary, most of the improvement came from height. We still need to explain that pattern before claiming a more precise measurement of curvature.
+## Three views of the recorded gyro motion
+
+Each thin line follows one stretch of flight. The thick line shows the median. Downward motion on the graph means accumulated turning in the nose-down direction. An aircraft can turn this way while staying level with the local horizon.
+
+### 1. What the gyroscopes recorded
+
+![Recorded pitch motion across 53 stretches. All 53 traces finish on the nose-down side of zero.](docs/ilvis0-gyro-overview/raw-pitch.png)
+
+**All 53 traces finish nose-down.** This graph simply adds up the turns recorded around the aircraft’s pitch axis. Aircraft maneuvers and background rotation both contribute. [Inspect the recordings and plotted values](docs/ilvis0-gyro-overview/README.md)
+
+### 2. After subtracting the expected background rotation
+
+![All 53 traces still finish nose-down after the expected background rotation is subtracted.](docs/ilvis0-background-subtracted/background-subtracted.png)
+
+**All 53 still finish nose-down.** GPS latitude and direction of travel tell us how much of the assumed background rotation would register on the pitch axis. We subtract that contribution. [Check the calculation](docs/ilvis0-background-subtracted/README.md)
+
+### 3. After also subtracting estimated aircraft maneuvers
+
+![All 52 stretches with complete maneuver estimates finish nose-down after both corrections.](docs/ilvis0-motion-subtracted/motion-subtracted.png)
+
+**All 52 stretches with complete estimates finish nose-down.** Here we measure tilt across the flight path. The aircraft’s navigation system supplies the maneuver estimates and already uses a globe model. This graph illustrates the pattern. The shape comparison uses the recorded IMU and separate GPS measurements. [See the method and why one trace is missing](docs/ilvis0-motion-subtracted/README.md)
+
+## How close were the estimates?
+
+When we let the globe’s radius vary, two searches agreed on 14 of 27 flight dates. The median estimate was about 2% above the standard radius. The standard value fell within the middle half of the estimates. [Radius study](docs/ilvis0-measured-size/RESULT.md)
+
+On all 53 original stretches, the globe with the expected background rotation fit better than a globe with zero background rotation. When we left the rate free, the estimates varied too widely to give a reliable measurement. [Rotation study](docs/ROTATION_FIELD.md)
 
 [See the results](docs/CURRENT_STATUS.md) · [Understand the limits](docs/LIMITATIONS.md) · [What's next](docs/NEXT_STEPS.md)
 
 ## Explore the evidence
+
+The original measurements come from NASA’s Operation IceBridge lidar surveys. [Archive and instrument guide](docs/ILVIS0.md)
 
 [Flight table](docs/ilvis0-current-findings-20261015/STRETCHES.md) · [Study index](docs/STUDIES.md) · [Reproduce a result](docs/REPRODUCIBILITY.md) · [Technical roadmap](docs/ANALYSIS_ROADMAP.md)
 

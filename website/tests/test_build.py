@@ -202,6 +202,35 @@ def test_linked_documentation_outside_docs_also_becomes_a_page(tmp_path):
     assert report['page_count']==2 and (out/'website/README.html').exists()
 
 
+def test_homepage_shows_gyro_sequence_before_archive_credit():
+    from html.parser import HTMLParser
+
+    graphs = [
+        'docs/ilvis0-gyro-overview/raw-pitch.png',
+        'docs/ilvis0-background-subtracted/background-subtracted.png',
+        'docs/ilvis0-motion-subtracted/motion-subtracted.png',
+    ]
+    events = []
+
+    class Opening(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag == 'img':
+                src = dict(attrs).get('src')
+                if src in graphs:
+                    events.append(src)
+
+        def handle_data(self, data):
+            if 'nasa' in data.casefold():
+                events.append('credit')
+
+    home = (site.HERE.parent/'README.md').read_text()
+    parser = Opening()
+    parser.feed(site.markdown.markdown(home))
+    parser.close()
+    assert events[:4] == [*graphs, 'credit']
+    assert 'Operation IceBridge' in home
+
+
 def test_link_preview_describes_telemetry_and_keeps_source_attribution_in_body(tmp_path):
     root=tmp_path/'repo';root.mkdir()
     write(root,'README.md','# Local Level Lab\n\nNASA survey recordings supply the observations.\n')

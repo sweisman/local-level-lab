@@ -171,6 +171,9 @@ progress counts, session histories, personal commentary or process IDs.
 
 ## Public documentation and participant experiment
 
+- Preserve the homepage opening about level flight and the three gyro graphs
+  in order. Credit NASA's Operation IceBridge below the graphs, keeping the
+  opening and link previews focused on the measurements.
 - Write plain language for nonspecialists. Define IMU before using it; explain
   purpose, method, findings and specific limitations. Keep the homepage brief and
   avoid JSON links there. Public pages describe the project, not private collaboration.
