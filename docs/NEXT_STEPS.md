@@ -1,24 +1,17 @@
 # What comes next
 
-**How much of the height error could come from persistent GPS errors?** On a [simulated flight](flight-diagnostics/SPATIAL.md), two searches agreed within 0.003 mm per axis but missed the true height by 5.27 m. With exact GPS positions both recovered the path. That gives us a way to investigate the discrepancy without fitting any more aircraft records.
+**The current analysis plan is complete.** The last test asked whether a different search could recover a known flight with GPS errors. It passed all four comparisons with exact positions. With simulated GPS errors, 15 of 20 comparisons were repeatable, yet none recovered the true path within a centimetre on every axis. The plan required all 24 comparisons to pass before expanding the test.
 
-## Two questions for generated flights
+## What the results change
 
-1. **Which errors move the recovered path?** The simulated GPS errors included independent noise, a shared offset, drift and errors lasting about a minute. Removing the average height error still left 1.57 m of variation. Test the components separately on new known paths with shared random draws. Keep the absolute position test unchanged. A smaller error after subtracting the mean is diagnostic only.
-2. **Why did two searches fail to stop reliably?** When the search could estimate how much angular motion had been removed, both noisy runs exhausted their attempts to find a better step. On a separate generated example, record the predicted and actual change at the last correction, including which calibration limits prevent movement. Require the original stopping checks and rejection of ambiguous paths.
+- **Flight reconstruction.** The search followed almost the full GPS offset and drift. A lower cost can mean a closer fit to inaccurate positions. The [separate error tests](flight-diagnostics/ERRORS.md) show why the aircraft analysis keeps its existing solver and accuracy rules.
+- **Stopping checks.** At the two [previously failed solutions](flight-diagnostics/ERRORS.md#why-two-earlier-searches-failed), a final adjustment would still have moved the weighted errors too far, even though the total cost barely changed. Both failures stand.
+- **Globe size.** [Slow changes in height](flight-diagnostics/FOLLOWUP.md) account for 69% of the average improvement when globe settings can vary. On every date, [changing the order of adjustments](flight-diagnostics/STEPS.md) reversed the apparent contribution of those settings. The data do not isolate a cause.
 
-Both questions need a new finite plan. A successful software check would still leave comparisons across different motions and all candidate models open. No change to the aircraft search is qualified.
+## What would justify more fits?
 
-## What we learned about height
+A new method would first have to recover absolute position on known paths with persistent errors, pass the stopping and repeat checks and reject ambiguous answers. Removing an average offset helps describe the error but cannot count as an accurate absolute position. The [joint checks](flight-diagnostics/CONTROLS.md) also fell short of the precision required to measure a common size or a free angular field.
 
-[Slow changes in height](flight-diagnostics/FOLLOWUP.md) account for 69% of the average improvement when the globe settings can vary. The apparent contribution of those settings reversed on every date when we [changed the order of adjustments](flight-diagnostics/STEPS.md). Moving in eight steps reproduced the slow change accurately. Only 23 dates improved from both starts. The plan required 24.
+The seven European Space Agency flight groups reserved for confirmation remain unscored. The available recordings cannot establish the independent aircraft error bounds that confirmation requires. [Why those bounds matter](LIMITATIONS.md#what-would-independent-confirmation-require)
 
-This closes the proposed explanation from a single group of settings. The original comparisons stand. The [joint checks](flight-diagnostics/CONTROLS.md) still fall short of the precision needed to measure a common size or an unknown angular field.
-
-[Flight diagnostics](flight-diagnostics/README.md) · [Technical decisions](ANALYSIS_ROADMAP.md) · [Limitations](LIMITATIONS.md)
-
-## Before confirmation on the reserved ESA flights
-
-Seven flight groups remain unscored. An independent test requires aircraft error bounds that the available records cannot establish. [Why the bounds matter](LIMITATIONS.md#what-would-independent-confirmation-require)
-
-[Earlier findings](REVIEW_FINDINGS.md) · [All studies by question](STUDIES.md)
+[Verified findings](CURRENT_STATUS.md) · [All studies by question](STUDIES.md) · [Technical decisions](ANALYSIS_ROADMAP.md)

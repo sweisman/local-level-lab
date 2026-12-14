@@ -33,7 +33,7 @@ Replaying all 27 dates showed where the fit improved. Height accounted for about
 
 ## Can a different search recover a known path?
 
-On a [simulated three-dimensional flight](flight-diagnostics/SPATIAL.md), the alternative search recovered the path with exact GPS positions. With simulated GPS errors, two searches agreed within 0.003 mm per axis but missed the known height by 5.27 m root mean square. The aircraft analysis keeps its original search and acceptance rules.
+On a [simulated three-dimensional flight](flight-diagnostics/SPATIAL.md), the alternative search recovered the path with exact GPS positions. With simulated GPS errors, two searches agreed within 0.003 mm per axis but missed the known height by 5.27 m root mean square. On [two more simulated flights](flight-diagnostics/ERRORS.md), 15 of 20 noisy comparisons repeated. None recovered the true path within 1 cm on every axis. The aircraft analysis keeps its original search and acceptance rules.
 
 ## Do the models predict later positions?
 

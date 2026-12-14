@@ -26,6 +26,8 @@ In [15 checks with known paths](ilvis0-receiver-fits/CONTROL_RESULT.md), 14 sear
 
 Changing the search method left this issue open. With noisy GPS positions on [one simulated flight](flight-diagnostics/SPATIAL.md), two searches passed their stopping checks and agreed within 0.003 mm per axis. Both missed the known height by 5.27 m root mean square. This example uses an assumed error model. It cannot measure the accuracy of the actual aircraft receivers.
 
+[Adding each kind of GPS error separately](flight-diagnostics/ERRORS.md) shows why this matters. The fitted height followed nearly the entire constant offset and steady drift. Removing the mean error made the offset almost disappear, but left roughly a metre of error with drift. A check on changes alone would miss some large absolute errors.
+
 There is another limitation. A search can stop while a better solution still exists. The [disc search checks](ilvis0-known-answer-finish/RESULT.md) show why the reported cost ratios can overstate the gap. A ratio of costs is not a probability.
 
 ## Can we measure size or rotation directly?

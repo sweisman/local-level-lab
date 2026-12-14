@@ -2,13 +2,15 @@
 
 These studies ask why flight paths are hard to reproduce and which quantities different flights could measure together. They use saved NASA data and generated controls. The seven European Space Agency flight groups reserved for confirmation play no part.
 
-- [Which comparisons failed?](SELECTION.md) Follow the 216 repeat pairs through their checks and see whether fitted offsets transfer to another flight.
-- [What do the known paths tell us?](CONTROLS.md) Compare the saved size fits with controlled changes in motion and GPS errors. Inspect the limits on joint measurement.
+## What did we learn from the NASA recordings?
 
-- [How much of the change is both slow and vertical?](FOLLOWUP.md) Examine the height record and compare the accuracy of bounded searches. [Separate follow-up bundle](FOLLOWUP_EVIDENCE.md)
-- [Which settings account for that change?](STEPS.md) Follow the settings in eight steps and see why the order matters.
-- [Does the advantage survive a nonlinear path?](NONLINEAR.md) Compare search results near the limits of the allowed settings.
-- [How close is a repeatable path to the true flight?](SPATIAL.md) Compare exact and noisy GPS positions on the same generated three-dimensional flight.
+The [repeat checks](SELECTION.md) traced most unresolved comparisons to searches that failed to converge. The [27-date replay](CONTROLS.md) located most of the improvement in height. [Slow height changes](FOLLOWUP.md) alone accounted for 69% of the average improvement. [Changing the order of adjustments](STEPS.md) reversed the apparent contribution of the globe settings on every date.
+
+## Can a different search recover a known path?
+
+The alternative worked on [local approximations](FOLLOWUP.md#can-we-make-the-search-more-reliable) and [a nonlinear height example](NONLINEAR.md). On a [three-dimensional flight](SPATIAL.md), two repeatable answers missed the true height by five metres. [Separating four GPS errors](ERRORS.md) showed that fitted heights followed almost the entire offset and drift. The same study checked the final correction at each earlier noisy solution. The accuracy requirement remains unmet.
+
+[Height and solver evidence](FOLLOWUP_EVIDENCE.md) · [Latest paired results](errors-pairs.csv) · [Decision and limits](../NEXT_STEPS.md)
 
 ## Verify the saved results
 

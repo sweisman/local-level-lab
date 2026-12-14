@@ -11,7 +11,7 @@ The [results](CURRENT_STATUS.md) cover three selections with different repeat ru
 
 ## Current milestones and finish line
 
-The [height replay](flight-diagnostics/STEPS.md) shows why changing one group of settings at a time cannot explain the improvement. The [simulated flight](flight-diagnostics/SPATIAL.md) separates repeatability from accuracy. Neither result qualifies a new observed comparison. The [next questions](NEXT_STEPS.md) concern persistent errors and stable stopping. The only authority for a live run is its frozen definition, charge journal, locks and completion record.
+The current programme is complete through N13. The [height replay](flight-diagnostics/STEPS.md) showed why one group of adjustments cannot explain the improvement. The [generated flights](flight-diagnostics/ERRORS.md) showed how GPS errors can move an otherwise repeatable path. The final correction checks explained the failed stops. The absolute accuracy requirement was missed. The [decision](NEXT_STEPS.md) leaves the aircraft solver and the original flight results unchanged.
 
 ## Dependency-ordered backlog
 
@@ -28,8 +28,12 @@ The [height replay](flight-diagnostics/STEPS.md) shows why changing one group of
 | N09 · Search strategy | [Matched solvers](flight-diagnostics/FOLLOWUP.md#can-we-make-the-search-more-reliable) | Both methods passed 72 pairs and rejected the ambiguous pair. The alternative qualified for software controls and passed [8/8 nonlinear height pairs](flight-diagnostics/NONLINEAR.md). The original passed 4/8. No solver change on real flights. |
 | N10 · Changes in small steps | [Two orders of adjustment](flight-diagnostics/STEPS.md) | Reconstructed all 54 changes. Just 23 of 27 dates improved from both starts, short of 24. The order reversed the apparent contribution on every date. No attribution to size. |
 | N11 · Full path recovery | [Generated three-dimensional flight](flight-diagnostics/SPATIAL.md) | Both clean pairs passed. Neither noisy pair recovered the path. Six of eight searches passed individually. Ambiguity was rejected. No change to the aircraft solver. |
+| N12 · GPS error components | [Two new generated flights](flight-diagnostics/ERRORS.md) | 4/4 clean pairs passed. 15/20 noisy pairs repeated, yet 0/20 recovered the known path. No wider comparison. |
+| N13 · Final corrections | [Stability at the saved settings](flight-diagnostics/ERRORS.md#why-two-earlier-searches-failed) | Reproduced all four earlier stops. All seven new failures missed the limit on movement of the weighted errors. Keep the stopping rule. |
 
 ## Execution order and completion checks
+
+N12 and N13 shared a [finite study](flight-diagnostics/errors-plan.md). All four endpoint checks and 48 searches finished. The ambiguity control was rejected as required. Four of 24 pairs met all requirements, short of the 24 needed to advance. A wider comparison across candidate models remains closed. A new approach would first have to demonstrate accurate recovery with persistent GPS errors under the existing checks.
 
 The [evidence guide](flight-diagnostics/README.md) links the plans, counts, software and charges, including the first failed replay and the two-date recovery. Keep all failures, test both processing assumptions, and report the stationary disc comparison before interpreting field controls. No completed allowance carries over. Qualification of a new method requires a separate finite plan and working recovery before any long run.
 

@@ -26,7 +26,7 @@ Every study on this site, grouped by the question it answers. Each group opens w
 
 Two terms used throughout. An **IMU (inertial measurement unit)** contains gyroscopes and accelerometers. **RMS** (root mean square) is the typical size of an error or difference. The **ESA** flights are a separate European Space Agency survey program, flown with a different aircraft and IMU from the NASA archive. [Data sources](external-imu-data/README.md)
 
-The [detailed study record](STUDY_RECORD.md) keeps the full sequence, including failed tests, numerical recovery, and links to the original reports.
+The [detailed study record](STUDY_RECORD.md) keeps the full sequence, including failed tests, numerical recovery and links to the original reports. The [earlier review findings](REVIEW_FINDINGS.md) and [development study history](DEVELOPMENT_STUDY_HISTORY.md) explain how the present checks evolved.
 
 ## What makes a flight informative?
 
@@ -37,6 +37,8 @@ The [27-date replay and known paths](flight-diagnostics/CONTROLS.md) locate most
 **Why did the fit improve?** [Slow changes in height](flight-diagnostics/FOLLOWUP.md) account for 69% of the average improvement. [Following the adjustments in eight steps](flight-diagnostics/STEPS.md) reproduced the change. On all 27 dates the globe settings made the slow height error worse when changed first and better when changed last. We cannot assign the gain to size alone.
 
 **Does a different search help?** The alternative search used fewer evaluations in the [local examples](flight-diagnostics/FOLLOWUP.md#can-we-make-the-search-more-reliable) and passed [all eight nonlinear height pairs](flight-diagnostics/NONLINEAR.md). On a [three-dimensional flight](flight-diagnostics/SPATIAL.md) it recovered both clean pairs. Both noisy pairs missed the true height by 5.27 m. The aircraft solver stays unchanged.
+
+**Which GPS errors move the path?** On [two more generated flights](flight-diagnostics/ERRORS.md), fitted heights followed almost the entire offset and drift. Of 20 noisy comparisons, 15 repeated and none recovered the known path within 1 cm per axis. The [last correction](flight-diagnostics/ERRORS.md#why-two-earlier-searches-failed) explains why a nearly unchanged cost can still fail the stopping check.
 
 ## The main comparison on NASA flight recordings
 

@@ -19,11 +19,12 @@ STUDIES={k:'data/ilvis0-'+k+'-v1/' for k in ('selection','replay','path-controls
 RECOVERY=STUDIES['path-controls'].rstrip('/')+'-recovery/'
 STUDIES['recovery']=RECOVERY+'stage-000/'
 EXTRA=[RECOVERY+n+'.json' for n in ('policy','plan','freeze','completion')]+[STUDIES['replay']+'stop-request.json',DOC+'recovery.md']
+INDIVIDUAL = ('steps', 'spatial', 'errors')
 
 
 def inventory(followup, nonlinear, study):
     if study is not None:
-        if study not in ('steps', 'spatial') or followup or nonlinear:
+        if study not in INDIVIDUAL or followup or nonlinear:
             raise ValueError('unknown or conflicting evidence selection')
         return Path(DOC)/(study+'-evidence.zip'), {study:'data/ilvis0-'+study+'-v1/'}
     if nonlinear:
@@ -145,7 +146,7 @@ if __name__=='__main__':
     which=parser.add_mutually_exclusive_group()
     which.add_argument('--followup',action='store_true')
     which.add_argument('--nonlinear',action='store_true')
-    which.add_argument('--study',choices=('steps','spatial'))
+    which.add_argument('--study',choices=INDIVIDUAL)
     args=parser.parse_args()
     options=dict(followup=args.followup,nonlinear=args.nonlinear,study=args.study)
     if args.package:
