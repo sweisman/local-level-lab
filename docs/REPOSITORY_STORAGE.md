@@ -47,6 +47,31 @@ artifacts. The slower-flight, stretch-check, procedure-check, two repeated-searc
 study folders, so a reader can rebuild those pages' tables from them. Each release's notes
 give the download, unpack and verification commands.
 
+## Duplicate study files removed on 29 December 2026
+
+Many files in the local `data/` folder were exact copies of files already in
+the archive packs. The catalog now lists 90,846 more original paths, and the
+loose copies were removed. This freed about 3.3 GiB, including 34,595 compiled
+Python files (`.pyc`) that Python can rebuild from the source.
+
+Each duplicate was matched by SHA-256 before removal. Downloaded originals,
+the main record files of each study and studies without a completion record
+were kept. Nine record files removed by mistake were restored from the packs.
+The study status was the same before and after, apart from elapsed times.
+
+To bring back one study's archived files, run this from the repository root:
+
+```sh
+env PYTHONPATH=analysis ~/venv/bin/python -m lll.studies restore data/STUDY
+```
+
+It checks each file and refuses to overwrite one that has changed. The lists of
+removed and restored files, with their hashes, are kept locally in
+`data/archive-duplicate-cleanup-20261229/`.
+
+The compressed catalog is now 51.2 MiB. GitHub warns above 50 MiB and rejects
+files above 100 MiB, so the catalog will need splitting before it reaches that limit.
+
 ## Earlier pending evidence inventory
 
 This snapshot records why the earlier local pending-file backlog existed.
