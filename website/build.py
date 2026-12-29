@@ -21,6 +21,7 @@ REPOSITORY='https://github.com/sweisman/local-level-lab'
 DOMAIN='https://locallevellab.com'
 DESCRIPTION="Compare globe and flat-disc predictions with gyroscope, accelerometer and GPS measurements from airborne lidar surveys."
 NAVIGATION=(('Home','README.md'),
+            ('Report','docs/REPORT.md'),
             ('Findings','docs/CURRENT_STATUS.md'),
             ('How it works','docs/METHODOLOGY.md'),
             ('Flight stretches','docs/ilvis0-current-findings-20261015/STRETCHES.md'),

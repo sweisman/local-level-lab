@@ -45,7 +45,7 @@ When we let the globe’s radius vary, two searches agreed on 14 of 27 flight da
 
 On all 53 original stretches, the globe with the expected background rotation fit better than a globe with zero background rotation. When we left the rate free, the estimates varied too widely to give a reliable measurement. [Rotation study](docs/ROTATION_FIELD.md)
 
-[See the results](docs/CURRENT_STATUS.md) · [Understand the limits](docs/LIMITATIONS.md) · [What's next](docs/NEXT_STEPS.md)
+[Read the full report](docs/REPORT.md) · [See the results](docs/CURRENT_STATUS.md) · [Understand the limits](docs/LIMITATIONS.md) · [What's next](docs/NEXT_STEPS.md)
 
 ## Explore the evidence
 

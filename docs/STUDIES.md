@@ -10,6 +10,8 @@ Every study on this site, grouped by the question it answers. Each group opens w
 4. [Review of the saved fits](red-team-20261125/README.md): an attempt to break the result, and what it left open.
 5. [What comes next](NEXT_STEPS.md): the checks proposed next and what is still needed.
 
+Prefer one document? The [project report](REPORT.md) covers the question, method, findings and limits on a single page.
+
 ## On this page
 
 - [What makes a flight informative?](#what-makes-a-flight-informative) Repeatability and calibration across dates.
