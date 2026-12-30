@@ -19,7 +19,8 @@ STUDIES={k:'data/ilvis0-'+k+'-v1/' for k in ('selection','replay','path-controls
 RECOVERY=STUDIES['path-controls'].rstrip('/')+'-recovery/'
 STUDIES['recovery']=RECOVERY+'stage-000/'
 EXTRA=[RECOVERY+n+'.json' for n in ('policy','plan','freeze','completion')]+[STUDIES['replay']+'stop-request.json',DOC+'recovery.md']
-INDIVIDUAL = ('steps', 'spatial', 'errors')
+INDIVIDUAL = ('steps', 'spatial', 'errors', 'rotation', 'rotation-force', 'rotation-gyro',
+              'rotation-link', 'rotation-check', 'rotation-frame')
 
 
 def inventory(followup, nonlinear, study):

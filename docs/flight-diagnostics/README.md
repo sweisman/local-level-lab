@@ -2,6 +2,10 @@
 
 These studies ask why flight paths are hard to reproduce and which quantities different flights could measure together. They use saved NASA data and generated controls. The seven European Space Agency flight groups reserved for confirmation play no part.
 
+## Does steering require an explicit Coriolis correction?
+
+The [separate rotation programme](ROTATION.md) compares navigation calculations with steering, tests four guidance methods and checks the accelerometer magnitudes on all 53 stretches. [Evidence and verification](ROTATION_EVIDENCE.md)
+
 ## What did we learn from the NASA recordings?
 
 The [repeat checks](SELECTION.md) traced most unresolved comparisons to searches that failed to converge. The [27-date replay](CONTROLS.md) located most of the improvement in height. [Slow height changes](FOLLOWUP.md) alone accounted for 69% of the average improvement. [Changing the order of adjustments](STEPS.md) reversed the apparent contribution of the globe settings on every date.

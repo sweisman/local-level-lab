@@ -11,7 +11,23 @@ The [results](CURRENT_STATUS.md) cover three selections with different repeat ru
 
 ## Current milestones and finish line
 
-The current programme is complete through N13. The [height replay](flight-diagnostics/STEPS.md) showed why one group of adjustments cannot explain the improvement. The [generated flights](flight-diagnostics/ERRORS.md) showed how GPS errors can move an otherwise repeatable path. The final correction checks explained the failed stops. The absolute accuracy requirement was missed. The [decision](NEXT_STEPS.md) leaves the aircraft solver and the original flight results unchanged.
+The curvature programme is complete through N13 and closed pending additional data. The [height replay](flight-diagnostics/STEPS.md) showed why one group of adjustments cannot explain the improvement. The [generated flights](flight-diagnostics/ERRORS.md) showed how GPS errors can move an otherwise repeatable path. The final correction checks explained the failed stops. The absolute accuracy requirement was missed. The [decision](NEXT_STEPS.md) leaves the aircraft solver and the original flight results unchanged.
+
+## Aircraft and Earth rotation
+
+The [separate rotation studies](flight-diagnostics/ROTATION.md) distinguish instrument calculations, steering and measured force. All are development work.
+
+| Study | Evidence and decision |
+|---|---|
+| C01 · Navigation and guidance | [Documented examples](flight-diagnostics/ROTATION_SOURCES.md) include explicit navigation corrections and a path-following law without a separate rotation command. Aircraft-specific attribution needs control evidence. |
+| C02 · Steering | The [1,440 simulations](flight-diagnostics/rotation-plan.md) passed the guidance checks. Feedback alone met both displacement limits throughout the grid. |
+| C03 · Sideways force | Only 22/48 generated lateral signs recovered. [All 53 readouts](flight-diagnostics/ROTATION_EVIDENCE.md) completed. Median change in total force was 0.0475 mm/s² against a 2.37 mm/s² discrepancy. Require independent orientation or a method that resolves the sign under nuisance errors. |
+| C04 · Vertical force | 48/48 generated checks passed, including expected ties. No qualifying reversal in the 53 stretches. Require matched east and west legs and independent calibration. |
+| C05 · Free rate | 32/48 joint controls passed. No observed estimate. Retain the N05 and N12 restrictions. |
+| C06 · Gyro independence | [27/27 original representatives](flight-diagnostics/ROTATION_PREDICTION.md) admitted different angular rates with exactly the same gyro turns when attitude was free. An outside reference is essential for this design. |
+| C07 · Separate rate estimates | [101/146 training tasks](flight-diagnostics/rotation-link-plan.md) passed, including rejection of two ambiguous designs. Stress and common errors prevent qualification. |
+| C08 · Later forces | [36/72 generated pairs](flight-diagnostics/ROTATION_PREDICTION_EVIDENCE.md) passed. Independent processing and calibrated attitude and motion errors are needed before a real pilot. |
+| C09 · Velocity response | [20/20 position controls](flight-diagnostics/rotation-frame-plan.md) passed. The full matrix caught an error missed by the scalar multiplier. No observed field conclusion. |
 
 ## Dependency-ordered backlog
 

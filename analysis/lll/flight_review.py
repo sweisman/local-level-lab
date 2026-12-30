@@ -16,7 +16,8 @@ def keep(path, raw):
         atomic(path, raw)
 
 
-def stage(action, name, adapter, tests, scope, inputs, tasks, *, seeds=(), workers=1, wall=120):
+def stage(action, name, adapter, tests, scope, inputs, tasks, *, seeds=(), workers=1, wall=120,
+          recovery_request=review.RECOVERY):
     root = Path.cwd()
     identity = 'ilvis0-'+name+'-v1'
     prefix = DOC+name+'-'
@@ -27,10 +28,11 @@ def stage(action, name, adapter, tests, scope, inputs, tasks, *, seeds=(), worke
     if action == 'prepare':
         return review.prepare(root, identity=identity, scope=scope, adapter=adapter, plan=prefix+'plan.md',
                               sources=sources, qualification=request, tests=tests, inputs=inputs,
-                              tasks=tasks, wall_s=wall, workers=workers)
+                              tasks=tasks, wall_s=wall, workers=workers, recovery_request=recovery_request)
     if action not in ('run','report'):
         raise ValueError('expected request, prepare, run or report')
-    rows = phases.finish_phase(root, identity, tasks=tasks, reserved=0, execute=action=='run')
+    rows = phases.finish_phase(root, identity, tasks=tasks, reserved=0, execute=action=='run',
+                               recovery_request=recovery_request)
     directory = root/'data'/identity
     manifest = json.loads((directory/'manifest.json').read_bytes())
     receipt = dict(study=identity, completion=json.loads((directory/'completion.json').read_bytes()),

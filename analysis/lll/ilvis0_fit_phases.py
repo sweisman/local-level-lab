@@ -27,7 +27,7 @@ def kernels(context):
     return dict(kernel=kernel, tangent=tangent, reserve=context.charge)
 
 
-def finish_phase(root, identity, *, tasks, reserved, execute=True):
+def finish_phase(root, identity, *, tasks, reserved, execute=True, recovery_request=review.RECOVERY):
     """Verify the inventory, acquire ordinary runner leases, and recover only technical losses."""
     directory = root/'data'/identity
     manifest = runner.verify(directory)
@@ -52,7 +52,7 @@ def finish_phase(root, identity, *, tasks, reserved, execute=True):
             if not recovery.exists():
                 policy = json.loads((directory/manifest['inputs']['recovery_policy']['path']).read_bytes())
                 task_resume.prepare_campaign(root, directory.relative_to(root), recovery,
-                                             qualification_request=review.RECOVERY, **policy)
+                                             qualification_request=recovery_request, **policy)
             state = task_resume.resume_campaign(root, recovery)
             if state['state'] != 'all_tasks_finished':
                 raise ValueError('technical recovery stopped: '+str(state))

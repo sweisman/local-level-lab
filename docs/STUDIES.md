@@ -14,6 +14,7 @@ Prefer one document? The [project report](REPORT.md) covers the question, method
 
 ## On this page
 
+- [Do aircraft steer to compensate for Earth rotation?](#do-aircraft-steer-to-compensate-for-earth-rotation) Navigation equations, simulated steering and accelerometer checks.
 - [What makes a flight informative?](#what-makes-a-flight-informative) Repeatability and calibration across dates.
 - [The main comparison on NASA flight recordings](#the-main-comparison-on-nasa-flight-recordings). All 53 original stretches favor the globe. Later selection rules yielded 16 and 11 further stretches. Only one of those 27 passed every check, on overlapping flight time.
 - [What the gyro record shows on its own](#what-the-gyro-record-shows-on-its-own). The recorded pitch motion, apart from the full fit.
@@ -29,6 +30,14 @@ Prefer one document? The [project report](REPORT.md) covers the question, method
 Two terms used throughout. An **IMU (inertial measurement unit)** contains gyroscopes and accelerometers. **RMS** (root mean square) is the typical size of an error or difference. The **ESA** flights are a separate European Space Agency survey program, flown with a different aircraft and IMU from the NASA archive. [Data sources](external-imu-data/README.md)
 
 The [detailed study record](STUDY_RECORD.md) keeps the full sequence, including failed tests, numerical recovery and links to the original reports. The [earlier review findings](REVIEW_FINDINGS.md) and [development study history](DEVELOPMENT_STUDY_HISTORY.md) explain how the present checks evolved.
+
+## Do aircraft steer to compensate for Earth rotation?
+
+[Navigation computers and pilots](flight-diagnostics/ROTATION_SOURCES.md) can use different information. In [1,440 simulated flights](flight-diagnostics/ROTATION.md), steering from track errors alone kept the final displacement below 4.3 m in every case that used that controller. The archived survey instruments do not tell us which commands the pilots or autopilots issued.
+
+The [force controls](flight-diagnostics/rotation-plan.md) recovered only 22 of 48 sideways signs. [All 53 recordings](flight-diagnostics/ROTATION_EVIDENCE.md) yielded usable force summaries. The vertical checks passed, but no qualifying east–west reversal was available. A free rate estimate remains blocked.
+
+**Can gyro readings predict the required force?** The [independence study](flight-diagnostics/ROTATION_PREDICTION.md) reproduced the original turns under three different rotation rates on 27 recordings. With separate motion references, the [generated test](flight-diagnostics/ROTATION_PREDICTION_EVIDENCE.md) recovered both rates and correctly judged agreement in 36 of 72 comparisons. A shared error fooled both instruments.
 
 ## What makes a flight informative?
 

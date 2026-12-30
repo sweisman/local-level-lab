@@ -2,6 +2,8 @@
 
 ## Purpose and status
 
+The [independent gyro and force experiment](flight-diagnostics/ROTATION_PREDICTION.md) tests a local vector without imposing any latitude law. On the archived flights, unknown orientation prevents a unique gyro-only estimate. The controlled comparisons use generated measurements and supply no observed field coefficients.
+
 The original comparison supplies a background field. The follow-up asks **what persistent angular motion the recorded inertial measurement unit (IMU) data support** when its value is unknown. The [current roadmap](ANALYSIS_ROADMAP.md) separates the curvature and field questions into N04 and N05. All seven ESA confirmation groups remain closed.
 
 The [joint field screen](flight-diagnostics/CONTROLS.md#can-multiple-flights-measure-a-common-size-or-rotation) tested three independent coefficients at zero field on 27 dates. It did not reach the precision target. This leaves an observed trial and the solar–sidereal comparison on hold.

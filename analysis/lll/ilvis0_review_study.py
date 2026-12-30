@@ -22,7 +22,7 @@ def request(root, *, sources, output, report):
 
 
 def prepare(root, *, identity, scope, adapter, plan, sources, qualification, tests, inputs, tasks, wall_s,
-            workers=1):
+            workers=1, recovery_request=RECOVERY):
     """Check the software and recovery qualifications and freeze the declared workers."""
     from .ilvis0_control_shards import runtime_environment
     from .studies.artifacts import atomic, encoded
@@ -36,7 +36,7 @@ def prepare(root, *, identity, scope, adapter, plan, sources, qualification, tes
     environment = runtime_environment()
     bound, report = checked(root, qualification, sources=sources, environment=environment,
                             required_tests=tests, minimum_tests=len(tests))
-    recovery, recovery_tests = checked(root, RECOVERY, sources=qualification_sources(root),
+    recovery, recovery_tests = checked(root, recovery_request, sources=qualification_sources(root),
         environment=environment, required_tests=REQUIRED_TESTS, minimum_tests=len(REQUIRED_TESTS))
     inputs = dict(inputs, plan=plan)
     folder = root/'data'/(identity+'-inputs')
