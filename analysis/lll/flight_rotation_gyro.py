@@ -41,10 +41,11 @@ def alternatives(angles, periods, initial):
     answers = []
     for rate in RATES:
         omega = rate*DPS
-        orientations = Rotation.from_euler('z', -omega*epochs).as_matrix()@inertial
+        # Each row is a rotation about one axis, so SciPy expects shape (N, 1).
+        orientations = Rotation.from_euler('z', -omega*epochs[:, None]).as_matrix()@inertial
         # Replay using separate per-packet durations and the forward equation.
         replay = (orientations[:-1].transpose(0,2,1)@
-                  Rotation.from_euler('z', omega*periods).as_matrix()@orientations[1:])
+                  Rotation.from_euler('z', omega*periods[:, None]).as_matrix()@orientations[1:])
         error = np.max(abs(replay-moves))
         end = orientations[-1]
         delta = Rotation.from_matrix(end@inertial[-1].T).as_rotvec()
